@@ -1,0 +1,70 @@
+{
+  "title": "Nacre Glass",
+  "views": [
+    {
+      "title": "Nacre",
+      "path": "nacre",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:nacre-weather-card",
+              "entity": "weather.home",
+              "name": "Orizont"
+            },
+            {
+              "type": "custom:nacre-room-card",
+              "entity": "sensor.living_temperature",
+              "name": "Living",
+              "humidity_entity": "sensor.humidity"
+            },
+            {
+              "type": "custom:nacre-light-card",
+              "entity": "light.pendant",
+              "name": "Pendul"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:nacre-climate-card",
+              "entity": "climate.bedroom",
+              "name": "Dormitor"
+            },
+            {
+              "type": "custom:nacre-media-card",
+              "entity": "media_player.studio",
+              "name": "Studio"
+            },
+            {
+              "type": "custom:nacre-energy-card",
+              "entity": "sensor.power",
+              "name": "Consum",
+              "secondary_entity": "sensor.daily"
+            },
+            {
+              "type": "custom:nacre-gauge-card",
+              "entity": "sensor.humidity",
+              "name": "Umiditate",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "type": "custom:nacre-switch-card",
+              "entity": "switch.terrace",
+              "name": "Terasă",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

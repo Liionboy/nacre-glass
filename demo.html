@@ -1,0 +1,38 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nacre Glass · Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0d1024;color:#fff;font:15px Arial,sans-serif}#wall{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 9% 80%,#206676,transparent 52%),radial-gradient(ellipse at 90% 30%,#663773,transparent 47%),radial-gradient(ellipse at 31% 9%,#3a4276,transparent 52%),#0b1128}#wall svg{width:100%;height:100%}main{max-width:1160px;margin:auto;padding:43px 48px}header,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:22px;font-weight:600;letter-spacing:-.7px}.logo svg{width:42px;height:42px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:29px 0 24px}#cards>*:first-child{grid-column:span 2}footer{color:#dfdfef;font-size:13px}button{color:white;border:1px solid #fff3;border-radius:22px;background:#ffffff0d;font:inherit;cursor:pointer;padding:11px 18px;font-size:14px}button:hover{background:#ffffff25}dialog{border-radius:24px;color:white;background:#202440;border:1px solid #fff4;max-width:min(360px,92vw);padding:24px}dialog::backdrop{background:#05072488;backdrop-filter:blur(8px)}dialog p{line-height:1.55}h2{margin-top:0}footer a{color:inherit;text-decoration:none}
+@media(max-width:850px){main{padding:24px 16px}.logo{font-size:19px;gap:7px}.logo svg{width:34px;height:34px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:21px 0}#cards>*:last-child{grid-column:span 2}footer{font-size:12px}button{padding:10px 14px}}@media(max-width:350px){#cards{display:flex;flex-direction:column}}
+</style></head><body>
+<div id="wall"><svg viewBox="0 0 1200 860" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silk"><stop stop-color="#8cf9ff"/><stop offset=".35" stop-color="#607cff"/><stop offset=".7" stop-color="#d993ff"/><stop offset="1" stop-color="#ffc4c2"/></linearGradient></defs><g fill="none" stroke="url(#silk)" id="lines"></g></svg></div>
+<main><header><div class="logo"><svg viewBox="0 0 44 44" fill="none" stroke="url(#silk)" stroke-width="2"><path d="M22 40C-14 28 8 0 22 5S54 31 22 40Z"/><path d="M22 40C-4 22 18-3 29 8S42 34 22 40Z"/><path d="M22 40C7 17 34 1 36 17S27 32 22 40Z"/><circle cx="23" cy="26" r="5" fill="white" stroke="none"/></svg>Nacre Glass</div><button id="theme">Seară　☾</button></header>
+<section id="cards"></section><footer><span>Home Assistant　 /　 Demo</span><a href="https://github.com/Liionboy/nacre-glass">GitHub ↗</a></footer></main>
+<dialog><h2></h2><p></p><form method="dialog"><button>Închide</button></form></dialog>
+<script src="nacre-glass.js"></script>
+<script>
+const lines=document.querySelector('#lines');
+for(let i=0;i<115;i++)lines.innerHTML+=`<path opacity="${.15+.18*Math.sin(i/114*Math.PI)}" stroke-width="1.3" d="M-100 ${125+i*2}C${300+i*2} ${-18+i*6} ${40+i*3} ${969-i*6} ${641+i} ${570-i*2}S1100 ${-57+i*6} 1330 ${210+i*6}"/>`;
+const data=[
+ ['weather','weather.home','Orizont','partlycloudy',{temperature:18,humidity:64,temperature_unit:'°C'}],
+ ['room','sensor.living_temperature','Living','22.6',{unit_of_measurement:'°C'},{humidity_entity:'sensor.humidity'}],
+ ['light','light.pendant','Pendul','on',{brightness:184}],
+ ['climate','climate.bedroom','Dormitor','heat',{current_temperature:21.5,temperature:23}],
+ ['media','media_player.studio','Studio','playing',{media_title:'Midnight City',media_artist:'M83',supported_features:16385}],
+ ['energy','sensor.power','Consum','1.28',{unit_of_measurement:'kW'},{secondary_entity:'sensor.daily'}],
+ ['gauge','sensor.humidity','Umiditate','48',{unit_of_measurement:'%'},{min:0,max:100}],
+ ['switch','switch.terrace','Terasă','on',{}]
+];
+const labels={on:'Pornit',off:'Oprit',heat:'Încălzire',partlycloudy:'Parțial noros','clear-night':'Senin',paused:'Pauză',playing:'Redare',unavailable:'Indisponibil',unknown:'Necunoscut'};
+const states={'sensor.daily':{state:'8.4',attributes:{friendly_name:'Astăzi',unit_of_measurement:'kWh'}}};
+const services={light:{turn_on:{},turn_off:{}},switch:{turn_on:{},turn_off:{}},media_player:{media_play:{},media_pause:{}}};
+const hass={locale:{language:'ro'},config:{unit_system:{temperature:'°C'}},connected:true,states,services,formatEntityState(e){return labels[e.state]||e.state.replace('.',',')+' '+(e.attributes.unit_of_measurement||'');},async callService(domain,svc,{entity_id}){await new Promise(r=>setTimeout(r,200));update(entity_id,({turn_on:'on',turn_off:'off',media_play:'playing',media_pause:'paused'})[svc]);}};
+const mounts=[],configs=[];
+for(const [kind,id,name,state,attrs,options] of data){
+  const el=document.createElement(`nacre-${kind}-card`),cfg={type:`custom:nacre-${kind}-card`,entity:id,name,...options};
+  states[id]={entity_id:id,state,attributes:{friendly_name:name,...attrs}};
+  el.setConfig(cfg);configs.push(cfg);mounts.push(el);document.querySelector('#cards').append(el);
+}
+function refresh(){for(const el of mounts)el.hass={...hass,states:{...states}};}refresh();
+function update(id,state){states[id]={...states[id],state};refresh();}
+const theme=document.querySelector('#theme');theme.onclick=()=>{const dusk=states['weather.home'].state==='partlycloudy';update('weather.home',dusk?'clear-night':'partlycloudy');theme.textContent=dusk?'Noapte　✧':'Seară　☾';document.querySelector('#wall').style.filter=dusk?'brightness(.46) hue-rotate(-20deg)':'';};
+const dialog=document.querySelector('dialog');document.addEventListener('hass-more-info',ev=>{const e=states[ev.detail.entityId];dialog.querySelector('h2').textContent=e.attributes.friendly_name;dialog.querySelector('p').textContent=`${hass.formatEntityState(e)} · ${ev.detail.entityId}. În Home Assistant se deschide dialogul nativ al entității. Datele de aici sunt simulate.`;dialog.showModal();});
+</script></body></html>
