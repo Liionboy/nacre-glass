@@ -1,4 +1,4 @@
-/* Nacre Glass 0.1.0 · MIT · Liionboy. No runtime dependencies. */
+/* Nacre Glass 0.1.1 · MIT · Liionboy. No runtime dependencies. */
 (() => {
   const types = {
     weather: ["weather", "Weather", "Meteo", "peach"],
@@ -106,6 +106,68 @@
     ${k === "gauge" ? '<path class="arc" d="M-30 30 A42.4264 42.4264 0 1 1 30 30" pathLength="100" fill="none" stroke-width="6"/>' : repeat(8, (i) => `<path d="M0 0 Q-16 -23 0 -35 Q16 -23 0 0Z" transform="rotate(${45 * i})" fill="currentColor" fill-opacity=".14"/>`)}</g>`,
     );
   }
+  // Original single-stroke numerals. Coordinates include room for the rounded caps.
+  const marks = {
+    0: "M20 5C9 5 5 12 5 23V33C5 44 9 51 20 51S35 44 35 33V23C35 12 31 5 20 5Z",
+    1: "M4 15L17 5V51",
+    2: "M5 17C7 1 34 1 34 17C34 31 6 31 5 51H35",
+    3: "M6 6H33L17 25H21C40 25 40 51 20 51Q9 51 5 43",
+    4: "M24 5L5 35H36M29 22V51",
+    5: "M33 6H8L6 26Q11 22 20 22C41 22 40 51 20 51Q10 51 5 43",
+    6: "M30 5Q6 12 5 35C4 56 35 56 35 36C35 17 6 18 5 35",
+    7: "M5 6H35L13 51",
+    8: "M20 26C1 26 2 5 20 5S39 26 20 26C-1 26 0 51 20 51S41 26 20 26Z",
+    9: "M10 51Q34 44 35 21C36 0 5 0 5 20C5 39 34 38 35 21",
+    "-": "M5 29H23",
+    "+": "M5 29H23M14 20V38",
+    ".": "M6 50v.2",
+    ",": "M7 48L4 54",
+  };
+  const measured = new Set(["room", "weather", "climate", "energy", "gauge"]);
+  const face = `<svg class="digits" aria-hidden="true" preserveAspectRatio="xMinYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.4">
+    <defs><linearGradient id="pearl" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1 54)"><stop stop-color="#fff"/><stop offset=".42" stop-color="#f7fcff"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs>
+    <g stroke="url(#pearl)"></g></svg>`;
+  function drawNumber(frame, value, unit) {
+    const node = frame.querySelector(".value"),
+      svg = node.querySelector(".digits");
+    const useFace =
+      /^[+-]?\d+(?:[.,]\d+)?$/.test(value) &&
+      value.length <= 7 &&
+      unit.length <= 5;
+    node.toggleAttribute("data-pearl", useFace);
+    node.toggleAttribute("data-long", !!value && value !== "—" && !useFace);
+    frame.toggleAttribute("data-reading", useFace);
+    if (!useFace || svg.dataset.reading === value) return;
+    const group = svg.querySelector("g");
+    let x = 0,
+      fraction = false;
+    for (let i = 0; i < value.length; i++) {
+      const ch = value[i],
+        separator = ch === "," || ch === ".";
+      const scale = fraction ? 0.77 : 1;
+      let path = group.children[i];
+      if (!path)
+        path = group.appendChild(
+          document.createElementNS(svg.namespaceURI, "path"),
+        );
+      path.setAttribute("d", marks[ch]);
+      path.setAttribute(
+        "transform",
+        `translate(${x} ${51 * (1 - scale)}) scale(${scale})`,
+      );
+      if (separator || fraction) path.setAttribute("stroke", "var(--a)");
+      else path.removeAttribute("stroke");
+      x +=
+        scale *
+        (separator ? 14 : ch === "1" ? 24 : ch === "-" || ch === "+" ? 30 : 41);
+      fraction ||= separator;
+    }
+    while (group.childElementCount > value.length)
+      group.lastElementChild.remove();
+    svg.setAttribute("viewBox", `0 0 ${x} 59`);
+    svg.style.width = `${x / 59}em`;
+    svg.dataset.reading = value;
+  }
   const css = `
 :host{display:block;min-width:0;max-width:100%;height:100%;container-type:inline-size}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -152,6 +214,29 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
 }
 @container (min-width:270px) and (max-width:310px){[data-type=room] .art,[data-type=light] .art{mask-image:linear-gradient(90deg,transparent 30%,black 68%)}[data-type=light] .art{right:6%}}
 @container (max-width:320px){[data-type=weather] .art{mask-image:linear-gradient(90deg,transparent,black 93%)}}
+.digits{display:none}
+ha-card .value[data-pearl]{display:flex;align-items:flex-start;max-width:65%;gap:6px;direction:ltr;overflow:visible;font-size:clamp(39px,15cqi,54px);margin:0 0 3px -1px}
+.value[data-pearl] .num{display:none}
+.value[data-pearl] svg.digits{display:block;height:1em;min-width:0;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--a) 18%,transparent))}
+.value[data-pearl] small{margin:2px 0 0;padding:3px 6px;flex:none;border-radius:9px;color:color-mix(in srgb,var(--a) 78%,white);font-weight:650;font-size:15px;line-height:1.1;letter-spacing:-.03em;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 12%,#10163096);box-shadow:inset 0 1px 1px #fff1}
+.value[data-pearl] small:empty{display:none}
+ha-card .value[data-long]{max-width:100%;font-size:clamp(19px,8cqi,31px);white-space:normal;overflow-wrap:anywhere;letter-spacing:-.02em}
+[data-type=weather] .value[data-pearl]{font-size:clamp(45px,11cqi,72px);max-width:84%}
+[data-type=weather] .value[data-pearl] small{font-size:18px}
+[data-reading] .detail{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.01em;color:#e3e8fa}
+.detail .label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.detail .metric{color:color-mix(in srgb,var(--a) 74%,white);font-weight:650;font-size:1.06em;letter-spacing:0;font-variant-numeric:tabular-nums}
+.detail .metric:not(:empty){display:flex;align-items:center;gap:4px;flex:none;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.detail .metric svg{width:15px;height:15px;flex:none}
+@container (max-width:269px){
+ha-card .value[data-pearl]{font-size:clamp(31px,21cqi,41px);gap:4px;max-width:100%}
+ha-card .value[data-pearl] small{font-size:12px;padding:2px 4px;border-radius:6px}
+[data-reading] .detail{font-size:12px;gap:5px}
+[data-type=room][data-reading] .art,[data-type=gauge][data-reading] .art,[data-type=climate][data-reading] .art{height:46%;top:3%;right:0;width:54%}
+[data-type=room][data-reading] .art{mask-image:none;right:3%}
+ha-card:is([data-type=room],[data-type=climate],[data-type=gauge])[data-reading] .arrow{display:none}
+ha-card:is([data-type=room],[data-type=climate],[data-type=gauge])[data-reading] .top{max-width:58%}
+}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ha-card[data-finish]{--fog:95%}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){ha-card[data-finish]{--fog:100%;backdrop-filter:none;-webkit-backdrop-filter:none}.art{opacity:.44}}
 `;
@@ -299,7 +384,7 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
         const root = this.attachShadow({ mode: "open" });
         root.innerHTML = `<style>${css}</style><ha-card data-type="${k}">${art(k)}
       <button class="info" type="button"><span class="top"><span class="badge">${icon(k)}</span><span class="name"></span></span>
-      <span class="value"><span class="num"></span><small></small></span><span class="detail"></span></button>
+      <span class="value"><span class="num"></span>${measured.has(k) ? face : ""}<small></small></span><span class="detail"><span class="label"></span><span class="metric"></span></span></button>
       <span class="arrow">${icon("arrow")}</span><button type="button" class="action" hidden></button><span class="status" role="status"></span></ha-card>`;
         this.$ = (s) => root.querySelector(s);
         this.frame = this.$("ha-card");
@@ -436,6 +521,8 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
         let value = "—",
           unit = "",
           detail = "",
+          metric = "",
+          label = null,
           text = false;
         const active = ok && ["on", "playing"].includes(s);
         f.toggleAttribute(
@@ -463,6 +550,10 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
                 : "cloud";
           value = fmt(a.temperature);
           unit = value === "—" ? "" : a.temperature_unit || temp;
+          if (numeric(a.humidity) !== null) {
+            label = state(e);
+            metric = fmt(a.humidity) + "%";
+          }
           detail = [
             state(e),
             numeric(a.humidity) !== null
@@ -486,6 +577,10 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
             (target && s !== "off"
               ? "  ·  " + t("Set to ", "Setat la ") + target + temp
               : "");
+          if (target && s !== "off") {
+            label = state(e);
+            metric = target + temp;
+          }
         } else if (k === "media") {
           value = a.media_title || state(e);
           text = true;
@@ -526,6 +621,10 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
             detail = c.humidity_entity
               ? t("Humidity ", "Umiditate ") + reading(c.humidity_entity)
               : t("Room sensor", "Senzor cameră");
+          if (k === "room" && c.humidity_entity) {
+            label = t("Humidity", "Umiditate");
+            metric = reading(c.humidity_entity);
+          }
           if (k === "energy")
             detail = c.secondary_entity
               ? reading(c.secondary_entity) +
@@ -533,6 +632,12 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
                 (h.states?.[c.secondary_entity]?.attributes?.friendly_name ||
                   t("Second sensor", "Al doilea senzor"))
               : t("Current reading", "Valoare curentă");
+          if (k === "energy" && c.secondary_entity) {
+            label =
+              h.states?.[c.secondary_entity]?.attributes?.friendly_name ||
+              t("Second sensor", "Al doilea senzor");
+            metric = reading(c.secondary_entity);
+          }
           if (k === "gauge") {
             this.$(".arc").toggleAttribute("data-valid", !text);
             f.style.setProperty(
@@ -550,16 +655,37 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
           }
         }
         this.info.disabled = !e;
+        if (measured.has(k)) {
+          drawNumber(f, text ? "" : String(value), String(unit));
+          if (!f.hasAttribute("data-reading")) {
+            label = null;
+            metric = "";
+          }
+        }
         for (const [sel, v] of [
           [".name", title],
           [".num", value],
           ["small", unit],
-          [".detail", detail],
+          [".label", label ?? detail],
         ]) {
           const node = this.$(sel);
           if (node.textContent !== String(v)) node.textContent = String(v);
         }
         this.$(".value").toggleAttribute("data-text", text);
+        const secondary = this.$(".metric");
+        if (secondary.textContent !== String(metric)) {
+          secondary.replaceChildren();
+          if (metric) {
+            const symbol =
+              k === "weather" || k === "room"
+                ? "M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM9 15q0 3 3 3"
+                : k === "climate"
+                  ? "M3 12h17m-6-6 6 6-6 6"
+                  : paths.energy;
+            secondary.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${symbol}"/></svg>`;
+            secondary.append(String(metric));
+          }
+        }
         this.info.title = [title, value + unit, detail].join(" · ");
         this.info.setAttribute(
           "aria-label",

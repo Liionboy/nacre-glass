@@ -65,6 +65,120 @@ try {
   console.log(
     "56 responsive mounts, touch sizes, labels and desktop / phone bounds",
   );
+  let readingChecks = 0;
+  for (const width of [320, 360, 390, 430, 600, 850, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 900 });
+    const result = await p.evaluate(() => {
+      const failures = [];
+      let total = 0;
+      const samples = [
+        [0, "-12.5", "°F"],
+        [1, "22.60", "°C"],
+        [1, "-0.8", "°C"],
+        [3, "0", "°C"],
+        [5, "1.28", "kW"],
+        [5, "987.65", "kW"],
+        [5, "-0.04", "kW"],
+        [5, "0.00001234", "kW"],
+        [6, "100", "%"],
+        [6, "48.3", "%"],
+        [6, "0", "%"],
+      ];
+      for (const [i, value, unit] of samples) {
+        const el = mounts[i],
+          id = configs[i].entity,
+          source = states[id];
+        const attributes = {
+          ...source.attributes,
+          temperature: +value,
+          current_temperature: +value,
+          temperature_unit: unit,
+          unit_of_measurement: unit,
+        };
+        for (const language of ["en", "ro"]) {
+          const current = {
+            ...source,
+            attributes,
+            state: [0, 3].includes(i) ? source.state : value,
+          };
+          el.hass = {
+            ...hass,
+            locale: { language },
+            states: { ...states, [id]: current },
+          };
+          const expected = language === "ro" ? value.replace(".", ",") : value;
+          const face = el.$(".digits"),
+            group = face.querySelector("g"),
+            box = el.$(".value"),
+            badge = el.$("small");
+          const reason = (msg) =>
+            failures.push(`${el.localName} ${expected} ${msg}`);
+          if (
+            el.$(".num").textContent !== expected ||
+            badge.textContent !== unit ||
+            !el.info.getAttribute("aria-label").includes(expected + unit)
+          )
+            reason("text or accessibility");
+          if (
+            box.scrollWidth > box.clientWidth + 1 ||
+            box.scrollHeight > box.clientHeight + 1
+          )
+            reason("clipped reading");
+          if (value.length > 7) {
+            if (
+              !box.hasAttribute("data-long") ||
+              face.getBoundingClientRect().width
+            )
+              reason("long fallback");
+          } else {
+            const bounds = face.getBoundingClientRect(),
+              ink = group.getBoundingClientRect(),
+              u = badge.getBoundingClientRect();
+            if (
+              face.dataset.reading !== expected ||
+              group.childElementCount !== expected.length
+            )
+              reason("missing digit");
+            if (
+              ink.height < 14 ||
+              ink.left < bounds.left ||
+              ink.right > bounds.right ||
+              ink.top < bounds.top ||
+              ink.bottom > bounds.bottom
+            )
+              reason("glyph size or crop");
+            if (
+              u.left < ink.right ||
+              u.right > el.getBoundingClientRect().right ||
+              u.height < 16
+            )
+              reason("unit overlap");
+            if (i !== 0 && i !== 5 && el.clientWidth < 270) {
+              const illustration = el.$(".art").getBoundingClientRect();
+              if (
+                illustration.bottom > ink.top &&
+                illustration.left < ink.right
+              )
+                reason("art overlap");
+            }
+          }
+          total++;
+        }
+        // Restore the demo's immutable state snapshot, never its mutable fixture store.
+        el.hass = { ...hass, states: { ...states } };
+      }
+      return { total, failures };
+    });
+    assert.deepEqual(
+      result.failures,
+      [],
+      `reading bounds at ${width}: ${result.failures}`,
+    );
+    readingChecks += result.total;
+  }
+  console.log(
+    `${readingChecks} reading checks: EN/RO, glyph bounds, units, negatives, decimals and long precision`,
+  );
   await p.setViewportSize({ width: 390, height: 850 });
   await p.locator("nacre-room-card .info").tap();
   assert.match(
