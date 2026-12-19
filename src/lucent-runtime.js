@@ -1,0 +1,130 @@
+// A private, non-interactive scene. Keep illustration IDs out of control selectors,
+// and keep entity values out of the trusted, build-time SVG markup.
+const lucentLayers = new WeakMap();
+function lucentDetach(card) {
+  const item = lucentLayers.get(card);
+  if (!item) return;
+  item.observer.disconnect();
+  item.layer.remove();
+  lucentLayers.delete(card);
+}
+function lucentUpdate(card, root, slug) {
+  const profile = lucentProfiles[slug];
+  if (!profile) return;
+  let item = lucentLayers.get(card);
+  if (!item) {
+    const layer = document.createElement("div");
+    layer.className = "lc-art";
+    layer.dataset.scene = slug;
+    layer.setAttribute("aria-hidden", "true");
+    layer.inert = true;
+    const stage = layer.attachShadow({ mode: "open" });
+    stage.innerHTML =
+      `<style>svg{display:block;width:100%;height:100%;overflow:visible}.clouds,.rainfall,.moon,.snow,.source{display:none}:host([data-lit]) .source,:host([data-sky=cloud]) .clouds,:host([data-sky=rain]) :is(.clouds,.rainfall),:host([data-sky=night]) .moon,:host([data-sky=snow]) :is(.clouds,.snow),:host([data-sky=mixed]) .clouds{display:inline}:host([data-sky=mixed]) .clouds{transform:translate(50px,27px);opacity:.86}:host(:not([data-sky=sun],[data-sky=mixed])) .sunny{display:none}:host([data-sky=rain]) svg{filter:saturate(.48) brightness(.72)}:host([data-sky=night]) svg{filter:hue-rotate(25deg) brightness(.58)}:host([data-sky=neutral]) svg{filter:grayscale(.95) brightness(.68)}:host([data-dim]) .interior .pendant{filter:grayscale(.85) brightness(.42)}:host([data-dim]) .interior{filter:brightness(.76)}:host(:not([data-lit])) .chime{filter:saturate(.13) brightness(.49)}:host([data-lit]) .chime{filter:brightness(var(--lc-light,1))}:host([data-dim]) .rocker{transform:rotate(180deg);filter:saturate(.35)}:host([data-neutral]) svg{filter:grayscale(.9);opacity:.62}@media(prefers-reduced-motion:no-preference){svg{transition:filter .25s}.wing{transition:transform .65s ease-in-out}:host([data-spin]) .drum{transform-origin:100px 109px;animation:swirl 4s infinite linear}@keyframes swirl{to{transform:rotate(360deg)}}:host([data-moving]) .wing{animation:move 1.3s infinite alternate}@keyframes move{to{opacity:.52}}}</style>` +
+      profile.svg;
+    const observer = new MutationObserver(() => {
+      if (card.isConnected && lucentLayers.has(card))
+        syncScene(card, root, slug, layer);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    item = { observer, layer };
+    lucentLayers.set(card, item);
+  }
+  syncScene(card, root, slug, item.layer);
+}
+function syncScene(card, root, slug, layer) {
+  const frame = root.querySelector("ha-card");
+  if (!frame) return;
+  if (layer.parentElement !== frame) frame.append(layer);
+  const conf = card._config || {},
+    hass = card._hass,
+    states = hass?.connection?.connected === false ? {} : hass?.states || {};
+  const state = states[conf.entity];
+  const set = (el, key, val) => {
+    if (el.getAttribute(key) !== val) el.setAttribute(key, val);
+  };
+  if (slug === "gauge") {
+    const ratio = card._model().ratio,
+      surface = layer.shadowRoot.getElementById("surface");
+    if (surface) {
+      set(
+        surface,
+        "visibility",
+        ratio === null || ratio === 0 ? "hidden" : "visible",
+      );
+      set(
+        surface,
+        "transform",
+        `translate(0 ${ratio === 1 ? 10 : 213 - 182 * (ratio || 0)})`,
+      );
+    }
+    layer.toggleAttribute("data-neutral", ratio === null);
+  } else if (slug === "room") {
+    const light = [1, 2, 3, 4]
+      .map((i) => conf["entity_" + i])
+      .find((id) => typeof id === "string" && id.startsWith("light."));
+    layer.toggleAttribute(
+      "data-dim",
+      Boolean(light) && states[light]?.state !== "on",
+    );
+  } else if (slug === "luma-control" || slug === "switch-control") {
+    const on = state?.state === "on",
+      brightness = state?.attributes?.brightness;
+    layer.toggleAttribute("data-lit", on);
+    layer.toggleAttribute("data-dim", !on);
+    layer.toggleAttribute(
+      "data-neutral",
+      !["on", "off"].includes(state?.state),
+    );
+    const lum = Number.isFinite(brightness)
+      ? Math.min(1, Math.max(0, brightness / 255))
+      : 1;
+    layer.style.setProperty("--lc-light", String(0.64 + lum * 0.56));
+  } else if (slug === "home-connect-washer") {
+    layer.toggleAttribute(
+      "data-spin",
+      Boolean(root.querySelector(".machine.spinning")),
+    );
+  } else if (slug === "animated-gate") {
+    const known = ["open", "closed", "opening", "closing"].includes(
+        state?.state,
+      ),
+      position = state?.attributes?.current_position;
+    const progress = Number.isFinite(position)
+      ? Math.min(1, Math.max(0, position / 100))
+      : state?.state === "open"
+        ? 1
+        : 0;
+    layer.toggleAttribute("data-neutral", !known);
+    layer.toggleAttribute(
+      "data-moving",
+      ["opening", "closing"].includes(state?.state),
+    );
+    layer.shadowRoot.querySelectorAll(".wing").forEach((wing, i) => {
+      wing.style.transformOrigin = `${i ? 159 : 41}px 120px`;
+      wing.style.transform = `scaleX(${known ? 1 - 0.94 * progress : 1})`;
+    });
+  } else if (slug === "weather") {
+    const kind = state?.state;
+    set(
+      layer,
+      "data-sky",
+      kind === "clear-night"
+        ? "night"
+        : kind === "sunny"
+          ? "sun"
+          : kind === "partlycloudy"
+            ? "mixed"
+            : /rain|pouring|hail/.test(kind)
+              ? "rain"
+              : kind === "snowy"
+                ? "snow"
+                : /cloud|fog|lightning/.test(kind)
+                  ? "cloud"
+                  : "neutral",
+    );
+  }
+}
+function lucentCSS(slug) {
+  return lucentBase + lucentProfiles[slug].css;
+}

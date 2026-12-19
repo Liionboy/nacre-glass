@@ -1,21 +1,67 @@
-# Nacre Glass
+# Nacre Glass · Lucent
 
-**45 Home Assistant dashboard cards in one JavaScript module:** eight original Nacre Glass cards and 37 Nacre Glass Plus cards. No separate Orbit installation, external fonts or card-mod required. Your own integrations still supply entities, services, history and media.
+**45 dashboard cards for Home Assistant. One JavaScript module.** Lucent gives each of the 37 Nacre Glass Plus cards its own illustrated scene. The eight original Nacre cards remain available with their existing configuration.
 
-## New in 0.2.0 · Nacre Glass Plus
+![Lucent Room, Weather, Luma Light and Gauge showing a living room at sunset, a mountain lake, a ribbed glass pendant and a liquid sphere](docs/lucent.jpg)
 
-![Plus dashboard with room controls, forecast, temperature history and a gauge](docs/plus-home-normal.jpg)
+[Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-[All 37 Plus types and Orbit mapping](CATALOG.md) · [Offline Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [Example with all 37 cards](examples/plus-dashboard.yaml) · [Compact preview](docs/plus-home-compact.jpg) · [Controls](docs/plus-controls-normal.jpg)
+## What's new in 0.3.0
 
-The Plus cards carry over the functional implementations and configuration editors from [Orbit Lovelace 1.22.0](https://github.com/Liionboy/orbit-lovelace/releases/tag/v1.22.0), with separate element names, frosted surfaces, individual SVG motifs and Liquid styling on selected numeric readings. The original eight cards remain separate, simpler options. **The two sets are not interchangeable by name.** For example, the original Room uses `entity`; Room Plus takes `temperature_entity`, `humidity_entity`, `climate_entity` and up to four shortcuts.
+The cards above are running the release module with fictional entities. The scenes are embedded vector drawings. No image hosting, external fonts, extra themes, card-mod or separate Orbit installation is required.
 
-Each Plus card offers `layout: normal` or `compact` and the existing design, palette, Satin and Glow controls. Glass is the base surface, not a third layout. Title and Chips keep their unframed shapes. The optional Orbit theme files are not installed. Some secondary values, controls, charts and long or unsupported formats keep native text. The smaller Liquid style uses the same artwork as the original Nacre cards; sizes follow each card's available space.
+- **Room** combines temperature, humidity and shortcuts with a furnished interior. The pendant follows the first configured `light.*` shortcut. The room icon still opens details.
+- **Weather** shows a landscape with condition-dependent sun, moon, clouds, rain or snow. The clock, outdoor sensor, forecast tiles and daily range bars remain configurable.
+- **Luma Light** shows a ribbed glass lamp and exposes the brightness slider when an on, capable light reports a numeric brightness. Dragging previews the value; committing sends the command. Open **Adjust controls** for the other supported settings. The drawing follows reported state, not the draft.
+- **Gauge** replaces the wide semicircular dial with a liquid sphere. The sensor reading stays numeric even outside the scale; only the level is clamped. Missing limits, an invalid value, a changed manual-scale unit or a disconnected session do not show a stale liquid level. This is a read-only instrument, not a power control.
+- **Gate and Washer** use moving glass panels and a drum tied to the reported state. Reduced motion is respected. Network, media and printer cards have their own illustrations alongside the actual metrics, media or controls.
+
+Artwork is decorative unless explicitly tied to state. Use the labels, readings and native controls to determine what the device reports. For example, the colors of the illustrated filament rolls are not the AMS tray readings. Liquid numerals are used for selected measurements; long readings and unsupported units retain text. In narrow columns the layout and illustration size adapt; for the full scene use a full-width card within a section.
+
+## Upgrading from 0.2.0
+
+Update **Nacre Glass** in **Settings → Updates** when offered, then fully reload each browser or Companion frontend. Existing `custom:nacre-plus-…` cards adopt Lucent automatically. **Keep the same resource and YAML.** No new layout key, theme or dashboard import is needed. `layout: normal` and `layout: compact` both use Lucent. Existing design, palette, Satin and Glow settings are accepted; the illustrations have their own colors. If you fixed the height of a grid cell, allow automatic rows for the new composition. To roll back, restore [0.2.0](https://github.com/Liionboy/nacre-glass/releases/tag/v0.2.0) and reload the frontend.
+
+## Gallery · all 37 Plus cards
+
+Download the [offline demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) and open it locally in a browser. Select a group and switch between Normal and Compact. Try the simulated light, its brightness slider and the switch. Other service attempts are logged in the demo instead of reaching a device. Native camera players are represented by placeholders.
+
+| Group | Included cards | Desktop | Phone |
+| --- | --- | --- | --- |
+| Home · 6 | Welcome, Room, Weather, Temperature, Gauge, Temperature & Humidity | [Normal](docs/plus-home-normal.jpg) | [Compact](docs/plus-home-compact.jpg) |
+| People · 6 | Title, Chips, Person, Scenes, Battery, Alerts | [Normal](docs/plus-people-normal.jpg) | [Compact](docs/plus-people-compact.jpg) |
+| Controls · 7 | Luma Light, Switch, Climate, Fan, Select, Number, Action Button | [Normal](docs/plus-controls-normal.jpg) | [Compact](docs/plus-controls-compact.jpg) |
+| Media · 4 | Media Player, Frigate, Vacuum Commander, Animated Gate | [Normal](docs/plus-media-normal.jpg) | [Compact](docs/plus-media-compact.jpg) |
+| Network · 6 | NAS, Server, Speedtest, Pi-hole, UniFi, UniFi Command Center | [Normal](docs/plus-network-normal.jpg) | [Compact](docs/plus-network-compact.jpg) |
+| Devices · 6 | Bambu Print, AMS and Camera, HP Printer, Home Connect Washer, AlecoAir | [Normal](docs/plus-devices-normal.jpg) | [Compact](docs/plus-devices-compact.jpg) |
+| Sensors · 2 | Sensor Meter and Sensor Graph | [Normal](docs/plus-sensors-normal.jpg) | [Compact](docs/plus-sensors-compact.jpg) |
+
+## Add a Plus card
+
+Search for **Nacre Glass Plus** in the card picker, or use one of these YAML examples. Replace the sample IDs first. Pick a gauge range that matches your sensor and its unit. The 0–5 kW scale below is illustrative, not a device rating.
+
+```yaml
+type: custom:nacre-plus-gauge-card
+entity: sensor.solar_power_kw
+name: Solar power
+min: 0
+max: 5
+decimals: 2
+layout: normal
+```
+
+```yaml
+type: custom:nacre-plus-luma-control-card
+entity: light.pendant
+title: Pendant
+layout: compact
+```
+
+The [seven-view Sections example](examples/plus-dashboard.yaml) contains all 37 types. **Import only into a new empty dashboard**, after reviewing entity IDs, routes and discovery settings. Unlike the demo, installed cards can operate devices, including gates, lights, scenes, switches, media, fans and vacuum cleaners. `read_only` is not a universal Plus lock or a substitute for Home Assistant permissions.
 
 ### Use an existing Orbit configuration
 
-1. Install or update Nacre Glass and fully reload the frontend. The single existing Nacre resource suffices. **Keep Orbit installed while any view still uses its types.** Neither your dashboard YAML nor your resources are migrated automatically.
-2. Back up the dashboard. Duplicate one Orbit card in a test view and change just its `type` using the [catalog](CATALOG.md). Keep your entity IDs and other options. For example:
+The Plus collection reuses the control logic and configuration editors from [Orbit Lovelace 1.22.0](https://github.com/Liionboy/orbit-lovelace/releases/tag/v1.22.0) with independent element names and Lucent presentation. Keep Orbit installed while any views still use its types. Back up your dashboard, duplicate a card in a test view and change just its top-level `type` using the [catalog](CATALOG.md). Check controls and navigation before replacing the original. To undo, restore the original `type` or your backup.
 
 ```yaml
 type: custom:nacre-plus-room-card
@@ -24,13 +70,23 @@ temperature_entity: sensor.living_temperature
 humidity_entity: sensor.humidity
 climate_entity: climate.living
 entity_1: light.pendant
-layout: compact
+entity_2: switch.terrace
+layout: normal
 design: modern
 ```
 
-3. Check labels, navigation, permissions and controls before replacing an original. To undo, restore the original `type` or your backup. Before downgrading Nacre to 0.1.x remove Plus types or revert them to Orbit; the original eight don't need migration.
+The simpler `custom:nacre-room-card` takes `entity` instead. **Original and Plus configurations are not interchangeable.**
 
-**Plus controls can operate real devices**, including gates, lights, scenes, switches, media, fans and vacuum cleaners. Check each card's configuration and service permissions. The original cards' `read_only` option is not a universal Plus lock. The sample Sections dashboard has seven views with fictitious IDs and routes. Only import it into a new empty dashboard after replacing or removing the sample entities, including any auto-discovery settings. The offline demo uses simulated entities, logs commands locally instead of operating devices, and uses placeholders for native media. It is not a Home Assistant installation.
+## Install
+
+For Home Assistant 2026.11 or newer, as an administrator:
+
+1. Open **Settings → Marketplace → Add from link**. Connect GitHub if prompted.
+2. Enter `https://github.com/Liionboy/nacre-glass` and select **Add**. Choose **Dashboard** if asked for a type.
+3. Open **Nacre Glass**, select **Install** and reload your browser or Companion frontend. For YAML-managed resources, add the JavaScript module shown by the install dialog once instead of duplicating it.
+4. Edit a dashboard, add a card, search for **Nacre Glass** and select an entity. Available updates appear in **Settings → Updates**.
+
+This is a custom repository, not a claim of inclusion in the official catalog. See [Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#custom-repositories). For a manual install instead, copy `nacre-glass.js` from the release to `config/www/` and register `/local/nacre-glass.js` as a JavaScript module. Do not load both versions.
 
 ## Original collection
 
@@ -45,17 +101,6 @@ Download the demo HTML and open it in a browser. Try the evening/night button, l
 Weather, Room, Climate, Gauge and Energy use layered glass numerals with highlights in the card tint. The digits are 20% smaller than the original Liquid design study, with separate, unboxed units. Secondary readings use a droplet, arrow or bolt to distinguish humidity, target temperature and the second energy sensor. Long or scientific readings fall back to wrapping text instead of losing precision. The complete reading stays in the accessible label and tooltip.
 
 On narrow Room, Climate and Gauge cards the artwork moves above the reading and replaces the decorative arrow. Tap the card as before for More Info. No new configuration is needed. Light, Media and Switch retain their original presentation.
-
-## Install
-
-For Home Assistant 2026.11 or newer, as an administrator:
-
-1. Open **Settings → Marketplace → Add from link**. Connect GitHub if prompted.
-2. Enter `https://github.com/Liionboy/nacre-glass` and select **Add**. Choose **Dashboard** if asked for a type.
-3. Open **Nacre Glass**, select **Install** and reload your browser or Companion frontend. For YAML-managed resources, add the JavaScript module shown by the install dialog once instead of duplicating it.
-4. Edit a dashboard, add a card, search for **Nacre Glass** and select an entity. Available updates appear in **Settings → Updates**.
-
-This is a custom repository, not a claim of inclusion in the official catalog. See [Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#custom-repositories). For a manual install instead, copy `nacre-glass.js` from the release to `config/www/` and register `/local/nacre-glass.js` as a JavaScript module. Do not load both versions.
 
 ## Cards
 
@@ -91,7 +136,7 @@ finish: frost
 
 ## Development and limits
 
-`nacre-glass.js` is the generated distribution file. Edit `src/` and `scripts/build.mjs`, never the generated module or pinned inputs. The build verifies the SHA-256 of the upstream release, scopes the card and editor names, attaches the glass drawing layer and generates the [catalog](CATALOG.md) and [mapping](suite.json). To build and test with Node 22+:
+`nacre-glass.js` is the generated distribution file. Edit `src/` and `scripts/build.mjs`, never the generated module or pinned inputs. The build verifies the SHA-256 of the upstream release, scopes the card and editor names, assembles the per-card Lucent artwork and runtime layer and generates the [catalog](CATALOG.md) and [mapping](suite.json). To build and test with Node 22+:
 
 ```sh
 npm ci
@@ -104,6 +149,6 @@ node test/export.mjs   # produce artifacts/nacre-demo.html
 node scripts/showcase.mjs # Plus gallery, screenshots and example dashboard
 ```
 
-The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
+The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check 370 populated Lucent mounts at five widths across both layouts, scene changes and scale guards, all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
 
 MIT · [License](LICENSE) · [Pinned inputs, redistribution and test notes](VENDOR.md)

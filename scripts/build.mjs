@@ -2,6 +2,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import assert from "node:assert/strict";
 import { catalog } from "../src/catalog.mjs";
+import { compositions } from "../src/lucent.mjs";
 const read = (file) => fs.readFileSync(file, "utf8");
 const write = (file, s) => fs.writeFileSync(file, s);
 const upstream = read("vendor/orbit/dist/orbit-lovelace.js");
@@ -44,6 +45,9 @@ const cards = types.map((original) => {
   };
 });
 const mapping = Object.fromEntries(cards.map((c) => [c.original, c.type]));
+const slugs = cards.map((c) => c.type.slice(11, -5));
+assert.deepEqual(Object.keys(compositions).sort(), slugs.toSorted());
+assert.equal(new Set(Object.values(compositions).map((p) => p.svg)).size, 37);
 mapping["ha-orbit-chips-editor"] = "nacre-plus-chips-editor";
 Object.assign(mapping, {
   "living-temperature-card": "nacre-plus-living-temperature-card",
@@ -61,6 +65,17 @@ function once(before, after) {
   assert.equal(port.split(before).length, 2, before);
   port = port.replace(before, () => after);
 }
+// The scene and compact header are both owned by the presentation layer.
+once(
+  "const ownsNode = node => !node.classList?.contains('orbit-tile');",
+  "const ownsNode = node => !node.classList?.contains('orbit-tile') && !node.classList?.contains('lc-art');",
+);
+// Surface the existing capability-gated dimmer when the detailed panel is closed.
+// The same bindEvents method owns input/change in both views; never mount two.
+once(
+  'return `<div class="compact-control light-compact">${power}${toggle}</div>`;',
+  'const dimmer = this.supportsBrightness && Number.isFinite(this.attrs.brightness) ? `<div class="lc-dimmer"><output data-brightness-label>${brightness}%</output><input class="range" type="range" min="1" max="100" step="1" data-control="brightness" aria-label="Brightness" value="${brightness || 1}" ${this.unavailable || this._pending ? "disabled" : ""}></div>` : ""; return `<div class="compact-control light-compact">${power}${toggle}</div>${dimmer}${this._feedback ? `<div class="feedback ${this._error ? "error" : ""}" role="status">${escapeHtml(this._feedback)}</div>` : ""}`;',
+);
 once(
   "type=types.includes(card.localName)?card.localName:type;",
   "type=types.includes(card.localName)?card.localName:type;\n  nacreAttach(card,type);",
@@ -82,8 +97,12 @@ port = port.replace(
 const meta = Object.fromEntries(
   cards.map(({ type, original, docs, version, ...rest }) => [type, rest]),
 );
-const core = read("src/core.js");
 const version = JSON.parse(read("package.json")).version;
+const core = read("src/core.js").replace(
+  "/* PLUS */",
+  () =>
+    `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentProfiles=${JSON.stringify(compositions)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,
+);
 const resource = core.replace(
   "/* PLUS */",
   () =>
@@ -118,7 +137,7 @@ write(
 );
 write(
   "CATALOG.md",
-  `# Nacre Glass Plus · ${cards.length} cards\n\nIncluded in nacre-glass.js in addition to the [eight original cards](README.md#cards). Each Plus card has an independent type. To adapt a copy of an Orbit card, change only its top-level \`type\` as shown; the linked documentation describes the options at the pinned release. Ignore standalone installation steps and the old type in linked examples.\n\n| Card & options | Orbit type | Nacre Glass type |\n| --- | --- | --- |\n` +
+  `# Nacre Glass Plus · Lucent · ${cards.length} cards\n\nIncluded in nacre-glass.js in addition to the [eight original cards](README.md#cards). Each Plus card has an independent type. To adapt a copy of an Orbit card, change only its top-level \`type\` as shown; the linked documentation describes the options at the pinned release. Ignore standalone installation steps and the old type in linked examples.\n\n| Card & options | Orbit type | Nacre Glass type |\n| --- | --- | --- |\n` +
     cards
       .map(
         (c) =>

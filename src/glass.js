@@ -10,10 +10,9 @@ function glassCSS(type, p) {
     : title
       ? ".title-icon"
       : "ha-card";
-  const drawing = `<svg xmlns="http://www.w3.org/2000/svg" width="124" height="106" viewBox="0 0 124 106" fill="none" stroke="${colors[p.tint]}" stroke-linecap="round" stroke-linejoin="round"><g opacity=".14">${repeat(10, (i) => `<path d="M0 ${90 + i * 2}Q48 ${68 + i * 4} 64 ${39 + i * 5}T128 ${16 + i * 3}" stroke-width=".65"/>`)}</g><path transform="translate(54 13) scale(1.25)" stroke-width="1.35" opacity=".18" d="${p.path}"/></svg>`;
-  return `:host{--ng-accent:${colors[p.tint]};--ng-fog:rgba(17,21,44,.74);--ng-line:#ffffff29;--ng-panel:#e5f1ff0d;--ng-motif:url("data:image/svg+xml,${encodeURIComponent(drawing)}");color-scheme:dark;--primary-text-color:#f8fbff;--secondary-text-color:#cdd5e8;--disabled-text-color:#a1acc5;--divider-color:#ffffff30;--card-background-color:#202640;--ha-card-background:#202640;--primary-background-color:#161d33;--secondary-background-color:#252e48;--orbit-theme-muted:#cdd5e8;--orbit-theme-line:#ffffff35;--orbit-theme-card-radius:24px;--orbit-theme-shell-background:transparent;--orbit-theme-strip-background:none;--orbit-theme-metric-background:var(--ng-panel);--orbit-theme-accent:var(--ng-accent);--orbit-theme-accent-2:#95bcff;--orbit-theme-temperature-color:#ffcaab;--orbit-theme-humidity-color:#87e8fa;--orbit-theme-shadow:0 12px 30px -14px #0509207d;--ng-light:linear-gradient(130deg,#ffffff16,transparent 58%,#ffffff04);font-family:var(--ha-font-family-body,system-ui,sans-serif)}
+  return `:host{--ng-accent:${colors[p.tint]};--ng-fog:rgba(17,21,44,.74);--ng-line:#ffffff29;--ng-panel:#e5f1ff0d;color-scheme:dark;--primary-text-color:#f8fbff;--secondary-text-color:#cdd5e8;--disabled-text-color:#a1acc5;--divider-color:#ffffff30;--card-background-color:#202640;--ha-card-background:#202640;--primary-background-color:#161d33;--secondary-background-color:#252e48;--orbit-theme-muted:#cdd5e8;--orbit-theme-line:#ffffff35;--orbit-theme-card-radius:24px;--orbit-theme-shell-background:transparent;--orbit-theme-strip-background:none;--orbit-theme-metric-background:var(--ng-panel);--orbit-theme-accent:var(--ng-accent);--orbit-theme-accent-2:#95bcff;--orbit-theme-temperature-color:#ffcaab;--orbit-theme-humidity-color:#87e8fa;--orbit-theme-shadow:0 12px 30px -14px #0509207d;--ng-light:linear-gradient(130deg,#ffffff16,transparent 58%,#ffffff04);font-family:var(--ha-font-family-body,system-ui,sans-serif)}
   :host([data-orbit-satin]){--ng-light:linear-gradient(155deg,#ffffff40,transparent 38%,#ffffff05 70%,#ffffff15)}
-  :host(:defined) ${target}{--ng-surface:var(--ng-fog);background-color:var(--ng-fog)!important;background-image:${chips || title ? "" : "var(--ng-motif),"}var(--ng-light),radial-gradient(ellipse at 98% 5%,color-mix(in srgb,var(--ng-accent) 18%,transparent),transparent 80%)!important;background-position:right top!important;background-repeat:no-repeat!important;-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border:1px solid var(--ng-line)!important;border-top-color:#ffffff63!important;border-left-color:#ffffff45!important}
+  :host(:defined) ${target}{--ng-surface:var(--ng-fog);background-color:var(--ng-fog)!important;background-image:var(--ng-light),radial-gradient(ellipse at 98% 5%,color-mix(in srgb,var(--ng-accent) 18%,transparent),transparent 80%)!important;background-position:right top!important;background-repeat:no-repeat!important;-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border:1px solid var(--ng-line)!important;border-top-color:#ffffff63!important;border-left-color:#ffffff45!important}
   ${
     title || chips
       ? ""
@@ -35,7 +34,7 @@ function glassCSS(type, p) {
     :host(:defined) [data-ng-value]::after{content:'';position:absolute;inset:auto 0 0;height:min(100%,1.1em);pointer-events:none;background:var(--ng-number) left center/contain no-repeat}
     :host(:defined) .reading-value[data-ng-value]{font-size:max(14px,1em);display:inline-block}
   }
-  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:host{--ng-fog:#11152c;--ng-motif:none}:host(:defined) ${target}{backdrop-filter:none;-webkit-backdrop-filter:none}}
+  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:host{--ng-fog:#11152c}:host(:defined) ${target}{backdrop-filter:none;-webkit-backdrop-filter:none}}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:host{--ng-fog:#151b34}}`;
 }
 function nacreAttach(card, type) {
@@ -49,12 +48,15 @@ function nacreAttach(card, type) {
   let sheet = glassSheets.get(key);
   if (!sheet) {
     sheet = new CSSStyleSheet();
-    sheet.replaceSync(glassCSS(key, profile));
+    sheet.replaceSync(glassCSS(key, profile) + lucentCSS(key.slice(11, -5)));
     glassSheets.set(key, sheet);
   }
   if (!root.adoptedStyleSheets.includes(sheet))
     root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-  if (card.isConnected && profile.reading) watchReadings(card, root, profile);
+  if (card.isConnected) {
+    lucentUpdate(card, root, key.slice(11, -5));
+    if (profile.reading) watchReadings(card, root, profile);
+  }
 }
 function nacreLifecycle(C) {
   const p = C.prototype,
@@ -68,6 +70,7 @@ function nacreLifecycle(C) {
   p.disconnectedCallback = function (...args) {
     glassObservers.get(this)?.disconnect();
     glassObservers.delete(this);
+    lucentDetach(this);
     return disconnect?.apply(this, args);
   };
 }

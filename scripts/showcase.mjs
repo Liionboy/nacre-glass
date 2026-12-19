@@ -139,6 +139,7 @@ function show(groups, entries, icons) {
   }
   const labels = {
     "light.example": "Pendant",
+    "cover.example": "Garden gate",
     "switch.example": "Terrace",
     "climate.example": "Bedroom",
     "person.example": "Alex",
@@ -161,6 +162,19 @@ function show(groups, entries, icons) {
   };
   for (const [id, name] of Object.entries(labels))
     if (states[id]) states[id].attributes.friendly_name = name;
+  compactConfigs["ha-vacuum-commander-card"].title = "Robot vacuum";
+  compactConfigs["ha-gauge-orbit-card"] = {
+    entity: "sensor.generation",
+    name: "Solar power",
+    min: 0,
+    max: 5,
+    decimals: 2,
+  };
+  states["sensor.generation"] = {
+    entity_id: "sensor.generation",
+    state: "3.2",
+    attributes: { friendly_name: "Solar power", unit_of_measurement: "kW" },
+  };
   compactHass.formatEntityState = (s) =>
     s.state +
     (s.attributes.unit_of_measurement
@@ -189,8 +203,23 @@ function show(groups, entries, icons) {
     "hass-more-info",
     (e) => (note.textContent = "More Info · " + e.detail.entityId),
   );
-  compactHass.callService = async (domain, service) => {
+  compactHass.callService = async (domain, service, data) => {
     note.textContent = "Simulated only · " + domain + "." + service;
+    const id = data?.entity_id;
+    if (
+      !["light.example", "switch.example"].includes(id) ||
+      !["turn_on", "turn_off", "toggle"].includes(service)
+    )
+      return;
+    const old = states[id];
+    const on =
+      service === "toggle" ? old.state !== "on" : service === "turn_on";
+    const attributes = { ...old.attributes };
+    if (Number.isFinite(data.brightness_pct))
+      attributes.brightness = Math.round(data.brightness_pct * 2.55);
+    states[id] = { ...old, attributes, state: on ? "on" : "off" };
+    for (const card of main.querySelectorAll("section > *"))
+      card.hass = { ...compactHass, states: { ...states } };
   };
   document.addEventListener(
     "click",
@@ -244,7 +273,7 @@ function show(groups, entries, icons) {
 }
 const html = `<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nacre Glass Plus · Preview</title>
 <style>*{box-sizing:border-box}body{max-width:1020px;margin:auto;padding:30px;color:white;font:14px system-ui,sans-serif;background:#141a36 url(data:image/jpeg;base64,${fs.readFileSync("docs/silk.jpg").toString("base64")}) center/cover fixed}header,nav{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}h1{font-size:23px;margin:0;letter-spacing:-.04em}b{color:#8bf1dc}small,output{color:#e2e4f2}output{display:block;margin:10px 0 24px}select{font:inherit;background:#1a213fde;color:white;border:1px solid #fff4;padding:10px 16px;border-radius:20px;min-height:44px}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}section{display:flex;flex-direction:column;gap:16px;min-width:0}section>*{min-width:0}footer{margin-top:24px;color:#cfdaed}@media(max-width:700px){body{padding:16px}main{grid-template-columns:minmax(0,1fr)}h1{font-size:21px}}@media(max-width:365px){select{padding:8px}nav{gap:6px}}</style>
-<header><h1>Nacre Glass <b>Plus</b></h1><nav><select id="page" aria-label="Collection"></select><select id="layout" aria-label="Layout"><option value="normal">Normal</option><option value="compact">Compact</option></select></nav></header><output></output><main></main><footer>37 cards · Offline preview · ${suite.version}</footer>
+<header><h1>Nacre Glass <b>Lucent</b></h1><nav><select id="page" aria-label="Collection"></select><select id="layout" aria-label="Layout"><option value="normal">Normal</option><option value="compact">Compact</option></select></nav></header><output></output><main></main><footer>37 cards · Offline preview · ${suite.version}</footer>
 <script>${read("nacre-glass.js")}</script><script>${compactFixtures.toString()}\n(${show.toString()})(${JSON.stringify(groups)},${JSON.stringify(suite.cards)},${JSON.stringify(icons)})</script>
 <details><summary>Preview icon credits</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${notices.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</pre></details></html>`;
 fs.writeFileSync("artifacts/nacre-plus-demo.html", html);
@@ -252,7 +281,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME });
 try {
   const p = await browser.newPage({
       offline: true,
-      viewport: { width: 1020, height: 840 },
+      viewport: { width: 1020, height: 2800 },
     }),
     errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -273,7 +302,7 @@ try {
     [1020, "normal"],
     [390, "compact"],
   ]) {
-    await p.setViewportSize({ width, height: 840 });
+    await p.setViewportSize({ width, height: 2800 });
     await p.selectOption("#layout", layout);
     for (const [name, group] of Object.entries(groups)) {
       await p.selectOption("#page", name);
@@ -292,14 +321,60 @@ try {
         name + " " + layout,
       );
       mounts += group.length;
-      if (name === "Home" || name === "Controls")
-        await p.screenshot({
+      if (group.length)
+        await p.locator("body").screenshot({
           path: `docs/plus-${name.toLowerCase()}-${layout}.jpg`,
           quality: 92,
-          fullPage: true,
+          animations: "disabled",
         });
     }
   }
+  await p.setViewportSize({ width: 980, height: 1480 });
+  await p.selectOption("#layout", "normal");
+  await p.selectOption("#page", "Controls");
+  const dimmer = p.locator("nacre-plus-luma-control-card .lc-dimmer input");
+  await dimmer.fill("72");
+  await dimmer.dispatchEvent("change");
+  await p.waitForFunction(
+    () => compactHass.states["light.example"].attributes.brightness === 184,
+  );
+  // Four production elements in an editorial grid, not a second renderer.
+  await p.evaluate(() => {
+    const main = document.querySelector("main");
+    main.replaceChildren();
+    const add = (slug, params = {}) => {
+      const type = "custom:nacre-plus-" + slug + "-card";
+      const config = views
+        .flatMap((v) => v.sections.flatMap((s) => s.cards))
+        .find((c) => c.type === type);
+      const card = document.createElement(type.slice(7));
+      card.setConfig({ ...config, ...params });
+      card.hass = compactHass;
+      main.append(card);
+    };
+    main.style.cssText = "padding:20px;align-items:start";
+    add("room", { title: "Living" });
+    add("weather", {
+      show_time: false,
+      show_date: false,
+      show_forecast: false,
+      outdoor_temperature_entity: "",
+    });
+    add("luma-control");
+    add("gauge");
+  });
+  await p.waitForFunction(() =>
+    [...document.querySelectorAll("main>*")].every((c) =>
+      c.shadowRoot.querySelector("[data-ng-value]"),
+    ),
+  );
+  await p
+    .locator("main")
+    .screenshot({
+      path: "docs/lucent.jpg",
+      quality: 96,
+      animations: "disabled",
+    });
   assert.deepEqual(errors, []);
   console.log(
     "Offline Plus demo:",

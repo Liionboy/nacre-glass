@@ -115,6 +115,7 @@ export const catalog = {
     "Luma Light",
     "honey",
     "M18 34C18 27 10 27 10 17A14 14 0 1 1 38 17C38 27 30 27 30 34ZM20 41H28M24 34V22L18 17M24 22L30 17",
+    ".lc-dimmer output",
   ],
   "pihole-control-card": [
     "Pi-hole",

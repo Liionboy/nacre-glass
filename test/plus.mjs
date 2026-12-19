@@ -227,7 +227,26 @@ try {
                     n.getClientRects().length > 0,
                   ],
                 );
-              if (JSON.stringify(signature(a)) !== JSON.stringify(signature(b)))
+              const next = signature(b);
+              // Lucent also exposes brightness with the advanced light panel closed.
+              // Compare all inherited controls, not this additional range (tested separately).
+              if (
+                type === "nacre-plus-luma-control-card" &&
+                b.shadowRoot.querySelector(".lc-dimmer input")
+              ) {
+                const controls = [
+                  ...b.shadowRoot.querySelectorAll(
+                    "button,input,select,a,textarea,[role=button]",
+                  ),
+                ];
+                next.splice(
+                  controls.indexOf(
+                    b.shadowRoot.querySelector(".lc-dimmer input"),
+                  ),
+                  1,
+                );
+              }
+              if (JSON.stringify(signature(a)) !== JSON.stringify(next))
                 issues.push(type + " controls");
               const node = (el) =>
                 el.shadowRoot.querySelector(

@@ -1,0 +1,473 @@
+/* The host's own card width drives each composition, never the viewport. */
+:host(:defined) ha-card:is(ha-card) {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  border-radius: var(--lc-round, 30px) !important;
+  background:
+    radial-gradient(ellipse at 86% 16%, var(--lc-light), transparent 74%),
+    linear-gradient(147deg, #ffffff13, #ffffff00 44%), var(--lc-deep) !important;
+  border: 1px solid #ffffff47 !important;
+  border-top-color: #ffffffbc !important;
+  border-left-color: #ffffff83 !important;
+  color: white;
+}
+:host(:defined:not([data-orbit-glow])) ha-card:is(ha-card) {
+  box-shadow:
+    0 12px 26px -13px #05082088,
+    inset 0 1px 3px #ffffff42,
+    inset 0 -3px 8px #c6e4ff24 !important;
+}
+:host(:defined) ha-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 2px #fff9,
+    inset 0 1px 3px #fff6,
+    inset -2px -3px 11px #e6ecff23;
+  background: linear-gradient(
+    152deg,
+    #fff1,
+    transparent 25%,
+    transparent 84%,
+    #fff1
+  );
+  opacity: 1;
+}
+:host(:defined) ha-card .lc-art {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: 2%;
+  top: 0;
+  width: var(--lc-size);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+:host(:defined) ha-card :is(.shell.shell, .cc-shell.cc-shell) {
+  background: transparent !important;
+}
+:host(:defined) ha-card.orbit-card.orbit-card,
+:host(:defined) ha-card :is(.shell.shell, .cc-shell.cc-shell) {
+  padding: clamp(14px, 5.6cqi, 26px) !important;
+  box-sizing: border-box;
+  box-shadow: none !important;
+  border: none !important;
+  min-width: 0;
+}
+:host(:defined) ha-card .shell.shell::after,
+:host(:defined) ha-card .shell.shell::before {
+  display: none !important;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .header,
+    .head,
+    .cc-header,
+    .topline,
+    .orbit-tile,
+    .identity,
+    .heading,
+    .person
+  )
+  :is(
+    .title,
+    .name,
+    h2,
+    .cc-title,
+    .player-name,
+    .header-title,
+    .orbit-tile-name
+  ) {
+  font-size: clamp(18px, 5.5cqi, 26px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.042em !important;
+  line-height: 1.13 !important;
+  color: #fff !important;
+  white-space: normal !important;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  max-height: none !important;
+  margin: 0 !important;
+  text-shadow: 0 1px 6px #10183040;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .eyebrow,
+    .cc-eyebrow,
+    .orbit-tile-icon,
+    .brand-mark,
+    .brand-icon,
+    .cc-mark
+  ) {
+  display: none !important;
+}
+:host(:defined)
+  ha-card
+  :is(.icon-wrap, .orbit:not(button), .identity-icon, .mark) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  width: 23px !important;
+  height: 26px !important;
+  flex: 0 0 23px !important;
+  --mdc-icon-size: 21px;
+}
+:host(:defined) ha-card :is(.orbit-tile, .header, .head, .topline, .cc-header) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 7px !important;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 !important;
+}
+:host(:defined) ha-card .orbit-tile.orbit-tile {
+  display: flex !important;
+  flex-wrap: wrap;
+  min-height: var(--lc-top);
+  max-width: var(--lc-space);
+  margin: 0 0 7px !important;
+  justify-content: flex-start;
+}
+:host(:defined) ha-card .orbit-tile-copy {
+  min-width: 0;
+  flex: 1 1 98px;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .orbit-tile-state,
+    .orbit-tile-state-text,
+    .subtitle,
+    .summary:not(.room),
+    .status,
+    .meta
+  ) {
+  letter-spacing: normal;
+}
+:host(:defined) ha-card :is(.identity, .brand, .cc-brand) {
+  min-width: 0;
+  max-width: 100%;
+  gap: 8px !important;
+  flex-wrap: wrap;
+}
+:host(:defined) ha-card :is(.pill, .badge, .state-pill, .live, .cc-status) {
+  border-color: #ffffff35 !important;
+  border-radius: 50px !important;
+  background: #11142951 !important;
+  color: #f6f7ff !important;
+  max-width: 100%;
+  white-space: normal !important;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .metric,
+    .stat,
+    .cc-stat,
+    .reading:not([data-ng-value]),
+    .sensor,
+    .humidity-tile,
+    .temperature,
+    .row,
+    .slot,
+    .section,
+    .tile,
+    .info-grid .info
+  ) {
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: #d1e6ff0b !important;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .metrics,
+    .consumption,
+    .sensor-grid,
+    .info-grid,
+    .humidity-grid,
+    .temperatures,
+    .stats,
+    .rows,
+    .entries,
+    .ink-list,
+    .slots,
+    .controls:not(:empty),
+    .panel,
+    .meter-panel,
+    .series,
+    .grid,
+    .cc-stats
+  ) {
+  border-radius: 21px !important;
+  border: 1px solid #ffffff26 !important;
+  background: linear-gradient(125deg, #d9faff14, #fff0), #0b11212e !important;
+  box-shadow: inset 0 1px 2px #fff2 !important;
+  box-sizing: border-box;
+  padding: 6px;
+  gap: 5px !important;
+  min-width: 0;
+}
+:host(:defined)
+  ha-card
+  :is(
+    .quick,
+    .control,
+    .info-button,
+    .room-icon,
+    .step-button,
+    .controls-toggle,
+    .oscillate,
+    .ctrl-btn,
+    .quick-btn,
+    .control-btn,
+    .toggle,
+    button.power,
+    button.stepper
+  ) {
+  border-radius: 28px !important;
+  border: 1px solid #ffffff50 !important;
+  box-shadow:
+    inset 0 1px 3px #ffffff70,
+    0 3px 8px #0e102834 !important;
+  background:
+    linear-gradient(138deg, #fff3, #ffffff07 60%, #fff2), #23182c33 !important;
+  color: #fff !important;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+:host(:defined) ha-card button:not(:disabled):active {
+  filter: brightness(1.13);
+}
+:host(:defined) ha-card :is(.track, .bar:not(.track .bar), .meter) {
+  border-radius: 24px;
+}
+:host(:defined) ha-card :is(.footer, .cc-footer) {
+  border-top: none !important;
+  opacity: 0.92;
+}
+:host([data-orbit-layout="compact"]) ha-card:is(ha-card) {
+  --lc-round: 23px;
+  --lc-size: 28%;
+  --lc-top: 22cqi;
+  --lc-space: 70%;
+}
+:host([data-orbit-layout="compact"])
+  ha-card
+  :is(.shell.shell, .cc-shell.cc-shell) {
+  padding: clamp(10px, 4cqi, 19px) !important;
+}
+:host([data-orbit-layout="compact"]) ha-card .orbit-tile-name.orbit-tile-name {
+  font-size: clamp(16px, 5cqi, 21px) !important;
+}
+:host([data-orbit-satin]) ha-card::after {
+  background: linear-gradient(
+    148deg,
+    #fff3,
+    transparent 26%,
+    transparent 75%,
+    #fff2
+  );
+}
+@container (max-width:265px) {
+  :host(:defined) ha-card .shell.shell {
+    padding: 11px !important;
+  }
+  :host(:defined) ha-card .orbit-tile.orbit-tile {
+    max-width: 100%;
+    min-height: 0;
+  }
+  :host(:defined) ha-card .lc-art.lc-art {
+    position: relative !important;
+    inset: auto !important;
+    margin: 0 auto 6px !important;
+    width: 27% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: var(--lc-ratio, 1) !important;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+  :host(:defined)
+    ha-card
+    :is(
+      .controls,
+      .metrics,
+      .rows,
+      .slots,
+      .panel,
+      .series,
+      .info-grid,
+      .grid,
+      .humidity-grid,
+      .temperatures,
+      .sensor-grid,
+      .consumption
+    ) {
+    padding: 2px !important;
+    gap: 3px !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :host(:defined) ha-card:is(ha-card) {
+    background: #11172b !important;
+  }
+  :host(:defined) ha-card .lc-art {
+    opacity: 0.55;
+  }
+}
+@media (forced-colors: active) {
+  :host(:defined) ha-card .lc-art {
+    display: none !important;
+  }
+}
+@container (max-width:265px) {
+  :host(:defined)
+    ha-card
+    .lc-art.lc-art:is([data-scene="select"], [data-scene="number"]) {
+    position: absolute !important;
+    inset: 10px auto auto 7px !important;
+    z-index: 2;
+    width: 32px !important;
+    margin: 0 !important;
+    border-radius: 0;
+  }
+  :host(:defined)
+    ha-card:has(.lc-art:is([data-scene="select"], [data-scene="number"]))
+    .head
+    .info
+    .orbit {
+    opacity: 0;
+  }
+  :host([data-orbit-layout="compact"])
+    ha-card:has(.lc-art:is([data-scene="select"], [data-scene="number"]))
+    .orbit-tile {
+    padding-left: 34px !important;
+  }
+}
+@container (max-width:265px) {
+  :host(:defined) ha-card .cc-shell.cc-shell {
+    padding: 9px !important;
+  }
+  :host(:defined) ha-card .cc-layout.cc-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  :host(:defined)
+    ha-card
+    :is(
+      .cc-center,
+      .cc-rail,
+      .cc-roster,
+      .cc-roster-list,
+      .cc-stats,
+      .cc-topology,
+      .cc-rail-card,
+      .cc-roster-row,
+      .cc-shell,
+      .cc-layout
+    ) {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+  :host(:defined)
+    ha-card
+    :is(
+      .cc-center,
+      .cc-rail,
+      .cc-roster,
+      .cc-rail-card,
+      .cc-stats,
+      .cc-roster-row
+    ) {
+    padding: 5px !important;
+  }
+  :host(:defined) ha-card .cc-topology.cc-topology {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 4px;
+  }
+  :host(:defined) ha-card .cc-topology :is(.cc-core, .cc-node) {
+    position: relative !important;
+    transform: none !important;
+    inset: auto !important;
+    margin: auto;
+    max-width: 100% !important;
+  }
+  :host(:defined) ha-card .cc-topology svg {
+    display: none !important;
+  }
+  :host(:defined)
+    ha-card
+    :is(
+      .compact-control,
+      .compact-control .actions,
+      .target-row,
+      .consumption,
+      .consumption .reading
+    ) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  :host(:defined) ha-card .consumption .reading {
+    flex: 1 1 98px !important;
+  }
+  :host(:defined) ha-card .consumption .reading-value {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+  :host(:defined) ha-card .target-row .stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+}
+@container (min-width:266px) {
+  :host(:defined)
+    ha-card:has(.lc-art:is([data-scene="room"], [data-scene="luma-control"]))
+    .shell.shell {
+    min-height: 59.1cqi !important;
+  }
+  :host(:defined) ha-card .lc-art.lc-art[data-scene="title"] {
+    width: min(25%, 68px) !important;
+  }
+  :host(:defined) ha-card .lc-art.lc-art[data-scene="bambu-ams"] {
+    width: 29% !important;
+  }
+  :host(:defined)
+    ha-card:has(.lc-art[data-scene="bambu-ams"])
+    .shell
+    > .identity {
+    min-height: 22cqi !important;
+    width: 69% !important;
+  }
+}

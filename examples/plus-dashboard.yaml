@@ -35,9 +35,10 @@
               }
             },
             {
-              "entity": "sensor.power",
+              "entity": "sensor.generation",
+              "name": "Solar power",
               "min": 0,
-              "max": 100,
+              "max": 5,
               "decimals": 2,
               "type": "custom:nacre-plus-gauge-card",
               "design": "modern",
@@ -303,6 +304,7 @@
               "entity": "vacuum.example",
               "battery_entity": "sensor.battery",
               "rooms": [],
+              "title": "Robot vacuum",
               "type": "custom:nacre-plus-vacuum-commander-card",
               "design": "modern",
               "layout": "normal",
