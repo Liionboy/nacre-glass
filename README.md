@@ -8,9 +8,9 @@ Eight frosted-glass dashboard cards for Home Assistant. One JavaScript module, o
 
 Download the demo HTML and open it in a browser. Try the evening/night button, light, switch and playback controls. The demo uses fictional states, Romanian labels and a custom grid, not a connection to your home. The header, background switch and footer are part of the demo, not installed dashboard chrome.
 
-## New in 0.1.1 · Pearl numerals
+## New in 0.1.2 · Liquid numerals
 
-Weather, Room, Climate, Gauge and Energy now use original rounded numerals with a pearl gradient, tinted fractional digits and a raised unit badge. Secondary readings use a droplet, arrow or bolt to distinguish humidity, target temperature and the second energy sensor. Long or scientific readings fall back to wrapping text instead of losing precision. The complete reading stays in the accessible label and tooltip.
+Weather, Room, Climate, Gauge and Energy use layered glass numerals with highlights in the card tint. The digits are 20% smaller than the original Liquid design study, with separate, unboxed units. Secondary readings use a droplet, arrow or bolt to distinguish humidity, target temperature and the second energy sensor. Long or scientific readings fall back to wrapping text instead of losing precision. The complete reading stays in the accessible label and tooltip.
 
 On narrow Room, Climate and Gauge cards the artwork moves above the reading and replaces the decorative arrow. Tap the card as before for More Info. No new configuration is needed. Light, Media and Switch retain their original presentation.
 

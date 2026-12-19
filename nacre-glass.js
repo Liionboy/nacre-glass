@@ -1,4 +1,4 @@
-/* Nacre Glass 0.1.1 · MIT · Liionboy. No runtime dependencies. */
+/* Nacre Glass 0.1.2 · MIT · Liionboy. No runtime dependencies. */
 (() => {
   const types = {
     weather: ["weather", "Weather", "Meteo", "peach"],
@@ -106,27 +106,48 @@
     ${k === "gauge" ? '<path class="arc" d="M-30 30 A42.4264 42.4264 0 1 1 30 30" pathLength="100" fill="none" stroke-width="6"/>' : repeat(8, (i) => `<path d="M0 0 Q-16 -23 0 -35 Q16 -23 0 0Z" transform="rotate(${45 * i})" fill="currentColor" fill-opacity=".14"/>`)}</g>`,
     );
   }
-  // Original single-stroke numerals. Coordinates include room for the rounded caps.
+  // Liquid: one centerline per mark, with the same six optical layers as study A.
   const marks = {
-    0: "M20 5C9 5 5 12 5 23V33C5 44 9 51 20 51S35 44 35 33V23C35 12 31 5 20 5Z",
-    1: "M4 15L17 5V51",
-    2: "M5 17C7 1 34 1 34 17C34 31 6 31 5 51H35",
-    3: "M6 6H33L17 25H21C40 25 40 51 20 51Q9 51 5 43",
-    4: "M24 5L5 35H36M29 22V51",
-    5: "M33 6H8L6 26Q11 22 20 22C41 22 40 51 20 51Q10 51 5 43",
-    6: "M30 5Q6 12 5 35C4 56 35 56 35 36C35 17 6 18 5 35",
-    7: "M5 6H35L13 51",
-    8: "M20 26C1 26 2 5 20 5S39 26 20 26C-1 26 0 51 20 51S41 26 20 26Z",
-    9: "M10 51Q34 44 35 21C36 0 5 0 5 20C5 39 34 38 35 21",
-    "-": "M5 29H23",
-    "+": "M5 29H23M14 20V38",
-    ".": "M6 50v.2",
-    ",": "M7 48L4 54",
+    0: "M23 7 C11 7 7 16 7 28V37C7 50 12 57 23 57S39 50 39 37V28C39 15 34 7 23 7Z",
+    1: "M7 17L22 7V57",
+    2: "M8 18C10 10 16 7 24 7C34 7 39 12 39 20C39 36 7 32 7 56H40",
+    3: "M9 10Q16 6 24 7C43 8 42 31 22 31C44 30 45 56 24 57Q14 58 7 51",
+    4: "M25 7L7 36Q5 40 11 40H42M33 25V57",
+    5: "M37 8H12L9 30C19 24 40 23 40 42C40 58 18 62 8 52",
+    6: "M31 7C17 8 7 22 7 40C7 64 40 62 40 41C40 22 9 23 7 40",
+    7: "M7 8H39L16 57",
+    8: "M23 31C4 31 4 7 23 7S42 31 23 31C1 31 1 57 23 57S45 31 23 31Z",
+    9: "M15 57C30 54 39 42 39 24C39 0 6 2 6 23C6 42 37 41 39 24",
+    ",": "M9 51L7 59",
+    ".": "M8 55v.1",
+    "-": "M7 34H24",
+    "+": "M7 34H25M16 25V43",
   };
   const measured = new Set(["room", "weather", "climate", "energy", "gauge"]);
-  const face = `<svg class="digits" aria-hidden="true" preserveAspectRatio="xMinYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.4">
-    <defs><linearGradient id="pearl" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1 54)"><stop stop-color="#fff"/><stop offset=".42" stop-color="#f7fcff"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs>
-    <g stroke="url(#pearl)"></g></svg>`;
+  const face = `<svg class="digits" aria-hidden="true" preserveAspectRatio="xMinYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><linearGradient id="liquid" x2=".32" y2="1"><stop stop-color="#fff"/><stop offset=".26" stop-color="var(--a)"/><stop offset=".47" stop-color="#f1ffff"/><stop offset=".7" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a)"/></linearGradient>
+    <linearGradient id="shade" x2=".1" y2="1"><stop stop-color="#092953" stop-opacity=".04"/><stop offset=".32" stop-color="#082543" stop-opacity=".34"/><stop offset=".59" stop-color="#112352" stop-opacity=".05"/><stop offset="1" stop-color="#14345a" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="shine" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".8"/><stop offset=".87" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs><g></g></svg>`;
+  const layers = [
+    ["#041228", 15, 0, 2, 0.48],
+    ["url(#liquid)", 14.4, 0, 0, 1],
+    ["url(#shade)", 11, 0.4, 0.7, 1],
+    ["url(#shine)", 4.4, -2.4, -2.2, 0.89],
+    ["white", 1.45, -3.3, -4.7, 0.72],
+    ["var(--a)", 1.8, 2.4, 4, 0.83],
+  ];
+  function makeDigit(group) {
+    const digit = document.createElementNS(group.namespaceURI, "g");
+    for (const [color, width, x, y, opacity] of layers) {
+      const path = document.createElementNS(group.namespaceURI, "path");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", width);
+      path.setAttribute("transform", `translate(${x} ${y})`);
+      path.setAttribute("opacity", opacity);
+      digit.append(path);
+    }
+    return group.appendChild(digit);
+  }
   function drawNumber(frame, value, unit) {
     const node = frame.querySelector(".value"),
       svg = node.querySelector(".digits");
@@ -134,38 +155,38 @@
       /^[+-]?\d+(?:[.,]\d+)?$/.test(value) &&
       value.length <= 7 &&
       unit.length <= 5;
-    node.toggleAttribute("data-pearl", useFace);
+    node.toggleAttribute("data-liquid", useFace);
     node.toggleAttribute("data-long", !!value && value !== "—" && !useFace);
     frame.toggleAttribute("data-reading", useFace);
     if (!useFace || svg.dataset.reading === value) return;
     const group = svg.querySelector("g");
-    let x = 0,
-      fraction = false;
+    let x = 2;
     for (let i = 0; i < value.length; i++) {
       const ch = value[i],
         separator = ch === "," || ch === ".";
-      const scale = fraction ? 0.77 : 1;
-      let path = group.children[i];
-      if (!path)
-        path = group.appendChild(
-          document.createElementNS(svg.namespaceURI, "path"),
+      const digit = group.children[i] || makeDigit(group);
+      digit.setAttribute("transform", `translate(${x} 3)`);
+      if (digit.dataset.mark !== ch) {
+        digit.dataset.mark = ch;
+        // A straight minus or decimal point has a zero-area gradient box.
+        digit.children[1].setAttribute(
+          "stroke",
+          ch === "-" || ch === "." ? "var(--a)" : "url(#liquid)",
         );
-      path.setAttribute("d", marks[ch]);
-      path.setAttribute(
-        "transform",
-        `translate(${x} ${51 * (1 - scale)}) scale(${scale})`,
-      );
-      if (separator || fraction) path.setAttribute("stroke", "var(--a)");
-      else path.removeAttribute("stroke");
-      x +=
-        scale *
-        (separator ? 14 : ch === "1" ? 24 : ch === "-" || ch === "+" ? 30 : 41);
-      fraction ||= separator;
+        for (const path of digit.children) path.setAttribute("d", marks[ch]);
+      }
+      x += separator
+        ? 18
+        : ch === "1"
+          ? 32
+          : ch === "-" || ch === "+"
+            ? 34
+            : 51;
     }
     while (group.childElementCount > value.length)
       group.lastElementChild.remove();
-    svg.setAttribute("viewBox", `0 0 ${x} 59`);
-    svg.style.width = `${x / 59}em`;
+    svg.setAttribute("viewBox", `0 0 ${x} 72`);
+    svg.style.width = `${x / 72}em`;
     svg.dataset.reading = value;
   }
   const css = `
@@ -215,22 +236,24 @@ svg:not(.art){width:21px;height:21px}.name,.value,.detail{max-width:100%;overflo
 @container (min-width:270px) and (max-width:310px){[data-type=room] .art,[data-type=light] .art{mask-image:linear-gradient(90deg,transparent 30%,black 68%)}[data-type=light] .art{right:6%}}
 @container (max-width:320px){[data-type=weather] .art{mask-image:linear-gradient(90deg,transparent,black 93%)}}
 .digits{display:none}
-ha-card .value[data-pearl]{display:flex;align-items:flex-start;max-width:65%;gap:6px;direction:ltr;overflow:visible;font-size:clamp(39px,15cqi,54px);margin:0 0 3px -1px}
-.value[data-pearl] .num{display:none}
-.value[data-pearl] svg.digits{display:block;height:1em;min-width:0;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--a) 18%,transparent))}
-.value[data-pearl] small{margin:2px 0 0;padding:3px 6px;flex:none;border-radius:9px;color:color-mix(in srgb,var(--a) 78%,white);font-weight:650;font-size:15px;line-height:1.1;letter-spacing:-.03em;border:1px solid color-mix(in srgb,var(--a) 28%,transparent);background:color-mix(in srgb,var(--a) 12%,#10163096);box-shadow:inset 0 1px 1px #fff1}
-.value[data-pearl] small:empty{display:none}
+ha-card .value[data-liquid]{display:flex;align-items:flex-start;max-width:100%;gap:5px;direction:ltr;overflow:visible;font-size:clamp(27.2px,15.6cqi,45.6px);margin:0 0 5px -1px}
+.value[data-liquid] .num{display:none}
+.value[data-liquid] svg.digits{display:block;height:1em;min-width:0;filter:drop-shadow(0 1px 6px color-mix(in srgb,var(--a) 26%,transparent))}
+.value[data-liquid] small{margin:3px 0 0;flex:none;color:#ecffff;font-weight:600;font-size:clamp(14px,5.6cqi,16px);line-height:1.2;letter-spacing:-.04em}
+.value[data-liquid] small:empty{display:none}
 ha-card .value[data-long]{max-width:100%;font-size:clamp(19px,8cqi,31px);white-space:normal;overflow-wrap:anywhere;letter-spacing:-.02em}
-[data-type=weather] .value[data-pearl]{font-size:clamp(45px,11cqi,72px);max-width:84%}
-[data-type=weather] .value[data-pearl] small{font-size:18px}
 [data-reading] .detail{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.01em;color:#e3e8fa}
 .detail .label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .detail .metric{color:color-mix(in srgb,var(--a) 74%,white);font-weight:650;font-size:1.06em;letter-spacing:0;font-variant-numeric:tabular-nums}
 .detail .metric:not(:empty){display:flex;align-items:center;gap:4px;flex:none;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .detail .metric svg{width:15px;height:15px;flex:none}
+@container (min-width:270px) and (max-width:320px){
+[data-type=room][data-reading] .art{height:60%;top:4%;right:2%;width:43%;mask-image:none}
+[data-type=room][data-reading] .arrow{display:none}
+}
 @container (max-width:269px){
-ha-card .value[data-pearl]{font-size:clamp(31px,21cqi,41px);gap:4px;max-width:100%}
-ha-card .value[data-pearl] small{font-size:12px;padding:2px 4px;border-radius:6px}
+ha-card .value[data-liquid]{font-size:clamp(24px,18.4cqi,38.4px);gap:4px}
+ha-card .value[data-liquid] small{font-size:14px}
 [data-reading] .detail{font-size:12px;gap:5px}
 [data-type=room][data-reading] .art,[data-type=gauge][data-reading] .art,[data-type=climate][data-reading] .art{height:46%;top:3%;right:0;width:54%}
 [data-type=room][data-reading] .art{mask-image:none;right:3%}

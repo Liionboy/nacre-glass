@@ -134,6 +134,36 @@ try {
             const bounds = face.getBoundingClientRect(),
               ink = group.getBoundingClientRect(),
               u = badge.getBoundingClientRect();
+            // Study A's original Liquid height in CSS pixels, at this same card width.
+            const width = el.getBoundingClientRect().width;
+            const study =
+              width < 270
+                ? Math.min(48, Math.max(30, width * 0.23))
+                : Math.min(57, Math.max(34, width * 0.195));
+            if (
+              !box.hasAttribute("data-liquid") ||
+              Math.abs(bounds.height - study * 0.8) > 0.05
+            )
+              reason("Liquid scale");
+            for (const [index, digit] of Array.from(group.children).entries()) {
+              if (
+                digit.dataset.mark !== expected[index] ||
+                digit.childElementCount !== 6
+              )
+                reason("wrong mark or missing Liquid layer");
+              const stroke = digit.children[1];
+              const center = stroke.getBoundingClientRect();
+              const scale = stroke.getScreenCTM().a;
+              const radius =
+                (Number(stroke.getAttribute("stroke-width")) * scale) / 2;
+              if (
+                center.left - radius < bounds.left - 0.1 ||
+                center.right + radius > bounds.right + 0.1 ||
+                center.top - radius < bounds.top - 0.1 ||
+                center.bottom + radius > bounds.bottom + 0.1
+              )
+                reason("Liquid stroke cropped");
+            }
             if (
               face.dataset.reading !== expected ||
               group.childElementCount !== expected.length
