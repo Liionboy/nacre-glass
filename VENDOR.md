@@ -1,0 +1,9 @@
+# Pinned inputs and notices
+
+`vendor/orbit` is a selected, unmodified snapshot of [Liionboy/orbit-lovelace at a349803](https://github.com/Liionboy/orbit-lovelace/tree/a3498031d5ac96ce9e79362fc2c8a7e60aa09a2c). `dist/orbit-lovelace.js` matches the v1.22.0 release asset, SHA-256 `bf9ec2b9041be5a5b1cc71132ded89efa1f389b7191535aa6524b0f6cea7dbe3`. The retained `components.json` describes the upstream tree, not additional files to install. It lists the source packages and their licenses; links in the generated catalog point to that same revision.
+
+The build produces a derivative with distinct Nacre tags, UI labels, editor names, suite global, UniFi picker defaults and scoped presentation hooks. It does not import any code from GitHub at runtime. The original Orbit resource is not a second Nacre dashboard resource. Only install **nacre-glass.js**.
+
+- [Orbit license](vendor/orbit/LICENSE), [notices](vendor/orbit/THIRD_PARTY_NOTICES.md), [individual package licenses](vendor/orbit/cards), [Lit and helper licenses](vendor/orbit/licenses). The upstream distribution embeds the notices alongside the code.
+- The Playwright fixtures and offline Plus demo use [Pictogrammers icon paths](vendor/orbit/test/fixtures/modern-icons-NOTICE.md), [Bambu icon credits](vendor/orbit/test/fixtures/bambu-icons-NOTICE.md) and [Apache-2.0 license](vendor/orbit/test/fixtures/chips-icons-LICENSE.txt). These preview paths are not shipped in the dashboard module.
+- `test/replay.mjs` adapts test files in `artifacts/replay` only: it translates public tags and the suite global, handles the dynamic Bambu test tag, and updates the historical alarm count from 16 to 20 themes (including Satin). No production tokens, dashboards or live service calls are required. The Frigate regression uses locally generated solid-color frames, not a real stream.

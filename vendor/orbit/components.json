@@ -1,0 +1,746 @@
+{
+  "name": "Orbit Lovelace",
+  "version": "1.22.0",
+  "homeassistant": "2026.6.0",
+  "components": [
+    {
+      "id": "ha-alerts-orbit-card",
+      "name": "Alerts Orbit",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-alerts-orbit-card",
+      "upstreamCommit": "83df41182a3b9b4a8f2b02e806be9bbeeff36ecf",
+      "upstreamAsset": "ha-alerts-orbit-card.js",
+      "source": "cards/ha-alerts-orbit-card/ha-alerts-orbit-card.js",
+      "sha256": "ba9ee87234f4f4cb40a8ad70e704a5c12d15ce0e1feebc275b51bde43c662680",
+      "types": [
+        "ha-alerts-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-battery-orbit-card",
+      "name": "Battery Orbit",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-battery-orbit-card",
+      "upstreamCommit": "e0f0a75d4fe880710789a82d2e0a4b88114d4ce6",
+      "upstreamAsset": "ha-battery-orbit-card.js",
+      "source": "cards/ha-battery-orbit-card/ha-battery-orbit-card.js",
+      "sha256": "e760e98ecbbe842256d4a6b8cf115632a899ac06974ccdbefa82b84f8a157d7b",
+      "types": [
+        "ha-battery-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-fan-orbit-card",
+      "name": "Fan Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-fan-orbit-card",
+      "upstreamCommit": "49a198c2ba7f121e9b6c557ca29f1bd4ee02ea2e",
+      "upstreamAsset": "ha-fan-orbit-card.js",
+      "source": "cards/ha-fan-orbit-card/ha-fan-orbit-card.js",
+      "sha256": "64ebf3cf9b52ccbc116872891615ed87c185a58936a6be6493488cf7a424917c",
+      "types": [
+        "ha-fan-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-nas-orbit-card",
+      "name": "NAS Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.1",
+      "packageVersion": "1.0.1",
+      "repository": "Liionboy/ha-nas-orbit-card",
+      "upstreamCommit": "085a7f9df377047d1ce2c2a4775c8b492dcbaf74",
+      "upstreamAsset": "ha-nas-orbit-card.js",
+      "source": "cards/ha-nas-orbit-card/ha-nas-orbit-card.js",
+      "sha256": "b22780de5d4f70dcd2a60e8b51ea1a338fc4da0529bcb1a5f7b1cbdc5634c2f5",
+      "types": [
+        "ha-nas-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "ha-person-orbit-card",
+      "name": "Person Orbit Card",
+      "category": "Orbit",
+      "version": "1.1.2",
+      "packageVersion": "1.1.2",
+      "repository": "Liionboy/ha-person-orbit-card",
+      "upstreamCommit": "937f123e5bdd31d7c0db94ae96664914cd090978",
+      "upstreamAsset": "ha-person-orbit-card.js",
+      "source": "cards/ha-person-orbit-card/ha-person-orbit-card.js",
+      "sha256": "d07697dd8544b312f22a62d4312ba93d2a491070c518923e1cbfffe5966bf1cd",
+      "types": [
+        "ha-person-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-room-orbit-card",
+      "name": "Room Orbit Card",
+      "category": "Orbit",
+      "version": "1.6.0",
+      "packageVersion": "1.6.0",
+      "repository": "Liionboy/ha-room-orbit-card",
+      "upstreamCommit": "74588ce9eebe3c4edafa5f464f00929ae1fef4a2",
+      "upstreamAsset": "ha-room-orbit-card.js",
+      "source": "cards/ha-room-orbit-card/ha-room-orbit-card.js",
+      "sha256": "2395fdd1da15f6df28c2c9e4138bde6e905811881e846390eab255e32690f0a5",
+      "types": [
+        "ha-room-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-scenes-orbit-card",
+      "name": "Scenes Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-scenes-orbit-card",
+      "upstreamCommit": "f5b6741347f807e4a07c520e9cd9038d7b59df9c",
+      "upstreamAsset": "ha-scenes-orbit-card.js",
+      "source": "cards/ha-scenes-orbit-card/ha-scenes-orbit-card.js",
+      "sha256": "1b6cd84742757f135f3f1c73993e74a9099da108a27e63e253d60f97ca8e4e06",
+      "types": [
+        "ha-scenes-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-sensor-graph-orbit-card",
+      "name": "Sensor Graph Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-sensor-graph-orbit-card",
+      "upstreamCommit": "de3540dd31fb5f338e14b6925c5b7bbcde6265c6",
+      "upstreamAsset": "ha-sensor-graph-orbit-card.js",
+      "source": "cards/ha-sensor-graph-orbit-card/ha-sensor-graph-orbit-card.js",
+      "sha256": "37ec4e481692914629a568dc868e83a0d7e7b8dd54e2f4d9029123bbb1cbd1fc",
+      "types": [
+        "ha-sensor-graph-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-server-orbit-card",
+      "name": "Server Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/ha-server-orbit-card",
+      "upstreamCommit": "69880c3a24b66d1af551296be9ae5c74932d1b11",
+      "upstreamAsset": "ha-server-orbit-card.js",
+      "source": "cards/ha-server-orbit-card/ha-server-orbit-card.js",
+      "sha256": "629a2ecef768abf2a84b8701edaac35b9d71157715ff7c2893168c811e139638",
+      "types": [
+        "ha-server-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "ha-speedtest-orbit-card",
+      "name": "Speedtest Orbit Card",
+      "category": "Orbit",
+      "version": "1.0.2",
+      "packageVersion": "1.0.2",
+      "repository": "Liionboy/ha-speedtest-orbit-card",
+      "upstreamCommit": "0140695df224f6b0254058f6b2f0c154e58d5446",
+      "upstreamAsset": "ha-speedtest-orbit-card.js",
+      "source": "cards/ha-speedtest-orbit-card/ha-speedtest-orbit-card.js",
+      "sha256": "699450447db56d27e5edb56c257d51223c7d27607b8edf5fb1dadf360a95afcf",
+      "types": [
+        "ha-speedtest-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/smoke.mjs"
+      ]
+    },
+    {
+      "id": "ha-unifi-orbit-card",
+      "name": "UniFi Orbit Card",
+      "category": "Orbit",
+      "version": "0.2.0",
+      "packageVersion": "0.2.0",
+      "repository": "Liionboy/ha-unifi-orbit-card",
+      "upstreamCommit": "7d3515feb4af41503ba56f275bfc07832b6f9502",
+      "upstreamAsset": "unifi-orbit-card.js",
+      "source": "cards/ha-unifi-orbit-card/unifi-orbit-card.js",
+      "sha256": "b49e0bd3553749ff75018d42e252e6cea57746350a3ea620044550f7dc6f28cc",
+      "types": [
+        "unifi-orbit-card",
+        "unifi-command-center-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/smoke.mjs"
+      ]
+    },
+    {
+      "id": "ha-vacuum-commander-card",
+      "name": "Vacuum Commander Card",
+      "category": "Companion",
+      "version": "1.3.0",
+      "packageVersion": "1.3.0",
+      "repository": "Liionboy/ha-vacuum-commander-card",
+      "upstreamCommit": "62850c1cb1a843ef550e5d3262864acc5d9122bc",
+      "upstreamAsset": "dist/ha-vacuum-commander-card.js",
+      "source": "cards/ha-vacuum-commander-card/dist/ha-vacuum-commander-card.js",
+      "sha256": "b52e75fc439213b6f0fdfa5b51320291070da3bcbe031bcac57d290351d87445",
+      "types": [
+        "ha-vacuum-commander-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "ha-weather-orbit-card",
+      "name": "Weather Orbit Card",
+      "category": "Orbit",
+      "version": "1.4.0",
+      "packageVersion": "1.4.0",
+      "repository": "Liionboy/ha-weather-orbit-card",
+      "upstreamCommit": "e9ef5834fec155b9fb2cc03fe2edf19f54501f84",
+      "upstreamAsset": "ha-weather-orbit-card.js",
+      "source": "cards/ha-weather-orbit-card/ha-weather-orbit-card.js",
+      "sha256": "2307d27fdee7b3faa440b7a2b85825a283b4220416767c98fb65da3e7611f2a0",
+      "types": [
+        "ha-weather-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "ha-welcome-orbit-card",
+      "name": "Welcome Orbit Card",
+      "category": "Orbit",
+      "version": "1.1.0",
+      "packageVersion": "1.1.0",
+      "repository": "Liionboy/ha-welcome-orbit-card",
+      "upstreamCommit": "a30e5cb31023f47df056738cd5dd9837ee9bac57",
+      "upstreamAsset": "ha-welcome-orbit-card.js",
+      "source": "cards/ha-welcome-orbit-card/ha-welcome-orbit-card.js",
+      "sha256": "a6ffbfd4744f6a20a0deea0d4661db744ade078f865a05fb2f0d75907fff35a8",
+      "types": [
+        "ha-welcome-orbit-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "lovelace-action-button-card",
+      "name": "Action Button Card",
+      "category": "Companion",
+      "version": "0.1.0",
+      "packageVersion": "0.1.0",
+      "repository": "Liionboy/lovelace-action-button-card",
+      "upstreamCommit": "9a2f9279ae5d0d72b7739afbda30d20088b9f633",
+      "upstreamAsset": "dist/action-button-card.js",
+      "source": "cards/lovelace-action-button-card/dist/action-button-card.js",
+      "sha256": "c367e9f13d995eec73a836d733d71bb19634b0894ab006c9cba645635cdf59de",
+      "types": [
+        "action-button-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-alecoair-dehumidifier-card",
+      "name": "AlecoAir Dehumidifier Card",
+      "category": "Companion",
+      "version": "1.0.2",
+      "packageVersion": "1.0.2",
+      "repository": "Liionboy/lovelace-alecoair-dehumidifier-card",
+      "upstreamCommit": "8bfb6d2bd7f92803d717d1de44d2b19a3e1ca61e",
+      "upstreamAsset": "alecoair-dehumidifier-card.js",
+      "source": "cards/lovelace-alecoair-dehumidifier-card/alecoair-dehumidifier-card.js",
+      "sha256": "1d2e0f66b030943e09c50887a862c7e893eb6ea1a39686ba99e69c093c4968cc",
+      "types": [
+        "alecoair-dehumidifier-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-animated-gate-card",
+      "name": "Animated Gate Card",
+      "category": "Companion",
+      "version": "1.0.9",
+      "packageVersion": "1.0.9",
+      "repository": "Liionboy/lovelace-animated-gate-card",
+      "upstreamCommit": "e42d2306314150d4adcee943cffc4d82bd07a586",
+      "upstreamAsset": "dist/animated-gate-card.js",
+      "source": "cards/lovelace-animated-gate-card/dist/animated-gate-card.js",
+      "sha256": "21107899ee48d822ea51d9246f5e2edb4f902a20644b9b15852b17da7d7d1915",
+      "types": [
+        "animated-gate-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-climate-control-card",
+      "name": "Climate Control Card",
+      "category": "Companion",
+      "version": "1.3.3",
+      "packageVersion": "1.3.3",
+      "repository": "Liionboy/lovelace-climate-control-card",
+      "upstreamCommit": "26d808b6c16cf0e81966dc3ad78a6836771b8aa3",
+      "upstreamAsset": "dist/climate-control-card.js",
+      "source": "cards/lovelace-climate-control-card/dist/climate-control-card.js",
+      "sha256": "9d01cced94dd9b5cf7f11d0a506cdaa66fc86fab100aeaab137e4a8725f5c6da",
+      "types": [
+        "climate-control-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-frigate-control-card",
+      "name": "Frigate Control Card",
+      "category": "Companion",
+      "version": "1.0.0",
+      "packageVersion": "1.0.0",
+      "repository": "Liionboy/lovelace-frigate-control-card",
+      "upstreamCommit": "066b7366cd5f46a181899e073f9d9221dc407a77",
+      "upstreamAsset": "frigate-control-card.js",
+      "source": "cards/lovelace-frigate-control-card/frigate-control-card.js",
+      "sha256": "b15cfd2d9fa8c1f21ff6d11f9b95278cfb525f3978a802c90ed9afc15d42b684",
+      "types": [
+        "frigate-control-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-home-connect-washer-card",
+      "name": "Home Connect Washer Card",
+      "category": "Companion",
+      "version": "1.1.0",
+      "packageVersion": "1.1.0",
+      "repository": "Liionboy/lovelace-home-connect-washer-card",
+      "upstreamCommit": "0fc4fda8a48e2e79ce6598482714b8ff9d3864e9",
+      "upstreamAsset": "dist/home-connect-washer-card.js",
+      "source": "cards/lovelace-home-connect-washer-card/dist/home-connect-washer-card.js",
+      "sha256": "e6b6054c5559d682a6b1c78880e49af7b4287c5c17d7e5feeebb62431b192261",
+      "types": [
+        "home-connect-washer-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-hp-printer-card",
+      "name": "HP Printer Card",
+      "category": "Companion",
+      "version": "1.0.1",
+      "packageVersion": "1.0.1",
+      "repository": "Liionboy/lovelace-hp-printer-card",
+      "upstreamCommit": "ce7c61a9f3713c81384fc73bef467f154941f5a8",
+      "upstreamAsset": "dist/hp-printer-card.js",
+      "source": "cards/lovelace-hp-printer-card/dist/hp-printer-card.js",
+      "sha256": "8abc68993e6d3654aabc89a906de68463fe4084ac9a07aaee072241ac4e442b4",
+      "types": [
+        "hp-printer-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-luma-control-card",
+      "name": "Luma Control Card",
+      "category": "Companion",
+      "version": "1.2.1",
+      "packageVersion": "1.2.1",
+      "repository": "Liionboy/lovelace-luma-control-card",
+      "upstreamCommit": "439d5caf290fcc0530e918e4102ad4484fed83f0",
+      "upstreamAsset": "dist/luma-control-card.js",
+      "source": "cards/lovelace-luma-control-card/dist/luma-control-card.js",
+      "sha256": "535aed145337474e4c427af71fee625dda60a30a0057583d6a18bed03b7c53a5",
+      "types": [
+        "luma-control-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-pihole-control-card",
+      "name": "Pi-hole Control Card",
+      "category": "Companion",
+      "version": "1.2.0",
+      "packageVersion": "1.1.0",
+      "repository": "Liionboy/lovelace-pihole-control-card",
+      "upstreamCommit": "f47589197c4803d5d127885638d147564e1f08c3",
+      "upstreamAsset": "pihole-control-card.js",
+      "source": "cards/lovelace-pihole-control-card/pihole-control-card.js",
+      "sha256": "931249cde7041b31546ce8070b2925a097a0a80435f8b07590cb9c0c7cfa46ef",
+      "types": [
+        "pihole-control-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-sensor-meter-card",
+      "name": "Sensor Meter Card",
+      "category": "Companion",
+      "version": "1.0.2",
+      "packageVersion": "1.0.2",
+      "repository": "Liionboy/lovelace-sensor-meter-card",
+      "upstreamCommit": "609bf12c1baad9197bf14ee96fd7251ade713844",
+      "upstreamAsset": "sensor-meter-card.js",
+      "source": "cards/lovelace-sensor-meter-card/sensor-meter-card.js",
+      "sha256": "85d217647ee8bd991374cc91c955ed77efa4914456bf47a568868bab5ba2dc93",
+      "types": [
+        "sensor-meter-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "lovelace-switch-control-card",
+      "name": "Switch Control Card",
+      "category": "Companion",
+      "version": "1.2.0",
+      "packageVersion": "1.0.1",
+      "repository": "Liionboy/lovelace-switch-control-card",
+      "upstreamCommit": "70b2285ffe9012eaae93d1b7dfd6f5af1fdc03e0",
+      "upstreamAsset": "switch-control-card.js",
+      "source": "cards/lovelace-switch-control-card/switch-control-card.js",
+      "sha256": "8936895e974c04557e44e321e26f10537570aa6bf3f3feb731abe4b46cde922c",
+      "types": [
+        "switch-control-card"
+      ],
+      "aliases": [],
+      "upstreamTests": []
+    },
+    {
+      "id": "media-player-card",
+      "name": "Media Player Card",
+      "category": "Companion",
+      "version": "1.2.5",
+      "packageVersion": "1.2.5",
+      "repository": "Liionboy/media-player-card",
+      "upstreamCommit": "c817349b79d2a0708ca49b789d2edb8404d943ea",
+      "upstreamAsset": "dist/media-player-card.js",
+      "source": "cards/media-player-card/dist/media-player-card.js",
+      "sha256": "e3726fb55a8f28f56c4e7aa1ea836d2a7d5ea7ba1310d051e1467f8f13b28600",
+      "types": [
+        "media-player-card"
+      ],
+      "aliases": [],
+      "upstreamTests": [
+        "test/card.test.mjs"
+      ]
+    },
+    {
+      "id": "temperature-humidity-card",
+      "name": "Temperature & Humidity Card",
+      "category": "Companion",
+      "version": "1.2.6",
+      "packageVersion": "1.2.6",
+      "repository": "Liionboy/temperature-humidity-card",
+      "upstreamCommit": "ea19faa58d75cc0a6b11f77700a0bda6dc53f12e",
+      "upstreamAsset": "dist/temperature-humidity-card.js",
+      "source": "cards/temperature-humidity-card/dist/temperature-humidity-card.js",
+      "sha256": "13e0764f967ff740111290d905107de84627d3641482f11f74377408b504471c",
+      "types": [
+        "temperature-humidity-card"
+      ],
+      "aliases": [
+        "living-temperature-card"
+      ],
+      "upstreamTests": []
+    }
+  ],
+  "nativeComponents": [
+    {
+      "id": "orbit-controls",
+      "name": "Orbit Select and Number Controls",
+      "origin": "suite",
+      "version": "1.0.0",
+      "source": "src/orbit-controls.js",
+      "types": [
+        "ha-select-orbit-card",
+        "ha-number-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "c11b24821f6e14c4d95cd72a1f5f7d3ba74013272d6b9d2a8ff1453b3b523ea6"
+    },
+    {
+      "id": "orbit-temperature",
+      "name": "Temperature Orbit Card",
+      "origin": "suite",
+      "version": "1.0.0",
+      "source": "src/orbit-temperature.js",
+      "types": [
+        "ha-temperature-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "90f5919edf736fb75a4944c9e7b358d412755192f6a05e10b75f76fcd1bc858f"
+    },
+    {
+      "id": "orbit-gauge",
+      "name": "Gauge Orbit Card",
+      "origin": "suite",
+      "version": "1.0.0",
+      "source": "src/orbit-gauge.js",
+      "types": [
+        "ha-gauge-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "88a43dfa9966dc3c2cd950e48e89917ed58ffad1d0638c26dbad5708018576e5"
+    },
+    {
+      "id": "orbit-chips",
+      "name": "Chips Orbit Card",
+      "origin": "suite",
+      "version": "1.1.3",
+      "source": "src/orbit-chips.js",
+      "types": [
+        "ha-chips-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "e12354692f2d602066f3648fdf7baad07d6cb9721739716415e639afa38b0e33"
+    },
+    {
+      "id": "orbit-title",
+      "name": "Title Orbit Card",
+      "origin": "suite",
+      "version": "1.0.0",
+      "source": "src/orbit-title.js",
+      "types": [
+        "ha-title-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "a356f5bf1bf34835781b204568181201602390bb5a0ec98d38d2caee2f29dbb6"
+    },
+    {
+      "id": "orbit-bambu",
+      "name": "Bambu Orbit Cards",
+      "origin": "suite",
+      "version": "1.0.1",
+      "source": "src/orbit-bambu.js",
+      "types": [
+        "ha-bambu-print-orbit-card",
+        "ha-bambu-ams-orbit-card",
+        "ha-bambu-camera-orbit-card"
+      ],
+      "aliases": [],
+      "sha256": "61506f59de0422b507b127a93b77096e3b525c7586d728cafd22dac03b4014a8"
+    }
+  ],
+  "suiteFeatures": [
+    {
+      "id": "compact-layouts",
+      "origin": "suite",
+      "version": "0.4.0",
+      "source": "src/orbit-compact.js",
+      "sha256": "580623806eb769461e2712303f87eff2e67b20f6e5cab7d0a3cf0bddf630693d",
+      "profiles": "src/compact-profiles.json",
+      "profilesSha256": "db0eb0d6549325a117d279e002b2474e8010a9e0323c7cead99a52a281ca5518",
+      "adaptation": "scripts/welcome-normal-toolbar.mjs",
+      "adaptationSha256": "6e9be8d99c010b286ee75942082c6601626349fa54e4d619761d7048e3d296d7"
+    },
+    {
+      "id": "luma-appearance",
+      "origin": "suite",
+      "version": "1.0.0",
+      "source": "scripts/luma-appearance.mjs",
+      "sha256": "b2792f699279e7bbbd9fb01da722040482e7cd7ea4a45ae231d04aa94c1879c1",
+      "types": [
+        "luma-control-card"
+      ]
+    },
+    {
+      "id": "switch-state-icon",
+      "origin": "suite",
+      "version": "1.1.1",
+      "source": "scripts/switch-state-icon.mjs",
+      "sha256": "2ac3fe036e14ad04c77fe98aaaa94360f0376976eb40fe2f69ceb3bd730787af",
+      "types": [
+        "switch-control-card"
+      ]
+    },
+    {
+      "id": "frigate-live",
+      "origin": "suite",
+      "version": "1.0.1",
+      "source": "src/orbit-frigate-live.js",
+      "sha256": "0571b8e1021e2ae52373ff3593688f61b2804436311d8b7ad1e26ec06ef5c827",
+      "adaptation": "scripts/frigate-live.mjs",
+      "adaptationSha256": "db205226500a03a0be300e440c80289164096b56b91ca46c992199adee02c975",
+      "types": [
+        "frigate-control-card"
+      ]
+    },
+    {
+      "id": "modern-design",
+      "origin": "suite",
+      "version": "0.5.2",
+      "source": "src/orbit-modern.js",
+      "sha256": "efab2be32fa4a2a715b2004fa42cb675633d3a73c988057de588330eff7b51f7",
+      "types": [
+        "ha-alerts-orbit-card",
+        "ha-battery-orbit-card",
+        "ha-fan-orbit-card",
+        "ha-nas-orbit-card",
+        "ha-person-orbit-card",
+        "ha-room-orbit-card",
+        "ha-scenes-orbit-card",
+        "ha-sensor-graph-orbit-card",
+        "ha-server-orbit-card",
+        "ha-speedtest-orbit-card",
+        "unifi-orbit-card",
+        "unifi-command-center-card",
+        "ha-vacuum-commander-card",
+        "ha-weather-orbit-card",
+        "ha-welcome-orbit-card",
+        "action-button-card",
+        "alecoair-dehumidifier-card",
+        "animated-gate-card",
+        "climate-control-card",
+        "frigate-control-card",
+        "home-connect-washer-card",
+        "hp-printer-card",
+        "luma-control-card",
+        "pihole-control-card",
+        "sensor-meter-card",
+        "switch-control-card",
+        "media-player-card",
+        "temperature-humidity-card",
+        "ha-select-orbit-card",
+        "ha-number-orbit-card",
+        "ha-temperature-orbit-card",
+        "ha-gauge-orbit-card",
+        "ha-chips-orbit-card",
+        "ha-title-orbit-card",
+        "ha-bambu-print-orbit-card",
+        "ha-bambu-ams-orbit-card",
+        "ha-bambu-camera-orbit-card"
+      ],
+      "profiles": "src/modern-profiles.json",
+      "profilesSha256": "a3fa35bb103a001167e2f31e2b4e910b85144e1d196c2042c522889e51691d29"
+    },
+    {
+      "id": "card-palettes",
+      "origin": "suite",
+      "version": "0.2.0",
+      "source": "scripts/card-palettes.mjs",
+      "sha256": "e39117d4fb48b4d167788e7e52ee4f338d0314a1de4a754a673316ebe38e278d",
+      "catalog": "src/card-palettes.json",
+      "catalogSha256": "b8f231c030a5c81b335a0dfbb2b6ddc20ee6da0e6ca1f91e9468657b0e411abb",
+      "types": [
+        "ha-alerts-orbit-card",
+        "ha-battery-orbit-card",
+        "ha-fan-orbit-card",
+        "ha-nas-orbit-card",
+        "ha-person-orbit-card",
+        "ha-room-orbit-card",
+        "ha-scenes-orbit-card",
+        "ha-sensor-graph-orbit-card",
+        "ha-server-orbit-card",
+        "ha-speedtest-orbit-card",
+        "unifi-orbit-card",
+        "unifi-command-center-card",
+        "ha-vacuum-commander-card",
+        "ha-weather-orbit-card",
+        "ha-welcome-orbit-card",
+        "action-button-card",
+        "alecoair-dehumidifier-card",
+        "animated-gate-card",
+        "climate-control-card",
+        "frigate-control-card",
+        "home-connect-washer-card",
+        "hp-printer-card",
+        "luma-control-card",
+        "pihole-control-card",
+        "sensor-meter-card",
+        "switch-control-card",
+        "media-player-card",
+        "temperature-humidity-card",
+        "ha-select-orbit-card",
+        "ha-number-orbit-card",
+        "ha-temperature-orbit-card",
+        "ha-gauge-orbit-card",
+        "ha-chips-orbit-card",
+        "ha-title-orbit-card",
+        "ha-bambu-print-orbit-card",
+        "ha-bambu-ams-orbit-card",
+        "ha-bambu-camera-orbit-card"
+      ]
+    },
+    {
+      "id": "stable-control-render",
+      "origin": "suite",
+      "version": "2.0.0",
+      "source": "scripts/stable-control-render.mjs",
+      "sha256": "fc50efce3b68a466006e7176d0e5389b300a01ed17e42d072fa076c92ba11ff5",
+      "types": [
+        "ha-alerts-orbit-card",
+        "ha-battery-orbit-card",
+        "ha-fan-orbit-card",
+        "ha-nas-orbit-card",
+        "ha-person-orbit-card",
+        "ha-room-orbit-card",
+        "ha-scenes-orbit-card",
+        "ha-sensor-graph-orbit-card",
+        "ha-server-orbit-card",
+        "ha-speedtest-orbit-card",
+        "unifi-orbit-card",
+        "unifi-command-center-card",
+        "ha-weather-orbit-card",
+        "ha-welcome-orbit-card",
+        "action-button-card",
+        "alecoair-dehumidifier-card",
+        "animated-gate-card",
+        "climate-control-card",
+        "home-connect-washer-card",
+        "hp-printer-card",
+        "luma-control-card",
+        "pihole-control-card",
+        "sensor-meter-card",
+        "switch-control-card",
+        "media-player-card",
+        "temperature-humidity-card"
+      ]
+    }
+  ]
+}

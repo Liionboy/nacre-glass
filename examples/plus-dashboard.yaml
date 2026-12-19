@@ -1,0 +1,585 @@
+{
+  "title": "Nacre Glass Plus",
+  "views": [
+    {
+      "title": "Home",
+      "path": "home",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "name": "Example",
+              "weather_entity": "weather.example",
+              "show_time": false,
+              "path_1": "/dashboard-home/room",
+              "name_1": "Living room",
+              "type": "custom:nacre-plus-welcome-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "weather.example",
+              "forecast_layout": "bars",
+              "outdoor_temperature_entity": "sensor.temperature",
+              "type": "custom:nacre-plus-weather-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "sensor.power",
+              "min": 0,
+              "max": 100,
+              "decimals": 2,
+              "type": "custom:nacre-plus-gauge-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "title": "Living room",
+              "temperature_entity": "sensor.temperature",
+              "humidity_entity": "sensor.humidity",
+              "climate_entity": "climate.example",
+              "entity_1": "light.example",
+              "entity_2": "switch.example",
+              "type": "custom:nacre-plus-room-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "sensor.temperature",
+              "type": "custom:nacre-plus-temperature-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "temperature_entity": "sensor.temperature",
+              "humidity_entity": "sensor.humidity",
+              "type": "custom:nacre-plus-temperature-humidity-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "People",
+      "path": "people",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "title": "Rooms",
+              "subtitle": "Explore your home",
+              "icon": "mdi:door-open",
+              "separator": true,
+              "type": "custom:nacre-plus-title-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "person.example",
+              "battery_entity": "sensor.battery",
+              "eta_entity": "sensor.distance",
+              "sensor_1_entity": "sensor.altitude",
+              "sensor_2_entity": "sensor.activity",
+              "type": "custom:nacre-plus-person-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entities": [
+                "sensor.battery"
+              ],
+              "type": "custom:nacre-plus-battery-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "chips": [
+                {
+                  "entity": "sensor.temperature",
+                  "name": "Room"
+                },
+                {
+                  "entity": "switch.example",
+                  "name": "Power",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "name": "Home",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/dashboard-home"
+                  }
+                }
+              ],
+              "type": "custom:nacre-plus-chips-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entities": [
+                "scene.example",
+                "script.example"
+              ],
+              "type": "custom:nacre-plus-scenes-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entities": [
+                "binary_sensor.door",
+                "binary_sensor.motion"
+              ],
+              "show_inactive": true,
+              "type": "custom:nacre-plus-alerts-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Controls",
+      "path": "controls",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entity": "light.example",
+              "type": "custom:nacre-plus-luma-control-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "climate.example",
+              "type": "custom:nacre-plus-climate-control-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "select.example",
+              "type": "custom:nacre-plus-select-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "button.example",
+              "status_entity": "binary_sensor.online",
+              "confirmation": true,
+              "type": "custom:nacre-plus-action-button-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entity": "switch.example",
+              "power_entity": "sensor.power",
+              "energy_entity": "sensor.energy",
+              "voltage_entity": "sensor.voltage",
+              "type": "custom:nacre-plus-switch-control-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "fan.example",
+              "type": "custom:nacre-plus-fan-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "number.example",
+              "type": "custom:nacre-plus-number-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Media",
+      "path": "media",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entity": "media_player.example",
+              "type": "custom:nacre-plus-media-player-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "vacuum.example",
+              "battery_entity": "sensor.battery",
+              "rooms": [],
+              "type": "custom:nacre-plus-vacuum-commander-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "camera_entity": "camera.example",
+              "motion_entity": "binary_sensor.motion",
+              "objects_entity": "sensor.queries",
+              "type": "custom:nacre-plus-frigate-control-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "cover.example",
+              "type": "custom:nacre-plus-animated-gate-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Network",
+      "path": "network",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "auto_discover": false,
+              "status_entity": "binary_sensor.online",
+              "cpu_usage_entity": "sensor.cpu",
+              "cpu_temperature_entity": "sensor.temperature",
+              "memory_entity": "sensor.memory",
+              "storage_used_entity": "sensor.storage_used",
+              "storage_total_entity": "sensor.storage_total",
+              "type": "custom:nacre-plus-nas-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "auto_discover": false,
+              "download_entity": "sensor.download",
+              "upload_entity": "sensor.upload",
+              "ping_entity": "sensor.ping",
+              "type": "custom:nacre-plus-speedtest-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "auto_discover": false,
+              "entities": [
+                "sensor.unifi_cpu"
+              ],
+              "type": "custom:nacre-plus-unifi-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "power_entity": "binary_sensor.online",
+              "metrics": [
+                {
+                  "entity": "sensor.cpu",
+                  "name": "cpu",
+                  "max_value": 100
+                },
+                {
+                  "entity": "sensor.memory",
+                  "name": "memory",
+                  "max_value": 100
+                },
+                {
+                  "entity": "sensor.temperature",
+                  "name": "temperature",
+                  "max_value": 100
+                },
+                {
+                  "entity": "sensor.power",
+                  "name": "power",
+                  "max_value": 100
+                }
+              ],
+              "type": "custom:nacre-plus-server-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "mode": "manual",
+              "entity": "switch.example",
+              "status_entity": "binary_sensor.online",
+              "queries_entity": "sensor.queries",
+              "blocked_entity": "sensor.blocked",
+              "blocked_percentage_entity": "sensor.blocked_percentage",
+              "type": "custom:nacre-plus-pihole-control-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "auto_discover": false,
+              "entities": [
+                "sensor.unifi_cpu"
+              ],
+              "type": "custom:nacre-plus-unifi-command-center-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Devices",
+      "path": "devices",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entity": "sensor.bambu_print_status",
+              "preview_entity": "",
+              "type": "custom:nacre-plus-bambu-print-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "camera.example",
+              "type": "custom:nacre-plus-bambu-camera-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "operation_state_entity": "sensor.operation",
+              "connectivity_entity": "binary_sensor.online",
+              "progress_entity": "sensor.progress",
+              "door_entity": "binary_sensor.door",
+              "temperature_entity": "sensor.temperature",
+              "type": "custom:nacre-plus-home-connect-washer-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "tray_entities": [
+                "sensor.bambu_ams_1_tray_1",
+                "sensor.bambu_ams_1_tray_2",
+                "sensor.bambu_ams_1_tray_3",
+                "sensor.bambu_ams_1_tray_4"
+              ],
+              "type": "custom:nacre-plus-bambu-ams-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "status_entity": "sensor.printer",
+              "ink_entities": [
+                "sensor.ink_black",
+                "sensor.ink_color"
+              ],
+              "type": "custom:nacre-plus-hp-printer-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "entity": "humidifier.example",
+              "type": "custom:nacre-plus-alecoair-dehumidifier-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sensors",
+      "path": "sensors",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entity": "sensor.temperature",
+              "min": 0,
+              "max": 40,
+              "decimals": 1,
+              "type": "custom:nacre-plus-sensor-meter-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "entities": [
+                "sensor.temperature",
+                "sensor.humidity"
+              ],
+              "type": "custom:nacre-plus-sensor-graph-card",
+              "design": "modern",
+              "layout": "normal",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

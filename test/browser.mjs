@@ -12,7 +12,8 @@ try {
     if (!req.url().startsWith("file:")) errors.push(req.url());
   });
   await p.goto(new URL("../demo.html", import.meta.url).href);
-  assert.equal(await p.evaluate(() => customCards.length), 8);
+  assert.equal(await p.evaluate(() => customCards.filter(c=>!c.type.startsWith('nacre-plus-')).length), 8);
+  assert.equal(await p.evaluate(() => customCards.length),45);
   assert.deepEqual(
     await p.evaluate(() => configs.map((c) => c.type)),
     JSON.parse(

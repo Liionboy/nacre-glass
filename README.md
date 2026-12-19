@@ -1,6 +1,38 @@
 # Nacre Glass
 
-Eight frosted-glass dashboard cards for Home Assistant. One JavaScript module, original SVG artwork, no backend, external fonts, runtime downloads or card-mod. Nacre Glass is independent of Orbit Lovelace; you can use both on the same dashboard.
+**45 Home Assistant dashboard cards in one JavaScript module:** eight original Nacre Glass cards and 37 Nacre Glass Plus cards. No separate Orbit installation, external fonts or card-mod required. Your own integrations still supply entities, services, history and media.
+
+## New in 0.2.0 · Nacre Glass Plus
+
+![Plus dashboard with room controls, forecast, temperature history and a gauge](docs/plus-home-normal.jpg)
+
+[All 37 Plus types and Orbit mapping](CATALOG.md) · [Offline Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [Example with all 37 cards](examples/plus-dashboard.yaml) · [Compact preview](docs/plus-home-compact.jpg) · [Controls](docs/plus-controls-normal.jpg)
+
+The Plus cards carry over the functional implementations and configuration editors from [Orbit Lovelace 1.22.0](https://github.com/Liionboy/orbit-lovelace/releases/tag/v1.22.0), with separate element names, frosted surfaces, individual SVG motifs and Liquid styling on selected numeric readings. The original eight cards remain separate, simpler options. **The two sets are not interchangeable by name.** For example, the original Room uses `entity`; Room Plus takes `temperature_entity`, `humidity_entity`, `climate_entity` and up to four shortcuts.
+
+Each Plus card offers `layout: normal` or `compact` and the existing design, palette, Satin and Glow controls. Glass is the base surface, not a third layout. Title and Chips keep their unframed shapes. The optional Orbit theme files are not installed. Some secondary values, controls, charts and long or unsupported formats keep native text. The smaller Liquid style uses the same artwork as the original Nacre cards; sizes follow each card's available space.
+
+### Use an existing Orbit configuration
+
+1. Install or update Nacre Glass and fully reload the frontend. The single existing Nacre resource suffices. **Keep Orbit installed while any view still uses its types.** Neither your dashboard YAML nor your resources are migrated automatically.
+2. Back up the dashboard. Duplicate one Orbit card in a test view and change just its `type` using the [catalog](CATALOG.md). Keep your entity IDs and other options. For example:
+
+```yaml
+type: custom:nacre-plus-room-card
+title: Living
+temperature_entity: sensor.living_temperature
+humidity_entity: sensor.humidity
+climate_entity: climate.living
+entity_1: light.pendant
+layout: compact
+design: modern
+```
+
+3. Check labels, navigation, permissions and controls before replacing an original. To undo, restore the original `type` or your backup. Before downgrading Nacre to 0.1.x remove Plus types or revert them to Orbit; the original eight don't need migration.
+
+**Plus controls can operate real devices**, including gates, lights, scenes, switches, media, fans and vacuum cleaners. Check each card's configuration and service permissions. The original cards' `read_only` option is not a universal Plus lock. The sample Sections dashboard has seven views with fictitious IDs and routes. Only import it into a new empty dashboard after replacing or removing the sample entities, including any auto-discovery settings. The offline demo uses simulated entities, logs commands locally instead of operating devices, and uses placeholders for native media. It is not a Home Assistant installation.
+
+## Original collection
 
 ![Nacre Glass desktop demo](docs/desktop.png)
 
@@ -8,7 +40,7 @@ Eight frosted-glass dashboard cards for Home Assistant. One JavaScript module, o
 
 Download the demo HTML and open it in a browser. Try the evening/night button, light, switch and playback controls. The demo uses fictional states, Romanian labels and a custom grid, not a connection to your home. The header, background switch and footer are part of the demo, not installed dashboard chrome.
 
-## New in 0.1.2 · Liquid numerals
+### Liquid numerals
 
 Weather, Room, Climate, Gauge and Energy use layered glass numerals with highlights in the card tint. The digits are 20% smaller than the original Liquid design study, with separate, unboxed units. Secondary readings use a droplet, arrow or bolt to distinguish humidity, target temperature and the second energy sensor. Long or scientific readings fall back to wrapping text instead of losing precision. The complete reading stays in the accessible label and tooltip.
 
@@ -38,9 +70,9 @@ This is a custom repository, not a claim of inclusion in the official catalog. S
 | `custom:nacre-gauge-card` | `sensor` | A numeric dial with configurable `min` and `max` (defaults 0 and 100). Only the arc is clamped. Use the same units as your sensor. |
 | `custom:nacre-switch-card` | `switch` | Reported state and direct power control. |
 
-Tap the card body for Home Assistant's **More Info**. The round action button is separate: Light and Switch send explicit on/off commands; Media sends play or pause when supported. Commands use Home Assistant's service registry and wait for the reported state without automatic retries. If no confirmation arrives in 15 seconds, check the device before trying again. `read_only: true` hides these buttons; it does not restrict permissions inside More Info. No camera, alarm, lock or other sensitive actions are added by the cards.
+For these eight original cards, tap the card body for Home Assistant's **More Info**. The round action button is separate: Light and Switch send explicit on/off commands; Media sends play or pause when supported. Commands use Home Assistant's service registry and wait for the reported state without automatic retries. If no confirmation arrives in 15 seconds, check the device before trying again. `read_only: true` hides these buttons; it does not restrict permissions inside More Info.
 
-## Make it yours
+## Customize the original cards
 
 ```yaml
 type: custom:nacre-room-card
@@ -59,16 +91,19 @@ finish: frost
 
 ## Development and limits
 
-`nacre-glass.js` is the actual source and distribution file. There is no build step. To run the synthetic browser tests with Node 22+:
+`nacre-glass.js` is the generated distribution file. Edit `src/` and `scripts/build.mjs`, never the generated module or pinned inputs. The build verifies the SHA-256 of the upstream release, scopes the card and editor names, attaches the glass drawing layer and generates the [catalog](CATALOG.md) and [mapping](suite.json). To build and test with Node 22+:
 
 ```sh
 npm ci
 npx playwright install chromium
+npm run build
 npm test
+node test/replay.mjs bambu frigate-live  # extended tests, requires ffmpeg with libx264
 node test/capture.mjs  # regenerate images and example dashboard
 node test/export.mjs   # produce artifacts/nacre-demo.html
+node scripts/showcase.mjs # Plus gallery, screenshots and example dashboard
 ```
 
-The tests exercise the real card code in Chromium with fixture states, a mocked service registry and DOM events. They do not install Home Assistant or validate native editor rendering, Marketplace installation, physical devices, Safari or Companion. The first release is an early version; try it in a separate view first.
+The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
 
-MIT · [License](LICENSE)
+MIT · [License](LICENSE) · [Pinned inputs, redistribution and test notes](VENDOR.md)

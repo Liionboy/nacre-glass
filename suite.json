@@ -1,0 +1,315 @@
+{
+  "version": "0.2.0",
+  "resourceSha256": "3f6090ad42a3f574730f89491ca6b943fb73dea5cb73d77694f828c3dfac7baa",
+  "source": {
+    "url": "https://github.com/Liionboy/orbit-lovelace",
+    "version": "1.22.0",
+    "commit": "a3498031d5ac96ce9e79362fc2c8a7e60aa09a2c",
+    "sha256": "bf9ec2b9041be5a5b1cc71132ded89efa1f389b7191535aa6524b0f6cea7dbe3"
+  },
+  "cards": [
+    {
+      "original": "ha-alerts-orbit-card",
+      "type": "nacre-plus-alerts-card",
+      "name": "Alerts",
+      "docs": "cards/ha-alerts-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-battery-orbit-card",
+      "type": "nacre-plus-battery-card",
+      "name": "Battery",
+      "docs": "cards/ha-battery-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-fan-orbit-card",
+      "type": "nacre-plus-fan-card",
+      "name": "Fan",
+      "docs": "cards/ha-fan-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-nas-orbit-card",
+      "type": "nacre-plus-nas-card",
+      "name": "NAS",
+      "docs": "cards/ha-nas-orbit-card/README.md",
+      "version": "1.0.1"
+    },
+    {
+      "original": "ha-person-orbit-card",
+      "type": "nacre-plus-person-card",
+      "name": "Person",
+      "docs": "cards/ha-person-orbit-card/README.md",
+      "version": "1.1.2"
+    },
+    {
+      "original": "ha-room-orbit-card",
+      "type": "nacre-plus-room-card",
+      "name": "Room",
+      "docs": "cards/ha-room-orbit-card/README.md",
+      "version": "1.6.0"
+    },
+    {
+      "original": "ha-scenes-orbit-card",
+      "type": "nacre-plus-scenes-card",
+      "name": "Scenes",
+      "docs": "cards/ha-scenes-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-sensor-graph-orbit-card",
+      "type": "nacre-plus-sensor-graph-card",
+      "name": "Sensor Graph",
+      "docs": "cards/ha-sensor-graph-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-server-orbit-card",
+      "type": "nacre-plus-server-card",
+      "name": "Server",
+      "docs": "cards/ha-server-orbit-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-speedtest-orbit-card",
+      "type": "nacre-plus-speedtest-card",
+      "name": "Speedtest",
+      "docs": "cards/ha-speedtest-orbit-card/README.md",
+      "version": "1.0.2"
+    },
+    {
+      "original": "unifi-orbit-card",
+      "type": "nacre-plus-unifi-card",
+      "name": "UniFi",
+      "docs": "cards/ha-unifi-orbit-card/README.md",
+      "version": "0.2.0"
+    },
+    {
+      "original": "unifi-command-center-card",
+      "type": "nacre-plus-unifi-command-center-card",
+      "name": "UniFi Command Center",
+      "docs": "cards/ha-unifi-orbit-card/README.md",
+      "version": "0.2.0"
+    },
+    {
+      "original": "ha-vacuum-commander-card",
+      "type": "nacre-plus-vacuum-commander-card",
+      "name": "Vacuum Commander",
+      "docs": "cards/ha-vacuum-commander-card/README.md",
+      "version": "1.3.0"
+    },
+    {
+      "original": "ha-weather-orbit-card",
+      "type": "nacre-plus-weather-card",
+      "name": "Weather",
+      "docs": "cards/ha-weather-orbit-card/README.md",
+      "version": "1.4.0"
+    },
+    {
+      "original": "ha-welcome-orbit-card",
+      "type": "nacre-plus-welcome-card",
+      "name": "Welcome",
+      "docs": "cards/ha-welcome-orbit-card/README.md",
+      "version": "1.1.0"
+    },
+    {
+      "original": "action-button-card",
+      "type": "nacre-plus-action-button-card",
+      "name": "Action Button",
+      "docs": "cards/lovelace-action-button-card/README.md",
+      "version": "0.1.0"
+    },
+    {
+      "original": "alecoair-dehumidifier-card",
+      "type": "nacre-plus-alecoair-dehumidifier-card",
+      "name": "AlecoAir Dehumidifier",
+      "docs": "cards/lovelace-alecoair-dehumidifier-card/README.md",
+      "version": "1.0.2"
+    },
+    {
+      "original": "animated-gate-card",
+      "type": "nacre-plus-animated-gate-card",
+      "name": "Animated Gate",
+      "docs": "cards/lovelace-animated-gate-card/README.md",
+      "version": "1.0.9"
+    },
+    {
+      "original": "climate-control-card",
+      "type": "nacre-plus-climate-control-card",
+      "name": "Climate Control",
+      "docs": "cards/lovelace-climate-control-card/README.md",
+      "version": "1.3.3"
+    },
+    {
+      "original": "frigate-control-card",
+      "type": "nacre-plus-frigate-control-card",
+      "name": "Frigate",
+      "docs": "cards/lovelace-frigate-control-card/README.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "home-connect-washer-card",
+      "type": "nacre-plus-home-connect-washer-card",
+      "name": "Home Connect Washer",
+      "docs": "cards/lovelace-home-connect-washer-card/README.md",
+      "version": "1.1.0"
+    },
+    {
+      "original": "hp-printer-card",
+      "type": "nacre-plus-hp-printer-card",
+      "name": "HP Printer",
+      "docs": "cards/lovelace-hp-printer-card/README.md",
+      "version": "1.0.1"
+    },
+    {
+      "original": "luma-control-card",
+      "type": "nacre-plus-luma-control-card",
+      "name": "Luma Light",
+      "docs": "cards/lovelace-luma-control-card/README.md",
+      "version": "1.2.1"
+    },
+    {
+      "original": "pihole-control-card",
+      "type": "nacre-plus-pihole-control-card",
+      "name": "Pi-hole",
+      "docs": "cards/lovelace-pihole-control-card/README.md",
+      "version": "1.2.0"
+    },
+    {
+      "original": "sensor-meter-card",
+      "type": "nacre-plus-sensor-meter-card",
+      "name": "Sensor Meter",
+      "docs": "cards/lovelace-sensor-meter-card/README.md",
+      "version": "1.0.2"
+    },
+    {
+      "original": "switch-control-card",
+      "type": "nacre-plus-switch-control-card",
+      "name": "Switch Control",
+      "docs": "cards/lovelace-switch-control-card/README.md",
+      "version": "1.2.0"
+    },
+    {
+      "original": "media-player-card",
+      "type": "nacre-plus-media-player-card",
+      "name": "Media Player",
+      "docs": "cards/media-player-card/README.md",
+      "version": "1.2.5"
+    },
+    {
+      "original": "temperature-humidity-card",
+      "type": "nacre-plus-temperature-humidity-card",
+      "name": "Temperature & Humidity",
+      "docs": "cards/temperature-humidity-card/README.md",
+      "version": "1.2.6"
+    },
+    {
+      "original": "ha-select-orbit-card",
+      "type": "nacre-plus-select-card",
+      "name": "Select",
+      "docs": "docs/CONTROLS.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-number-orbit-card",
+      "type": "nacre-plus-number-card",
+      "name": "Number",
+      "docs": "docs/CONTROLS.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-temperature-orbit-card",
+      "type": "nacre-plus-temperature-card",
+      "name": "Temperature",
+      "docs": "docs/TEMPERATURE.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-gauge-orbit-card",
+      "type": "nacre-plus-gauge-card",
+      "name": "Gauge",
+      "docs": "docs/GAUGE.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-chips-orbit-card",
+      "type": "nacre-plus-chips-card",
+      "name": "Chips",
+      "docs": "docs/CHIPS.md",
+      "version": "1.1.3"
+    },
+    {
+      "original": "ha-title-orbit-card",
+      "type": "nacre-plus-title-card",
+      "name": "Title",
+      "docs": "docs/TITLE.md",
+      "version": "1.0.0"
+    },
+    {
+      "original": "ha-bambu-print-orbit-card",
+      "type": "nacre-plus-bambu-print-card",
+      "name": "Bambu Print",
+      "docs": "docs/BAMBU.md",
+      "version": "1.0.1"
+    },
+    {
+      "original": "ha-bambu-ams-orbit-card",
+      "type": "nacre-plus-bambu-ams-card",
+      "name": "Bambu AMS",
+      "docs": "docs/BAMBU.md",
+      "version": "1.0.1"
+    },
+    {
+      "original": "ha-bambu-camera-orbit-card",
+      "type": "nacre-plus-bambu-camera-card",
+      "name": "Bambu Camera",
+      "docs": "docs/BAMBU.md",
+      "version": "1.0.1"
+    }
+  ],
+  "mapping": {
+    "ha-alerts-orbit-card": "nacre-plus-alerts-card",
+    "ha-battery-orbit-card": "nacre-plus-battery-card",
+    "ha-fan-orbit-card": "nacre-plus-fan-card",
+    "ha-nas-orbit-card": "nacre-plus-nas-card",
+    "ha-person-orbit-card": "nacre-plus-person-card",
+    "ha-room-orbit-card": "nacre-plus-room-card",
+    "ha-scenes-orbit-card": "nacre-plus-scenes-card",
+    "ha-sensor-graph-orbit-card": "nacre-plus-sensor-graph-card",
+    "ha-server-orbit-card": "nacre-plus-server-card",
+    "ha-speedtest-orbit-card": "nacre-plus-speedtest-card",
+    "unifi-orbit-card": "nacre-plus-unifi-card",
+    "unifi-command-center-card": "nacre-plus-unifi-command-center-card",
+    "ha-vacuum-commander-card": "nacre-plus-vacuum-commander-card",
+    "ha-weather-orbit-card": "nacre-plus-weather-card",
+    "ha-welcome-orbit-card": "nacre-plus-welcome-card",
+    "action-button-card": "nacre-plus-action-button-card",
+    "alecoair-dehumidifier-card": "nacre-plus-alecoair-dehumidifier-card",
+    "animated-gate-card": "nacre-plus-animated-gate-card",
+    "climate-control-card": "nacre-plus-climate-control-card",
+    "frigate-control-card": "nacre-plus-frigate-control-card",
+    "home-connect-washer-card": "nacre-plus-home-connect-washer-card",
+    "hp-printer-card": "nacre-plus-hp-printer-card",
+    "luma-control-card": "nacre-plus-luma-control-card",
+    "pihole-control-card": "nacre-plus-pihole-control-card",
+    "sensor-meter-card": "nacre-plus-sensor-meter-card",
+    "switch-control-card": "nacre-plus-switch-control-card",
+    "media-player-card": "nacre-plus-media-player-card",
+    "temperature-humidity-card": "nacre-plus-temperature-humidity-card",
+    "ha-select-orbit-card": "nacre-plus-select-card",
+    "ha-number-orbit-card": "nacre-plus-number-card",
+    "ha-temperature-orbit-card": "nacre-plus-temperature-card",
+    "ha-gauge-orbit-card": "nacre-plus-gauge-card",
+    "ha-chips-orbit-card": "nacre-plus-chips-card",
+    "ha-title-orbit-card": "nacre-plus-title-card",
+    "ha-bambu-print-orbit-card": "nacre-plus-bambu-print-card",
+    "ha-bambu-ams-orbit-card": "nacre-plus-bambu-ams-card",
+    "ha-bambu-camera-orbit-card": "nacre-plus-bambu-camera-card",
+    "ha-orbit-chips-editor": "nacre-plus-chips-editor",
+    "living-temperature-card": "nacre-plus-living-temperature-card",
+    "orbit-compact-config-editor": "nacre-plus-layout-editor",
+    "orbit-modern-config-editor": "nacre-plus-design-editor",
+    "orbitLovelace": "nacreGlassPlus"
+  }
+}

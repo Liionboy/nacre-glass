@@ -17,5 +17,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: git diff --exit-code -- nacre-glass.js CATALOG.md suite.json
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: node scripts/showcase.mjs && git diff --exit-code -- examples/plus-dashboard.yaml

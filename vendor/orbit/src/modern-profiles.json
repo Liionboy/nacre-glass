@@ -1,0 +1,232 @@
+{
+  "version": "0.5.2",
+  "profiles": {
+    "ha-alerts-orbit-card": {
+      "heading": "h2",
+      "icon": ".orbit",
+      "surface": ".rows",
+      "treatment": "Quiet alert list; severity colors and complete rows retained"
+    },
+    "ha-battery-orbit-card": {
+      "heading": "h2",
+      "icon": ".orbit",
+      "surface": ".rows",
+      "treatment": "Clean battery overview; low/charging indicators retained"
+    },
+    "ha-fan-orbit-card": {
+      "heading": ".name",
+      "icon": ".orbit",
+      "surface": ".controls",
+      "treatment": "Calm fan identity with full speed and oscillation controls"
+    },
+    "ha-nas-orbit-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".metric",
+      "treatment": "Clean storage and drive telemetry; health semantics retained"
+    },
+    "ha-person-orbit-card": {
+      "heading": ".name",
+      "icon": "",
+      "surface": ".metric",
+      "treatment": "Readable identity and paired readings; avatar and presence retained"
+    },
+    "ha-room-orbit-card": {
+      "heading": "",
+      "icon": "",
+      "surface": "",
+      "treatment": "Existing Modern Room treatment with touch-friendly shortcuts"
+    },
+    "ha-scenes-orbit-card": {
+      "heading": "h2",
+      "icon": "",
+      "surface": ".tile",
+      "treatment": "Clean scene tiles; confirmation, pending and scripts retained"
+    },
+    "ha-sensor-graph-orbit-card": {
+      "heading": "h2",
+      "icon": "",
+      "surface": ".series",
+      "treatment": "Quiet chart frames; labels, gaps and history retained"
+    },
+    "ha-server-orbit-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".metric",
+      "treatment": "Clean server metrics; power guards and availability retained"
+    },
+    "ha-speedtest-orbit-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".metric",
+      "treatment": "Calm throughput typography; radar and reported readings retained"
+    },
+    "unifi-orbit-card": {
+      "heading": "h2",
+      "icon": ".core-icon",
+      "surface": ".stat",
+      "treatment": "Quiet topology surface; nodes, selection and links retained",
+      "css": ".noise{display:none}"
+    },
+    "unifi-command-center-card": {
+      "heading": "h2",
+      "icon": ".cc-node-icon",
+      "surface": ".cc-node",
+      "treatment": "Clean command-center topology; all interaction retained",
+      "css": ".noise{display:none}"
+    },
+    "ha-vacuum-commander-card": {
+      "heading": ".header-title",
+      "icon": ".icon-wrap",
+      "surface": ".room-btn",
+      "treatment": "Clean vacuum identity; room selection and command guards retained"
+    },
+    "ha-weather-orbit-card": {
+      "heading": ".condition",
+      "icon": "",
+      "surface": ".entry",
+      "treatment": "Quiet forecast tiles and bars; current marker and clock retained"
+    },
+    "ha-welcome-orbit-card": {
+      "heading": "h2",
+      "icon": ".orbit",
+      "surface": ".shortcut",
+      "treatment": "Clean welcome surface; bold clock, date and native navigation retained"
+    },
+    "action-button-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".confirm",
+      "treatment": "Calm action surface; confirmation and pending/error feedback retained"
+    },
+    "alecoair-dehumidifier-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".humidity-tile",
+      "treatment": "Clear humidity readings; target, modes and power retained"
+    },
+    "animated-gate-card": {
+      "heading": ".title",
+      "icon": ".mark",
+      "surface": ".scene",
+      "treatment": "Quiet gate scene; reported movement and command guards retained"
+    },
+    "climate-control-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".temperature",
+      "treatment": "Clean thermostat readings; targets, steps and HVAC semantics retained"
+    },
+    "frigate-control-card": {
+      "heading": "",
+      "icon": "",
+      "surface": "",
+      "treatment": "Existing Modern camera treatment; stable frame and native player retained"
+    },
+    "home-connect-washer-card": {
+      "heading": ".title",
+      "icon": ".brand-mark",
+      "surface": ".info",
+      "treatment": "Quiet appliance telemetry; progress, warnings and drum animation retained"
+    },
+    "hp-printer-card": {
+      "heading": "h2",
+      "icon": ".mark",
+      "surface": ".stat",
+      "treatment": "Clean printer summary; ink colors and alerts retained"
+    },
+    "luma-control-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".section",
+      "treatment": "Clean light controls; real RGB, brightness and native feedback retained"
+    },
+    "pihole-control-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".metric",
+      "treatment": "Quiet DNS telemetry; pause, enable and error feedback retained"
+    },
+    "sensor-meter-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".meter-panel",
+      "treatment": "Calm numeric readout; configured scale and units retained"
+    },
+    "switch-control-card": {
+      "heading": ".title",
+      "icon": ".icon-wrap",
+      "surface": ".panel",
+      "treatment": "Clean switch surface; neutral OFF icon and real state retained"
+    },
+    "media-player-card": {
+      "heading": ".player-name",
+      "icon": ".brand-icon",
+      "surface": ".artwork",
+      "treatment": "Quiet media chrome; artwork, touch controls and command feedback retained"
+    },
+    "temperature-humidity-card": {
+      "heading": ".title",
+      "icon": ".brand-icon",
+      "surface": ".metric",
+      "treatment": "Calm temperature/humidity tiles; independent scales and units retained"
+    },
+    "ha-select-orbit-card": {
+      "heading": ".name",
+      "icon": ".orbit",
+      "surface": ".field",
+      "treatment": "Clean selector surface; options and pending/error guards retained",
+      "narrowContainer": "orbit-control"
+    },
+    "ha-number-orbit-card": {
+      "heading": ".name",
+      "icon": ".orbit",
+      "surface": ".field",
+      "treatment": "Clean numeric control; draft, range and decimal-step guards retained",
+      "narrowContainer": "orbit-control"
+    },
+    "ha-temperature-orbit-card": {
+      "heading": "",
+      "icon": "",
+      "surface": "",
+      "treatment": "Existing Modern temperature treatment with scoped history"
+    },
+    "ha-gauge-orbit-card": {
+      "heading": ".name",
+      "icon": ".orbit",
+      "surface": "",
+      "treatment": "Quiet gauge typography; exact arc, marker and range semantics retained"
+    },
+    "ha-chips-orbit-card": {
+      "heading": "",
+      "icon": "",
+      "surface": "",
+      "treatment": "Existing unframed slim Modern chip collection"
+    },
+    "ha-title-orbit-card": {
+      "heading": ".title",
+      "icon": "",
+      "surface": "",
+      "treatment": "Transparent semantic heading; no tile, state or controls",
+      "css": "ha-card{background:transparent;border:0;box-shadow:none}.shell.shell{padding:8px 2px}"
+    },
+    "ha-bambu-print-orbit-card": {
+      "heading": ".name",
+      "icon": ".identity-icon",
+      "surface": ".metric",
+      "treatment": "Clean print telemetry; progress, alerts and reserved media geometry retained"
+    },
+    "ha-bambu-ams-orbit-card": {
+      "heading": ".name",
+      "icon": ".identity-icon",
+      "surface": ".slot",
+      "treatment": "Clean tray surfaces; real material colors and remaining data retained"
+    },
+    "ha-bambu-camera-orbit-card": {
+      "heading": ".name",
+      "icon": ".identity-icon",
+      "surface": ".preview",
+      "treatment": "Quiet camera chrome; media lifecycle and frame geometry retained"
+    }
+  }
+}
