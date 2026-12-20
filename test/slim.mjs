@@ -129,14 +129,13 @@ try {
           `room buttons ${layout}/${width}`,
         );
         const art = r.querySelector(".lc-art")?.getBoundingClientRect();
-        if (width >= 296)
-          check(
-            art &&
-              art.width >= frame.width * 0.95 &&
-              getComputedStyle(r.querySelector(".lc-art")).position ===
-                "absolute",
-            `room art is a full background ${layout}/${width}`,
-          );
+        check(
+          art &&
+            art.width >= frame.width * 0.95 &&
+            getComputedStyle(r.querySelector(".lc-art")).position ===
+              "absolute",
+          `room art is a full background ${layout}/${width}`,
+        );
         const e = await draw("temperature-humidity-card", layout, width);
         const values = [...e.shadowRoot.querySelectorAll(".metric-value")];
         check(

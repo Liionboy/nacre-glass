@@ -299,6 +299,16 @@
     overflow: hidden;
     opacity: 0.48;
   }
+  :host(:defined) ha-card .lc-art.lc-art[data-scene="room"] {
+    inset: auto 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 440/260 !important;
+    opacity: 1 !important;
+    mask-image:
+      linear-gradient(to bottom, transparent 0 12%, #000 46%),
+      linear-gradient(to right, transparent, #000 22%);
+  }
   :host(:defined)
     ha-card
     :is(

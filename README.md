@@ -6,11 +6,11 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.4.3 · Room backgrounds
+## What's new in 0.4.4 · Room backgrounds at every width
 
-Room cards bring back the **full representative illustration as a background**, like earlier Nacre releases, while keeping the Slim height and the compact readings. The artwork sits behind the content, anchored to the bottom, and uses each room's own scene. Text keeps a soft shadow so it stays readable in narrow columns.
+Room cards bring back the **full representative illustration as a background**, like earlier Nacre releases, while keeping the Slim height and the compact readings. The artwork sits behind the content, anchored to the bottom, and uses each room's own scene. Text keeps a soft shadow so it stays readable.
 
-Below 266 px the illustration stays a small corner badge, because the card is too narrow for a background. No YAML changes are needed.
+This now also applies to **narrow cards under 266 px** (for example two phone columns), which previously kept only a small corner badge. No YAML changes are needed.
 
 ![Room card with the living-room illustration as a full background, Slim height](docs/room-background.png)
 
