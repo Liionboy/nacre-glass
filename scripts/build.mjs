@@ -137,7 +137,7 @@ write(
 );
 write(
   "CATALOG.md",
-  `# Nacre Glass Plus · Lucent · ${cards.length} cards\n\nIncluded in nacre-glass.js in addition to the [eight original cards](README.md#cards). Each Plus card has an independent type. To adapt a copy of an Orbit card, change only its top-level \`type\` as shown; the linked documentation describes the options at the pinned release. Ignore standalone installation steps and the old type in linked examples.\n\n| Card & options | Orbit type | Nacre Glass type |\n| --- | --- | --- |\n` +
+  `# Nacre Glass Plus · Slim · ${cards.length} cards\n\nIncluded in nacre-glass.js in addition to the [eight original cards](README.md#cards). Each Plus card has an independent type. To adapt a copy of an Orbit card, change only its top-level \`type\` as shown; the linked documentation describes the options at the pinned release. Ignore standalone installation steps and the old type in linked examples.\n\n| Card & options | Orbit type | Nacre Glass type |\n| --- | --- | --- |\n` +
     cards
       .map(
         (c) =>

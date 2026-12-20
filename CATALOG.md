@@ -1,4 +1,4 @@
-# Nacre Glass Plus · Lucent · 37 cards
+# Nacre Glass Plus · Slim · 37 cards
 
 Included in nacre-glass.js in addition to the [eight original cards](README.md#cards). Each Plus card has an independent type. To adapt a copy of an Orbit card, change only its top-level `type` as shown; the linked documentation describes the options at the pinned release. Ignore standalone installation steps and the old type in linked examples.
 

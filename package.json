@@ -1,11 +1,11 @@
 {
   "name": "nacre-glass",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --check nacre-glass.js && node test/browser.mjs && node test/plus.mjs && node test/lucent.mjs && node test/replay.mjs"
+    "test": "node --check nacre-glass.js && node test/browser.mjs && node test/plus.mjs && node test/lucent.mjs && node test/slim.mjs && node test/replay.mjs"
   },
   "devDependencies": {
     "playwright": "1.61.1"

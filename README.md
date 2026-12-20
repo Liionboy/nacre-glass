@@ -1,12 +1,31 @@
-# Nacre Glass · Lucent
+# Nacre Glass · Slim
 
-**45 dashboard cards for Home Assistant. One JavaScript module.** Lucent gives each of the 37 Nacre Glass Plus cards its own illustrated scene. The eight original Nacre cards remain available with their existing configuration.
+**45 dashboard cards for Home Assistant. One JavaScript module.** Slim brings smaller frames, tighter layouts and Lucent artwork to all 37 Nacre Glass Plus cards. The eight original Nacre cards remain available with their existing configuration.
 
 ![Lucent Room, Weather, Luma Light and Gauge showing a living room at sunset, a mountain lake, a ribbed glass pendant and a liquid sphere](docs/lucent.jpg)
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.3.0
+## What's new in 0.4.0
+
+**Slim is automatic in both Normal and Compact.** There is no `layout: slim` setting. Illustrations no longer need a separate row in narrow columns. Temperature and humidity sit side by side where space permits. Room readings and shortcuts wrap to fit. Luma places its main actions together, keeping the direct brightness control.
+
+**Chips** no longer draws a full-width panel around the collection. A single Compact row is 44 px tall with a 32 px glass capsule; Normal uses 48 px with a 36 px capsule. The rest is touch space. Configured titles, additional rows and feedback can take more space. Short labels work best in very narrow slots. Use a single Chips card with multiple entries to let whole chips wrap naturally.
+
+![Compact phone examples: single and grouped chips, Room, Luma Light, Temperature and Humidity](docs/slim-phone.png)
+
+Measured heights in CSS pixels, using the same sample data at a 366 px card width in Chromium (390 px viewport, Modern design, Compact layout):
+
+| Example | 0.3.0 | 0.4.0 |
+| --- | ---: | ---: |
+| One chip, no title | 93 | 44 |
+| Room with two shortcuts | 217 | 116 |
+| Dimmable light, advanced panel closed | 243 | 131 |
+| Temperature and humidity | 361 | 171 |
+
+These are examples, not fixed card heights. Content, language, font metrics and dashboard columns affect the final size.
+
+## Lucent artwork and controls
 
 The cards above are running the release module with fictional entities. The scenes are embedded vector drawings. No image hosting, external fonts, extra themes, card-mod or separate Orbit installation is required.
 
@@ -18,9 +37,9 @@ The cards above are running the release module with fictional entities. The scen
 
 Artwork is decorative unless explicitly tied to state. Use the labels, readings and native controls to determine what the device reports. For example, the colors of the illustrated filament rolls are not the AMS tray readings. Liquid numerals are used for selected measurements; long readings and unsupported units retain text. In narrow columns the layout and illustration size adapt; for the full scene use a full-width card within a section.
 
-## Upgrading from 0.2.0
+## Upgrading from 0.3.0 or 0.2.0
 
-Update **Nacre Glass** in **Settings → Updates** when offered, then fully reload each browser or Companion frontend. Existing `custom:nacre-plus-…` cards adopt Lucent automatically. **Keep the same resource and YAML.** No new layout key, theme or dashboard import is needed. `layout: normal` and `layout: compact` both use Lucent. Existing design, palette, Satin and Glow settings are accepted; the illustrations have their own colors. If you fixed the height of a grid cell, allow automatic rows for the new composition. To roll back, restore [0.2.0](https://github.com/Liionboy/nacre-glass/releases/tag/v0.2.0) and reload the frontend.
+Update **Nacre Glass** in **Settings → Updates** when offered, then fully reload each browser or Companion frontend. Existing `custom:nacre-plus-…` cards adopt Slim automatically. **Keep the same resource and YAML.** No new layout key, theme or dashboard import is needed. Existing design, palette, Satin and Glow settings are accepted; the illustrations have their own colors. If you fixed the height of a grid cell, allow automatic rows for the new composition. To roll back, restore [0.3.0](https://github.com/Liionboy/nacre-glass/releases/tag/v0.3.0) and reload the frontend. Updating Nacre does not convert Orbit cards.
 
 ## Gallery · all 37 Plus cards
 
@@ -149,6 +168,6 @@ node test/export.mjs   # produce artifacts/nacre-demo.html
 node scripts/showcase.mjs # Plus gallery, screenshots and example dashboard
 ```
 
-The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check 370 populated Lucent mounts at five widths across both layouts, scene changes and scale guards, all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
+The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check 370 populated Lucent mounts at five widths across both layouts, 74 height comparisons with 0.3.0, single-chip slots down to 65 px, multi-chip wrapping, scene changes and scale guards, all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
 
 MIT · [License](LICENSE) · [Pinned inputs, redistribution and test notes](VENDOR.md)

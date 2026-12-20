@@ -8,6 +8,10 @@ The build produces a derivative with distinct Nacre tags, UI labels, editor name
 - The Playwright fixtures and offline Plus demo use [Pictogrammers icon paths](vendor/orbit/test/fixtures/modern-icons-NOTICE.md), [Bambu icon credits](vendor/orbit/test/fixtures/bambu-icons-NOTICE.md) and [Apache-2.0 license](vendor/orbit/test/fixtures/chips-icons-LICENSE.txt). These preview paths are not shipped in the dashboard module.
 - `test/replay.mjs` adapts test files in `artifacts/replay` only: it translates public tags and the suite global, handles the dynamic Bambu test tag, and updates the historical alarm count from 16 to 20 themes (including Satin). No production tokens, dashboards or live service calls are required. The Frigate regression uses locally generated solid-color frames, not a real stream.
 
+## Slim presentation · 0.4.0
+
+Slim adjusts the Lucent compositions in `src/lucent.css` and `src/lucent.mjs` without changing the pinned Orbit snapshot or the command bindings. `test/heights-030.json` records rendered heights of the published 0.3.0 module using `test/plus-fixtures.mjs`, the Modern design and a 366 px column in both layouts. `test/slim.mjs` checks the distribution against those heights and exercises narrow chip slots, multi-chip wrapping, paired readings and shortcuts.
+
 ## Lucent presentation · 0.3.0
 
 The original Nacre scene sources are `src/lucent-scenes.mjs` and `src/lucent-art.mjs`. `src/lucent.mjs` builds individual compositions; `src/lucent.css` and `src/lucent-runtime.js` provide responsive framing and state binding. The renderer attaches an inert, isolated SVG layer, not a second set of device controls. The generated derivative reserves that layer during native DOM reconciliation and exposes a capability-gated brightness input when the native light panel is closed. It uses the existing brightness event binding. The linked upstream code and notices under `vendor/orbit` are unchanged. `test/plus.mjs` compares inherited control signatures; `test/lucent.mjs` checks the additional dimmer, scale, scene updates and bounds.

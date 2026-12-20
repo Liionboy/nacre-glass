@@ -5,7 +5,7 @@
   container-type: inline-size;
   box-sizing: border-box;
   overflow: hidden !important;
-  border-radius: var(--lc-round, 30px) !important;
+  border-radius: var(--lc-round, 16px) !important;
   background:
     radial-gradient(ellipse at 86% 16%, var(--lc-light), transparent 74%),
     linear-gradient(147deg, #ffffff13, #ffffff00 44%), var(--lc-deep) !important;
@@ -16,9 +16,8 @@
 }
 :host(:defined:not([data-orbit-glow])) ha-card:is(ha-card) {
   box-shadow:
-    0 12px 26px -13px #05082088,
-    inset 0 1px 3px #ffffff42,
-    inset 0 -3px 8px #c6e4ff24 !important;
+    0 4px 12px #08082929,
+    inset 0 1px 1px #fff3 !important;
 }
 :host(:defined) ha-card::after {
   content: "";
@@ -27,10 +26,7 @@
   pointer-events: none;
   z-index: 4;
   border-radius: inherit;
-  box-shadow:
-    inset 0 0 2px #fff9,
-    inset 0 1px 3px #fff6,
-    inset -2px -3px 11px #e6ecff23;
+  box-shadow: inset 0 1px 2px #fff3;
   background: linear-gradient(
     152deg,
     #fff1,
@@ -56,7 +52,7 @@
 }
 :host(:defined) ha-card.orbit-card.orbit-card,
 :host(:defined) ha-card :is(.shell.shell, .cc-shell.cc-shell) {
-  padding: clamp(14px, 5.6cqi, 26px) !important;
+  padding: 11px clamp(9px, 3.8cqi, 16px) !important;
   box-sizing: border-box;
   box-shadow: none !important;
   border: none !important;
@@ -87,7 +83,7 @@
     .header-title,
     .orbit-tile-name
   ) {
-  font-size: clamp(18px, 5.5cqi, 26px) !important;
+  font-size: clamp(15px, 4.5cqi, 18px) !important;
   font-weight: 650 !important;
   letter-spacing: -0.042em !important;
   line-height: 1.13 !important;
@@ -139,7 +135,7 @@
   flex-wrap: wrap;
   min-height: var(--lc-top);
   max-width: var(--lc-space);
-  margin: 0 0 7px !important;
+  margin: 0 0 3px !important;
   justify-content: flex-start;
 }
 :host(:defined) ha-card .orbit-tile-copy {
@@ -188,7 +184,7 @@
     .tile,
     .info-grid .info
   ) {
-  border-radius: 18px !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
   border-color: transparent !important;
   background: #d1e6ff0b !important;
@@ -214,12 +210,12 @@
     .grid,
     .cc-stats
   ) {
-  border-radius: 21px !important;
+  border-radius: 12px !important;
   border: 1px solid #ffffff26 !important;
   background: linear-gradient(125deg, #d9faff14, #fff0), #0b11212e !important;
   box-shadow: inset 0 1px 2px #fff2 !important;
   box-sizing: border-box;
-  padding: 6px;
+  padding: 3px;
   gap: 5px !important;
   min-width: 0;
 }
@@ -240,7 +236,7 @@
     button.power,
     button.stepper
   ) {
-  border-radius: 28px !important;
+  border-radius: 12px !important;
   border: 1px solid #ffffff50 !important;
   box-shadow:
     inset 0 1px 3px #ffffff70,
@@ -262,18 +258,18 @@
   opacity: 0.92;
 }
 :host([data-orbit-layout="compact"]) ha-card:is(ha-card) {
-  --lc-round: 23px;
-  --lc-size: 28%;
-  --lc-top: 22cqi;
-  --lc-space: 70%;
+  --lc-round: 14px;
+  --lc-size: 38px;
+  --lc-top: 0px;
+  --lc-space: calc(100% - 40px);
 }
 :host([data-orbit-layout="compact"])
   ha-card
   :is(.shell.shell, .cc-shell.cc-shell) {
-  padding: clamp(10px, 4cqi, 19px) !important;
+  padding: 9px 12px !important;
 }
 :host([data-orbit-layout="compact"]) ha-card .orbit-tile-name.orbit-tile-name {
-  font-size: clamp(16px, 5cqi, 21px) !important;
+  font-size: clamp(14px, 4.2cqi, 15px) !important;
 }
 :host([data-orbit-satin]) ha-card::after {
   background: linear-gradient(
@@ -286,23 +282,22 @@
 }
 @container (max-width:265px) {
   :host(:defined) ha-card .shell.shell {
-    padding: 11px !important;
+    padding: 7px !important;
   }
   :host(:defined) ha-card .orbit-tile.orbit-tile {
     max-width: 100%;
     min-height: 0;
   }
   :host(:defined) ha-card .lc-art.lc-art {
-    position: relative !important;
-    inset: auto !important;
-    margin: 0 auto 6px !important;
-    width: 27% !important;
+    position: absolute !important;
+    inset: 3px 4px auto auto !important;
+    width: min(18%, 32px) !important;
     height: auto !important;
     max-height: none !important;
     aspect-ratio: var(--lc-ratio, 1) !important;
-    z-index: 0;
+    z-index: -1;
     overflow: hidden;
-    border-radius: 18px;
+    opacity: 0.48;
   }
   :host(:defined)
     ha-card
@@ -451,23 +446,157 @@
     gap: 6px !important;
   }
 }
-@container (min-width:266px) {
+/* A sculpture can shrink, but never grows the card or covers its controls. */
+:host(:defined) ha-card .lc-art.lc-art {
+  max-height: 100% !important;
+  top: 3px;
+}
+:host(:defined) ha-card :is(.shell.shell, .cc-shell.cc-shell) {
+  gap: 6px !important;
+}
+:host([data-orbit-layout="compact"])
+  ha-card
+  :is(.shell.shell, .cc-shell.cc-shell) {
+  gap: 3px !important;
+}
+:host(:defined)
+  ha-card
+  :is(.shell, .cc-shell)
+  > :is(
+    .metrics,
+    .panel,
+    .controls,
+    .footer,
+    .info-grid,
+    .sensor-grid,
+    .rows,
+    .slots,
+    .consumption,
+    .cc-layout,
+    .now-playing,
+    .temperatures,
+    .grid,
+    .overview,
+    .summary,
+    .stats,
+    .series,
+    .ink-list,
+    .preview,
+    .meter-panel
+  ) {
+  margin-block: 4px !important;
+}
+:host(:defined)
+  ha-card:has(> [data-scene="pihole-control"])
+  .metric
+  :is(.metric-value, .metric-label) {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 14px;
+}
+:host(:defined)
+  ha-card:has(> [data-scene="pihole-control"])
+  .metric
+  .metric-label {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+@container (max-width: 265px) {
+  :host(:defined) ha-card:has(> [data-scene="pihole-control"]) .panel.panel {
+    padding: 4px !important;
+  }
   :host(:defined)
-    ha-card:has(.lc-art:is([data-scene="room"], [data-scene="luma-control"]))
-    .shell.shell {
-    min-height: 59.1cqi !important;
-  }
-  :host(:defined) ha-card .lc-art.lc-art[data-scene="title"] {
-    width: min(25%, 68px) !important;
-  }
-  :host(:defined) ha-card .lc-art.lc-art[data-scene="bambu-ams"] {
-    width: 29% !important;
+    ha-card:has(> [data-scene="pihole-control"])
+    :is(.panel-head, .switch-row) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 2px 0;
+    font-size: 11px;
   }
   :host(:defined)
-    ha-card:has(.lc-art[data-scene="bambu-ams"])
-    .shell
-    > .identity {
-    min-height: 22cqi !important;
-    width: 69% !important;
+    ha-card:has(> [data-scene="pihole-control"])
+    .panel
+    .switch-name {
+    font-size: 11px;
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
+  :host(:defined) ha-card:has(> [data-scene="pihole-control"]) .switch-copy {
+    flex: 1 1 92px;
+  }
+  :host(:defined) ha-card:has(> [data-scene="speedtest"]) .radar.radar {
+    display: none !important;
+  }
+  :host(:defined) ha-card:has(> [data-scene="speedtest"]) .hero.hero {
+    min-height: 0;
+    padding: 6px;
+  }
+  :host(:defined) ha-card:has(> [data-scene="pihole-control"]) .metrics.metrics,
+  :host(:defined)
+    ha-card:has(> [data-scene="temperature-humidity"])
+    .metrics.metrics,
+  :host(:defined) ha-card:has(> [data-scene="speedtest"]) .metrics.metrics {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+  :host(:defined)
+    ha-card:has(> [data-scene="temperature-humidity"])
+    .metric.metric,
+  :host(:defined) ha-card:has(> [data-scene="speedtest"]) .metric.metric,
+  :host(:defined) ha-card:has(> [data-scene="pihole-control"]) .metric.metric {
+    min-width: 0;
+    min-height: 0 !important;
+    padding: 4px !important;
+  }
+  :host(:defined)
+    ha-card:has(> [data-scene="temperature-humidity"])
+    .metric
+    .metric-value,
+  :host(:defined)
+    ha-card:has(> [data-scene="speedtest"])
+    .metric
+    .metric-value {
+    font-size: 17px !important;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  :host(:defined)
+    ha-card:has(> [data-scene="animated-gate"])
+    .control-btn.control-btn {
+    padding-inline: 1px !important;
+    flex-direction: column;
+    font-size: 11px;
+  }
+  :host(:defined) ha-card:has(> [data-scene="switch-control"]) .panel.panel {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 4px !important;
+    gap: 3px;
+  }
+  :host(:defined) ha-card .room-icon.room-icon::after {
+    display: none !important;
+  }
+  :host(:defined) ha-card .lc-dimmer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  :host(:defined) ha-card .lc-dimmer input {
+    min-width: 0;
+    min-height: 44px;
+    flex: 1;
+  }
+}
+:host(:defined) ha-card:has(> .lc-art[data-scene="chips"]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+:host(:defined) ha-card:has(> .lc-art[data-scene="chips"])::after {
+  display: none;
 }

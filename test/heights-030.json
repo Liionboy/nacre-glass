@@ -1,0 +1,150 @@
+{
+  "alerts": {
+    "normal": 289,
+    "compact": 266
+  },
+  "battery": {
+    "normal": 253,
+    "compact": 229
+  },
+  "fan": {
+    "normal": 450,
+    "compact": 514
+  },
+  "nas": {
+    "normal": 453,
+    "compact": 350
+  },
+  "person": {
+    "normal": 282,
+    "compact": 255
+  },
+  "room": {
+    "normal": 219,
+    "compact": 217
+  },
+  "scenes": {
+    "normal": 320,
+    "compact": 241
+  },
+  "sensor-graph": {
+    "normal": 342,
+    "compact": 357
+  },
+  "server": {
+    "normal": 641,
+    "compact": 417
+  },
+  "speedtest": {
+    "normal": 441,
+    "compact": 356
+  },
+  "unifi": {
+    "normal": 656,
+    "compact": 542
+  },
+  "unifi-command-center": {
+    "normal": 1109,
+    "compact": 753
+  },
+  "vacuum-commander": {
+    "normal": 319,
+    "compact": 265
+  },
+  "weather": {
+    "normal": 517,
+    "compact": 468
+  },
+  "welcome": {
+    "normal": 263,
+    "compact": 273
+  },
+  "action-button": {
+    "normal": 281,
+    "compact": 219
+  },
+  "alecoair-dehumidifier": {
+    "normal": 427,
+    "compact": 407
+  },
+  "animated-gate": {
+    "normal": 275,
+    "compact": 232
+  },
+  "climate-control": {
+    "normal": 377,
+    "compact": 368
+  },
+  "frigate-control": {
+    "normal": 471,
+    "compact": 357
+  },
+  "home-connect-washer": {
+    "normal": 426,
+    "compact": 331
+  },
+  "hp-printer": {
+    "normal": 494,
+    "compact": 373
+  },
+  "luma-control": {
+    "normal": 257,
+    "compact": 243
+  },
+  "pihole-control": {
+    "normal": 431,
+    "compact": 347
+  },
+  "sensor-meter": {
+    "normal": 269,
+    "compact": 202
+  },
+  "switch-control": {
+    "normal": 406,
+    "compact": 324
+  },
+  "media-player": {
+    "normal": 424,
+    "compact": 334
+  },
+  "temperature-humidity": {
+    "normal": 423,
+    "compact": 361
+  },
+  "select": {
+    "normal": 308,
+    "compact": 307
+  },
+  "number": {
+    "normal": 293,
+    "compact": 307
+  },
+  "temperature": {
+    "normal": 417,
+    "compact": 412
+  },
+  "gauge": {
+    "normal": 217,
+    "compact": 217
+  },
+  "chips": {
+    "normal": 126,
+    "compact": 118
+  },
+  "title": {
+    "normal": 116,
+    "compact": 80
+  },
+  "bambu-print": {
+    "normal": 670,
+    "compact": 644
+  },
+  "bambu-ams": {
+    "normal": 620,
+    "compact": 559
+  },
+  "bambu-camera": {
+    "normal": 383,
+    "compact": 401
+  }
+}
