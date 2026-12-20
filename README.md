@@ -6,7 +6,15 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.4.2 · Visible power states
+## What's new in 0.4.3 · Room backgrounds
+
+Room cards bring back the **full representative illustration as a background**, like earlier Nacre releases, while keeping the Slim height and the compact readings. The artwork sits behind the content, anchored to the bottom, and uses each room's own scene. Text keeps a soft shadow so it stays readable in narrow columns.
+
+Below 266 px the illustration stays a small corner badge, because the card is too narrow for a background. No YAML changes are needed.
+
+![Room card with the living-room illustration as a full background, Slim height](docs/room-background.png)
+
+## Power states · 0.4.2
 
 **Gold ON means the device is on. Dark OFF means it is off.** Luma, Switch Control and Room power shortcuts now show the reported state right on the control, even in two narrow phone columns. The backgrounds stay **translucent glass** — a warm gold tint for ON, a cool dark tint for OFF — so the glass effect is preserved. The **ON / OFF / ?** label is the primary cue. Tap to change power where enabled. The next action is no longer the prominent label, and sending a command does not change the reported state.
 

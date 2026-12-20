@@ -34,7 +34,8 @@ card(
   "room",
   "plum",
   null,
-  `& .lc-art.lc-art{width:min(72%,234px);right:0;top:0;aspect-ratio:440/260;mask-image:linear-gradient(to right,transparent 24%,#000 56%)}
+  `& .lc-art.lc-art{width:100%;right:0;top:auto;bottom:0;aspect-ratio:440/260;mask-image:linear-gradient(to bottom,transparent 0 12%,#000 46%),linear-gradient(to right,transparent,#000 22%)}
+& .summary .identity.identity,& .telemetry .reading.reading{text-shadow:0 1px 6px #0b0d1ecc}
 & .summary.summary{display:flex!important;align-items:flex-start!important;flex-direction:column;justify-content:center;min-height:0;gap:3px!important;position:static!important;margin:0!important}
 & .summary .identity.identity{width:100%!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:2px 6px!important;position:static;padding-right:44px;box-sizing:border-box}
 & .identity h2{flex-basis:100%}& .room-icon.room-icon::after{display:none!important}
