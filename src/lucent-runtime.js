@@ -1,6 +1,39 @@
 // A private, non-interactive scene. Keep illustration IDs out of control selectors,
 // and keep entity values out of the trusted, build-time SVG markup.
 const lucentLayers = new WeakMap();
+// A Room card has no per-room artwork of its own, so pick one from its title.
+const roomKinds = [
+  ["outside", /(outside|exterior|teras|terrace|garden|gradin|curte|yard|balcon)/],
+  ["bedroom", /(dormitor|bedroom|copii|kids|maya|oaspet)/],
+  ["kitchen", /(bucat|kitchen|dining|sufragerie de zi)/],
+  ["bathroom", /(baie|bath|wc|toilet|dus|shower)/],
+  ["office", /(birou|office|studio|video|camera video)/],
+  ["hallway", /(hol|hall|coridor|corridor|intrare|entry|vestibul)/],
+  ["utility", /(central|server|pompa|utility|tehnic|garaj|garage|spalator|laundry)/],
+];
+function roomKind(title = "") {
+  const text = String(title)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  for (const [kind, pattern] of roomKinds) if (pattern.test(text)) return kind;
+  return "living";
+}
+const roomStash = new WeakMap();
+function applyRoom(layer, kind) {
+  const stage = layer.shadowRoot,
+    stash = roomStash.get(layer),
+    svg = stage?.querySelector("svg");
+  if (!svg || !stash || layer.dataset.room === kind) return;
+  layer.dataset.room = kind;
+  for (const group of [
+    ...svg.querySelectorAll(".interior-scene"),
+    ...stash.querySelectorAll(".interior-scene"),
+  ]) {
+    const target = group.dataset.room === kind ? svg : stash;
+    if (group.parentElement !== target) target.append(group);
+  }
+}
 function lucentDetach(card) {
   const item = lucentLayers.get(card);
   if (!item) return;
@@ -29,6 +62,7 @@ function lucentUpdate(card, root, slug) {
     observer.observe(root, { childList: true, subtree: true });
     item = { observer, layer };
     lucentLayers.set(card, item);
+    if (slug === "room") roomStash.set(layer, document.createElement("div"));
   }
   syncScene(card, root, slug, item.layer);
 }
@@ -49,6 +83,7 @@ function syncScene(card, root, slug, layer) {
   const conf = card._config || {},
     hass = card._hass,
     states = hass?.connection?.connected === false ? {} : hass?.states || {};
+  if (slug === "room") applyRoom(layer, roomKind(conf.title));
   const state = states[conf.entity];
   const set = (el, key, val) => {
     if (el.getAttribute(key) !== val) el.setAttribute(key, val);

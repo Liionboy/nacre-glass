@@ -51,6 +51,11 @@ export const room = scene(
     l("seat", "ffd097 fd957d a6505e 7b415b 3f2a45", 0.06, 1),
     l("cush", "ffdfb8 db8f80 a65e67 6c3e55", 0.93, 0.32),
     l("cush2", "b490a6 655274 402d4c 1a1933", 1, 0.6),
+    l("wood", "d9a87e 9a6553 573846 2c2033", 0.2, 1),
+    l("tile", "e9f4ff bcd0df 8095ab 4a5a72", 0.3, 1),
+    l("water", "e2fdff 86e6f5 3aaacb 1a5f88", 0.4, 1),
+    l("screen", "2a3760 1b2440 0d1528", 1, 0.4),
+    l("counter", "f5e0cc cba98b 8e6a58 5b4247", 0.5, 1),
     r("ember", "fffede ffd183/.8 ff864b/.26 ff7a4c/0"),
     r("bulb", "ffffff ffffee ffd584 ec855d", 0.5, 0.8, 0.82),
     r("shadow", "110e24 110e24/.6 110e24/0"),
@@ -68,7 +73,8 @@ export const room = scene(
  })}
  ${line("M307 20V180M218 97H378M258 31V180M355 36V180", "#412d54", 2.4, 0.86)}${line("M305 20V180M218 99H378", "#ffc7a6", 0.8, 0.72)}</g>
  <g class="pendant">${line("M231 0V60", "#36223e", 1.7)}${el(231, 79, 80, 83, "ember")}${el(231, 77, 18, 18, "bulb")}${path("M225 59h12l1 3h-14Z", "#7c4346")}</g>
- ${leaves}${path("M375 147h39l-6 55h-27Z", "cush2")}
+ ${leaves}
+ <g class="interior-scene" data-room="living">
  ${el(320, 218, 156, 22, "shadow")}${line("M248 199l-3 19M382 195l3 23", "#2b1d30", 5)}
  ${path("M231 191V161Q231 132 260 132L361 130Q388 131 388 161V193Z", "sofa", 'stroke="#ffbc9e" stroke-width="1"')}
  ${path("M241 185Q225 134 255 134L304 133Q316 133 316 147V184Z", "sofa")}${line("M316 145l1 34", "#55283d", 1, 0.48)}
@@ -77,7 +83,74 @@ export const room = scene(
  ${path("M219 194V171C219 151 249 151 249 173L251 206Q218 213 219 194Z", "seat")}${path("M370 207V172C371 149 404 149 404 173V192Q405 211 370 207Z", "seat")}
  ${line("M233 182Q292 179 372 182", "#ffa48e", 1, 0.67)}${el(296, 238, 70, 10, "shadow")}${path("M255 211h83l-12 26h-57Z", "cush2")}${el(296, 211, 53, 8, "cush", 'stroke="#ffc79e" stroke-width="1"')}
  ${path("M282 196Q274 203 282 209H292Q300 203 292 196Z", "bulb")}${line("M287 199l-6-14M287 199l7-16", "#413047", 1.1)}
- <rect width="266" height="260" fill="url(#shadeRoom)"/>`,
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="bedroom">
+ ${el(300, 240, 140, 12, "shadow")}
+ ${path("M140 104h270v92H140Z", "cush2")}${path("M140 152h270v44H140Z", "seat")}
+ ${path("M140 142q135 -18 270 0v14H140Z", "cush")}
+ ${path("M156 112h120q10 0 10 10v34H156Z", "sofa")}${path("M292 112h120q10 0 10 10v34H292Z", "sofa")}
+ ${line("M156 158q60 -7 120 0M292 158q60 -7 120 0", "#ffd8b0", 1, 0.6)}${line("M140 196h270", "#5a3350", 1, 0.5)}
+ ${path("M96 158h44v54H96Z", "cush2")}${path("M96 154h44v10H96Z", "seat")}
+ ${el(118, 148, 16, 11, "bulb")}${path("M108 158h20l6 -14h-32Z", "cush")}${line("M118 130v18", "#4a3450", 2)}
+ ${path("M352 60h52v42h-52Z", "cush2")}${path("M358 66h40v30h-40Z", "evening")}${path("M362 90l10 -12 8 8 6 -6 8 10Z", "#5d4460")}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="kitchen">
+ ${el(310, 238, 120, 12, "shadow")}
+ ${path("M188 150h180v14H188Z", "counter")}${path("M188 164h180v6H188Z", "cush2")}${line("M188 150h180", "#fff2dc", 1.4)}
+ ${path("M204 170h26v64h-26ZM262 170h26v64h-26Z", "cush2")}
+ ${path("M196 108h74v34h-74Z", "cush2")}${path("M202 114h28v22h-28ZM236 114h28v22h-28Z", "evening")}
+ ${path("M290 98h96v16H290Z", "counter")}${path("M296 114h20v-8h20v8h20v-8h20v8", "cush2")}
+ ${n(5, (i) => `<circle cx="${302 + i * 18}" cy="92" r="${4 + (i % 2)}" fill="url(#bulb)"/>`)}
+ ${el(330, 186, 56, 26, "seat")}${path("M274 186h112v12H274Z", "cush2")}${line("M286 198v34M374 198v34", "#3a2a3e", 5)}
+ ${path("M300 166q30 -14 60 0v6h-60Z", "cush")}${el(330, 160, 20, 8, "bulb")}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="bathroom">
+ ${el(320, 240, 130, 12, "shadow")}
+ <rect x="150" y="176" width="270" height="62" rx="16" fill="url(#tile)"/><rect x="158" y="186" width="254" height="42" rx="12" fill="url(#water)"/>
+ ${line("M166 200q60 8 120 0t118 2", "#e8ffff", 2, 0.7)}${line("M176 214q70 6 130 -1t100 3", "#7fd6ea", 1.4, 0.8)}
+ ${path("M386 176h18v-24h-10v18", "none", 'stroke="#f3ffff" stroke-width="3" fill="none"')}
+ ${path("M96 118h62v90H96Z", "cush2")}${el(127, 160, 36, 46, "tile")}${line("M100 140h54M100 180h54", "#a8c6d8", 1, 0.6)}
+ ${path("M84 212h86v22H84Z", "counter")}${el(127, 210, 30, 8, "water")}
+ ${el(230, 96, 46, 54, "ember")}${path("M210 88q20 -18 40 0v10h-40Z", "bulb")}
+ ${path("M346 210h30v30h-30Z", "cush2")}${path("M352 210q8 -26 18 0Z", "leaf")}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="office">
+ ${el(310, 240, 130, 14, "shadow")}
+ ${path("M168 186h216v12H168Z", "wood")}${path("M180 198h10v40h-10ZM362 198h10v40h-10Z", "cush2")}
+ ${path("M232 130h96v58h-96Z", "cush2")}${path("M238 136h84v46h-84Z", "screen")}
+ ${path("M244 146h50v4h-50ZM244 156h62v4h-62ZM244 166h40v4h-40Z", "#7fd6ff")}
+ ${path("M276 188h14v6h-14Z", "cush2")}
+ ${path("M300 210h56v10h-56Z", "cush2")}${path("M312 220h32v14h-32Z", "cush2")}${line("M316 234l-8 18M340 234l8 18", "#3a2a3e", 4)}
+ ${path("M110 168h52v66h-52Z", "cush2")}${n(3, (i) => `<rect x="${118}" y="${176 + i * 20}" width="36" height="12" fill="url(#cush)"/>`)}
+ ${el(182, 176, 10, 8, "bulb")}${line("M182 150v26", "#4a3450", 2)}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="hallway">
+ ${el(300, 240, 140, 12, "shadow")}
+ ${path("M212 60h130v190H212Z", "cush2")}${path("M222 70h110v180H222Z", "wood")}
+ ${path("M226 74h102v172H226Z", "evening")}${line("M277 74v172M226 160h102", "#4a3450", 3)}
+ ${el(326, 160, 4, 8, "bulb")}
+ ${path("M120 130h44v6h-44Z", "cush2")}${n(3, (i) => `${path(`M${128 + i * 16} 136v30`, "#c9a488", 4)}${path(`M${126 + i * 16} 156h10`, "cush")}`)}
+ ${path("M112 178h60v60h-60Z", "cush2")}${path("M118 184h48v48h-48Z", "evening")}${path("M122 226l16 -20 12 12 10 -10 6 18Z", "#5d4460")}
+ ${path("M352 196h54v56h-54Z", "cush2")}${path("M360 204h38v6h-38Z", "cush")}${path("M360 216h38v6h-38Z", "cush")}
+ ${path("M370 110h18v40h-18Z", "bulb")}${line("M379 72v38", "#4a3450", 2)}${el(379, 150, 30, 10, "ember")}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="utility">
+ ${el(310, 240, 130, 12, "shadow")}
+ ${path("M150 96h120v148H150Z", "cush2")}${n(6, (i) => `${path(`M160 ${104 + i * 24}h100v18H160Z`, "screen")}${n(4, (j) => `<circle cx="${168 + j * 8}" cy="${113 + i * 24}" r="1.6" fill="#7fd6ff"/>`)}`)}
+ ${path("M296 140h74v104h-74Z", "cush2")}${el(333, 190, 26, 40, "water")}${line("M333 150v104", "#a8c6d8", 2, 0.6)}
+ ${path("M300 118h66v18h-66Z", "counter")}${path("M310 108h10v10h-10ZM330 108h10v10h-10ZM350 108h10v10h-10Z", "bulb")}
+ ${path("M380 60v210", "cush2")}${path("M376 90h10v30h-10ZM376 140h10v30h-10Z", "cush")}
+ ${path("M118 120h44v120h-44Z", "cush2")}${path("M126 128h28v100h-28Z", "screen")}${n(4, (i) => `${line(`M130 ${140 + i * 20}h20`, "#7fd6ff", 2)}`)}
+ <rect width="266" height="260" fill="url(#shadeRoom)"/></g>
+ <g class="interior-scene" data-room="outside">
+ <rect width="440" height="260" fill="url(#evening)"/>${stars(95, 0, 0, 440, 130)}
+ ${path("M0 170Q90 120 180 160T360 150T460 168V260H0Z", "#2c2a4c")}${path("M0 196Q120 160 240 190T460 186V260H0Z", "#1d1c36")}
+ ${el(348, 66, 46, 46, "ember")}${`<circle cx="348" cy="66" r="24" fill="#ffe6b8"/>`}
+ ${path("M196 150L246 118 296 150V250H196Z", "#3a3050")}${path("M188 152L246 112 304 152Z", "cush2")}
+ ${path("M214 172h26v30h-26ZM260 172h26v30h-26Z", "bulb", 'opacity=".85"')}
+ ${n(4, (i) => `<g transform="translate(${20 + i * 130} 210)">${path("M0 40V10", "#1a1830", 5)}${el(0, 6, 26, 26, "leaf")}</g>`)}
+ ${path("M0 222h440", "#17162c", 6)}${n(24, (i) => `${path(`M${i * 20} 222v22`, "#17162c", 3)}`)}
+ </g>`,
 );
 function ridge(y, amp, offset, col) {
   let d = "M-5 260";

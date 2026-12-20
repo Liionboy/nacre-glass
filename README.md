@@ -6,7 +6,11 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.4.4 · Room backgrounds at every width
+## What's new in 0.4.5 · The Room scene follows the room name
+
+Each Room card now chooses its interior from its own title, so the artwork represents the room instead of repeating one scene everywhere: living room, bedroom, kitchen, bathroom, office, hallway, technical/utility and outside. Matching understands Romanian and English names and ignores diacritics ("Bucătărie", "Dormitor Maya", "Outside"); anything unrecognized falls back to the living room. Only the chosen scene is kept in the page, so the extra artwork costs no per-card DOM.
+
+## Room backgrounds · 0.4.4
 
 Room cards bring back the **full representative illustration as a background**, like earlier Nacre releases, while keeping the Slim height and the compact readings. The artwork sits behind the content, anchored to the bottom, and uses each room's own scene. Text keeps a soft shadow so it stays readable.
 

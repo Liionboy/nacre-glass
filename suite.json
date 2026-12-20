@@ -1,6 +1,6 @@
 {
-  "version": "0.4.4",
-  "resourceSha256": "65213cb603968cfb3c07da1b02403f56a5a98f367dd617ca11ac75dcc547ca44",
+  "version": "0.4.5",
+  "resourceSha256": "4aa93c09e09c39347c4fb22ad7f04bc5cf45fab98c455e828de50c0dfc67b13b",
   "source": {
     "url": "https://github.com/Liionboy/orbit-lovelace",
     "version": "1.22.0",

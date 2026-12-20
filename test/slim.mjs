@@ -129,6 +129,13 @@ try {
           `room buttons ${layout}/${width}`,
         );
         const art = r.querySelector(".lc-art")?.getBoundingClientRect();
+        const scenes = [
+          ...r.querySelector(".lc-art")?.shadowRoot?.querySelectorAll(".interior-scene"),
+        ];
+        check(
+          scenes.length === 1 && scenes[0].dataset.room === "kitchen",
+          `room scene follows the title ${layout}/${width}`,
+        );
         check(
           art &&
             art.width >= frame.width * 0.95 &&
