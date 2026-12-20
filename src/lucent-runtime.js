@@ -32,6 +32,16 @@ function lucentUpdate(card, root, slug) {
   }
   syncScene(card, root, slug, item.layer);
 }
+// Only reported binary power qualifies. Never infer it from an action, CSS
+// class, brightness, disabled state or a successful service acknowledgement.
+function lucentPower(node, id, state) {
+  if (!/^(light|switch|input_boolean)\./.test(id)) {
+    node.removeAttribute("data-lc-power");
+    return;
+  }
+  const label = state === "on" ? "ON" : state === "off" ? "OFF" : "?";
+  if (node.dataset.lcPower !== label) node.dataset.lcPower = label;
+}
 function syncScene(card, root, slug, layer) {
   const frame = root.querySelector("ha-card");
   if (!frame) return;
@@ -60,6 +70,10 @@ function syncScene(card, root, slug, layer) {
     }
     layer.toggleAttribute("data-neutral", ratio === null);
   } else if (slug === "room") {
+    for (const button of frame.querySelectorAll(".quick[data-entity]")) {
+      const id = button.dataset.entity;
+      lucentPower(button, id, states[id]?.state);
+    }
     const light = [1, 2, 3, 4]
       .map((i) => conf["entity_" + i])
       .find((id) => typeof id === "string" && id.startsWith("light."));
@@ -68,6 +82,19 @@ function syncScene(card, root, slug, layer) {
       Boolean(light) && states[light]?.state !== "on",
     );
   } else if (slug === "luma-control" || slug === "switch-control") {
+    const button = frame.querySelector("button.power,button.toggle");
+    frame.toggleAttribute("data-lc-offline", hass?.connection?.connected === false);
+    if (button) {
+      lucentPower(button, conf.entity, state?.state);
+      const known = ["ON", "OFF"].includes(button.dataset.lcPower);
+      button.toggleAttribute("data-lc-sending", !!card._pending);
+      const action = known ? (state.state === "on" ? "Turn off" : "Turn on") : "State unavailable";
+      set(button, "title", action);
+      const name = conf.title || conf.name || state?.attributes?.friendly_name || conf.entity;
+      set(button, "aria-label", `${name} · ${card._pending ? "Sending…" : action}`);
+      if (known) set(button, "aria-pressed", String(state.state === "on"));
+      else button.removeAttribute("aria-pressed");
+    }
     const on = state?.state === "on",
       brightness = state?.attributes?.brightness;
     layer.toggleAttribute("data-lit", on);
@@ -126,5 +153,6 @@ function syncScene(card, root, slug, layer) {
   }
 }
 function lucentCSS(slug) {
-  return lucentBase + lucentProfiles[slug].css;
+  const power = ["room", "luma-control", "switch-control", "chips"].includes(slug);
+  return lucentBase + lucentProfiles[slug].css + (power ? lucentPowerCSS : "");
 }

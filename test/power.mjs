@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { setup, resource } from "./plus-fixtures.mjs";
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await setup(page);
+  await page.addScriptTag({ content: resource, type: "module" });
+  await page.waitForFunction(() => window.nacreGlassPlus?.compact);
+  const mounts = await page.evaluate(async () => {
+    let count = 0;
+    const light = "light.example", plug = "switch.example";
+    const next = () => new Promise(requestAnimationFrame);
+    for (const [type, id, selector, config] of [
+      ["ha-room-orbit-card", light, ".quick", { entity_3: "binary_sensor.bambu_online", read_only: true }],
+      ["ha-chips-orbit-card", light, ".chip", { read_only: true, chips: [
+        { entity: light, show_state: false, tap_action: { action: "toggle" } },
+        { entity: plug, show_name: false }, { entity: "sensor.temperature" },
+      ] }],
+      ["luma-control-card", light, ".power", { entity: light }],
+      ["luma-control-card", plug, ".power", { entity: plug }],
+      ["switch-control-card", plug, ".toggle", { entity: plug }],
+    ]) for (const layout of ["normal", "compact"]) for (const design of ["classic", "modern"])
+      for (const [width, palette] of [[144,"sunset"],[178,"aurora"],[366,"ocean"],[466,"lavender"]]) {
+        const check = (v, msg) => {
+          if (!v) throw Error(`${type} ${id} ${layout} ${design} ${width}: ${msg}`);
+        };
+        main.replaceChildren();
+        main.style.cssText = `display:block;padding:0;width:${width}px`;
+        const glow = design === "modern";
+        const el = await mount(type, { layout, design, glow, satin: glow, palette, ...config });
+        const root = el.shadowRoot, shell = root.querySelector("ha-card");
+        const chip = selector === ".chip", room = selector === ".quick";
+        const colors = new Map();
+        const report = async (value) => {
+          const states = { ...compactHass.states };
+          const state = value === "offline" ? "on" : value;
+          states[plug] = { ...states[plug], state: id === plug ? state : state === "on" ? "off" : "on" };
+          states[light] = { ...states[light], state, attributes: { ...states[light].attributes, brightness: 1 } };
+          if (value === "missing") delete states[id];
+          el.hass = { ...compactHass, states, connection: { connected: value !== "offline" } };
+          await next();
+        };
+        for (const state of ["on", "off", "on", "offline", "on", "unknown", "unavailable", "missing", "off"]) {
+          await report(state);
+          const [node, other, sensor] = root.querySelectorAll(selector);
+          if (!node && state === "missing" && selector === ".toggle") {
+            check(root.querySelector(".hint").textContent.includes("not found"), "missing switch");
+            continue;
+          }
+          const label = state === "on" ? "ON" : state === "off" ? "OFF" : "?";
+          check(node?.dataset.lcPower === label, `${state}: ${node?.dataset.lcPower}`);
+          check(node.offsetHeight >= 44 && node.offsetWidth >= 44 && node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1, `${state} target ${node.offsetWidth}x${node.offsetHeight} scroll ${node.scrollWidth}x${node.scrollHeight}`);
+          const face = getComputedStyle(node, chip ? "::before" : null).backgroundImage;
+          check(face.includes(label === "ON" ? "255, 219, 130" : label === "OFF" ? "23, 29, 48" : "41, 46, 64"), `${state} ${face}`);
+          colors.set(label, face);
+          if (!chip) check(getComputedStyle(node, "::after").content === `"${label}"`, "visible state");
+          if (chip || room) {
+            check(!sensor.hasAttribute("data-lc-power"), "sensor colored as switch");
+            if (label !== "?") check(other.dataset.lcPower === (label === "ON" ? "OFF" : "ON"), "mixed states");
+            if (chip) check(node.disabled && !node.querySelector(".chip-state").offsetWidth && !other.querySelector(".chip-name").offsetWidth, "Chip settings");
+          } else if (label !== "?") {
+            check(node.getAttribute("aria-pressed") === String(state === "on"), "pressed state");
+            check(!node.querySelector("span").offsetWidth, "inverse action visible");
+          }
+        }
+        check(new Set(colors.values()).size === 3 && !calls.length, "render side effect or indistinct faces");
+        el.remove(); main.append(el); await next();
+        check(root.querySelector(selector).dataset.lcPower === "OFF", "reattach");
+        count++;
+      }
+    for (const [type, selector] of [["luma-control-card", ".power"], ["switch-control-card", ".toggle"], ["ha-room-orbit-card", ".quick"], ["ha-chips-orbit-card", ".chip"]]) {
+      main.replaceChildren();
+      const el = await mount(type, { layout: "compact", ...(selector === ".chip" ? { chips: [{ entity: light, tap_action: { action: "toggle" } }] } : {}) });
+      let finish, sends = 0;
+      el.hass = { ...compactHass, callService: () => { sends++; return new Promise(resolve => { finish = resolve; }); } };
+      const button = () => el.shadowRoot.querySelector(selector);
+      button().click(); button().click(); await next();
+      if (sends !== 1 || button().dataset.lcPower !== "ON") throw Error(`${type} pending: ${sends}`);
+      finish(); await next();
+      if (button().dataset.lcPower !== "ON" || sends !== 1) throw Error(`${type} optimistic acknowledgement`);
+    }
+    return count;
+  });
+  assert.deepEqual(errors, []);
+  assert.equal(mounts, 80);
+  console.log(`PASS ${mounts} power mounts, nine reports each and four pending/ack guards`);
+} finally {
+  await browser.close();
+}

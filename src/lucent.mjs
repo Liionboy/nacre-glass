@@ -88,7 +88,7 @@ card(
 & .shell.shell{display:flex!important;flex-direction:column;justify-content:center;gap:11px}
 & .shell>:is(.header,.orbit-tile,.summary){width:68%!important;min-height:0!important;margin:0!important;justify-content:flex-start!important}
 & .compact-control.compact-control{display:flex!important;flex-wrap:wrap;gap:6px;width:68%;min-height:0;align-items:center;justify-content:flex-start;margin:0!important}
-& .compact-control .power:not(.off){${warm}}& .compact-control button{flex:1 1 74px!important;min-width:0!important;overflow-wrap:anywhere;padding:3px!important;font-size:12px!important;line-height:1.15;white-space:normal;max-width:100%}
+& .compact-control button{flex:1 1 74px!important;min-width:0!important;overflow-wrap:anywhere;padding:3px!important;font-size:12px!important;line-height:1.15;white-space:normal;max-width:100%}
 & .lc-dimmer{display:flex;align-items:center;gap:8px;width:100%}& .lc-dimmer output{font-size:17px;font-weight:600;line-height:1.3}
 & .lc-dimmer input{min-width:0;flex:1;min-height:44px;accent-color:#ffe9b2}& .lc-dimmer input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,#ff9944,#fff2c9);border-radius:14px}& .lc-dimmer input::-webkit-slider-thumb{height:16px;width:16px;margin-top:-5px;background:#fff2d6;box-shadow:0 1px 7px #24162699;border-radius:50%}`,
 );

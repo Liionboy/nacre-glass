@@ -82,8 +82,16 @@ once(
 );
 once(
   "if(!types.includes(type))return C;\n  const p=C.prototype,original=p.setConfig;",
-  "if(!types.includes(type))return C;\n  nacreLifecycle(C);\n  const p=C.prototype,original=p.setConfig;",
+  "if(!types.includes(type))return C;\n  nacreLifecycle(C,type);\n  const p=C.prototype,original=p.setConfig;",
 );
+// Chips update in place even when their visible labels do not change.
+once("n.node.dataset.alarmKind=m.alarmKind;",
+  "n.node.dataset.alarmKind=m.alarmKind; lucentPower(n.node,m.c.entity,m.online && m.s?.state);");
+// Keep the command in the accessible name, not in the visual state readout.
+const lumaAction = '${this._pending ? "Sending…" : action}</button>';
+assert.equal(port.split(lumaAction).length, 3);
+port = port.replaceAll(lumaAction,
+  '<span class="lc-command">${this._pending ? "Sending…" : action}</span></button>');
 port = port
   .replaceAll(
     "Modern beta changes appearance only. Classic preserves the stable design.",
@@ -101,7 +109,7 @@ const version = JSON.parse(read("package.json")).version;
 const core = read("src/core.js").replace(
   "/* PLUS */",
   () =>
-    `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentProfiles=${JSON.stringify(compositions)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,
+    `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentPowerCSS=${JSON.stringify(read("src/lucent-power.css"))};const lucentProfiles=${JSON.stringify(compositions)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,
 );
 const resource = core.replace(
   "/* PLUS */",

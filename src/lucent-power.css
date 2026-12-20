@@ -1,0 +1,61 @@
+/* Independent of the 266px artwork breakpoint: two Room cards fit on a phone. */
+:host(:defined) ha-card .shell [data-lc-power] {
+  --lc-face: linear-gradient(155deg, #30394f, #171d30 78%);
+  --lc-ink: #f1f5ff;
+  --lc-edge: #9daac3;
+  --lc-shine: inset 0 1px 2px #fff3;
+}
+:host(:defined) ha-card .shell [data-lc-power="ON"] {
+  --lc-face: linear-gradient(145deg, #fff5cd, #ffdb82 48%, #ffb456);
+  --lc-ink: #42220b;
+  --lc-edge: #fff3c9;
+  --lc-shine: inset 0 1px 3px #fff, 0 0 12px #ffbd5066;
+}
+:host(:defined) ha-card .shell [data-lc-power="?"] {
+  --lc-face: linear-gradient(145deg, #454959, #292e40);
+  --lc-edge: #b7bed1;
+}
+:host(:defined) ha-card .shell :is(.quick,.power,.toggle)[data-lc-power],
+:host(:defined) ha-card .shell .chip.chip[data-lc-power]::before {
+  background: var(--lc-face) !important;
+  border-color: var(--lc-edge) !important;
+  box-shadow: var(--lc-shine) !important;
+  color: var(--lc-ink) !important;
+}
+:host(:defined) ha-card .shell [data-lc-power] :is(ha-icon,.chip-name,.chip-state) {
+  color: var(--lc-ink) !important;
+  text-shadow: none !important;
+}
+:host(:defined) ha-card .shell [data-lc-power="?"]:not(.chip),
+:host(:defined) ha-card .shell .chip[data-lc-power="?"]::before {
+  border-style: dashed !important;
+}
+:host(:defined) ha-card .shell .quick[data-lc-power] {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px !important;
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+:host(:defined) ha-card .shell .quick[data-lc-power] ha-icon {
+  --mdc-icon-size: 19px !important;
+}
+:host(:defined) ha-card .shell :is(.power,.toggle)[data-lc-power]:not([data-lc-sending]) > span,
+:host(:defined) ha-card[data-lc-offline] :is(.pill,.state-value,.orbit-tile-state-text) {
+  display: none !important;
+}
+:host(:defined) ha-card .shell :is(.power,.toggle,.quick)[data-lc-power]:not([data-lc-sending])::after {
+  content: attr(data-lc-power);
+  font: 800 14px/1 system-ui,sans-serif;
+  letter-spacing: .045em;
+  text-shadow: none;
+}
+:host(:defined) ha-card .shell .quick.quick[data-lc-power]::after {
+  font-size: 11px;
+}
+:host(:defined) ha-card .shell .chip.chip[data-lc-power="ON"]::before {
+  border-bottom: 3px solid #d78016 !important;
+}

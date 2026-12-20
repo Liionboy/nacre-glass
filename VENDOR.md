@@ -8,6 +8,10 @@ The build produces a derivative with distinct Nacre tags, UI labels, editor name
 - The Playwright fixtures and offline Plus demo use [Pictogrammers icon paths](vendor/orbit/test/fixtures/modern-icons-NOTICE.md), [Bambu icon credits](vendor/orbit/test/fixtures/bambu-icons-NOTICE.md) and [Apache-2.0 license](vendor/orbit/test/fixtures/chips-icons-LICENSE.txt). These preview paths are not shipped in the dashboard module.
 - `test/replay.mjs` adapts test files in `artifacts/replay` only: it translates public tags and the suite global, handles the dynamic Bambu test tag, and updates the historical alarm count from 16 to 20 themes (including Satin). No production tokens, dashboards or live service calls are required. The Frigate regression uses locally generated solid-color frames, not a real stream.
 
+## Power indicators · 0.4.1
+
+`src/lucent-power.css` and `src/lucent-runtime.js` style existing power controls from reported entity state. The build wraps the Luma action text, hooks the native Chips update and tracks connection changes for Luma, Switch Control and Room, which can skip rendering unchanged entity snapshots. The original listeners and service paths remain in place. `test/power.mjs` exercises the generated module in Chromium with mixed states, connection loss, narrow columns and simulated pending commands.
+
 ## Slim presentation · 0.4.0
 
 Slim adjusts the Lucent compositions in `src/lucent.css` and `src/lucent.mjs` without changing the pinned Orbit snapshot or the command bindings. `test/heights-030.json` records rendered heights of the published 0.3.0 module using `test/plus-fixtures.mjs`, the Modern design and a 366 px column in both layouts. `test/slim.mjs` checks the distribution against those heights and exercises narrow chip slots, multi-chip wrapping, paired readings and shortcuts.

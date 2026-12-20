@@ -58,9 +58,25 @@ function nacreAttach(card, type) {
     if (profile.reading) watchReadings(card, root, profile);
   }
 }
-function nacreLifecycle(C) {
+function nacreLifecycle(C, type) {
   const p = C.prototype,
     disconnect = p.disconnectedCallback;
+  // Connection changes can leave entity snapshots identical, skipping render.
+  const slug = type.slice(11, -5);
+  if (["room", "luma-control", "switch-control"].includes(slug)) {
+    const descriptor = Object.getOwnPropertyDescriptor(p, "hass");
+    Object.defineProperty(p, "hass", {
+      ...descriptor,
+      set(value) {
+        const offline = this._lcOffline;
+        this._lcOffline = value?.connection?.connected === false;
+        descriptor.set.call(this, value);
+        const item = lucentLayers.get(this);
+        if (item && offline !== this._lcOffline)
+          syncScene(this, this.shadowRoot, slug, item.layer);
+      },
+    });
+  }
   // Both UniFi classes expose their default configuration on the instance.
   if (!C.getStubConfig && typeof p.getStubConfig === "function") {
     C.getStubConfig = function () {
