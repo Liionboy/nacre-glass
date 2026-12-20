@@ -8,9 +8,9 @@ The build produces a derivative with distinct Nacre tags, UI labels, editor name
 - The Playwright fixtures and offline Plus demo use [Pictogrammers icon paths](vendor/orbit/test/fixtures/modern-icons-NOTICE.md), [Bambu icon credits](vendor/orbit/test/fixtures/bambu-icons-NOTICE.md) and [Apache-2.0 license](vendor/orbit/test/fixtures/chips-icons-LICENSE.txt). These preview paths are not shipped in the dashboard module.
 - `test/replay.mjs` adapts test files in `artifacts/replay` only: it translates public tags and the suite global, handles the dynamic Bambu test tag, and updates the historical alarm count from 16 to 20 themes (including Satin). No production tokens, dashboards or live service calls are required. The Frigate regression uses locally generated solid-color frames, not a real stream.
 
-## Power indicators · 0.4.1
+## Power indicators · 0.4.2
 
-`src/lucent-power.css` and `src/lucent-runtime.js` style existing power controls from reported entity state. The build wraps the Luma action text, hooks the native Chips update and tracks connection changes for Luma, Switch Control and Room, which can skip rendering unchanged entity snapshots. The original listeners and service paths remain in place. `test/power.mjs` exercises the generated module in Chromium with mixed states, connection loss, narrow columns and simulated pending commands.
+`src/lucent-power.css` and `src/lucent-runtime.js` style existing power controls from reported entity state with **translucent glass** tints (gold ON, cool-dark OFF, dashed ?), keeping the label as the primary cue. The build wraps the Luma action text, hooks the native Chips update and tracks connection changes for Luma, Switch Control and Room, which can skip rendering unchanged entity snapshots. The original listeners and service paths remain in place. `test/power.mjs` exercises the generated module in Chromium with mixed states, connection loss, narrow columns and simulated pending commands, and asserts the state faces stay translucent.
 
 ## Slim presentation · 0.4.0
 

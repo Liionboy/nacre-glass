@@ -6,9 +6,9 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.4.1 · Visible power states
+## What's new in 0.4.2 · Visible power states
 
-**Gold ON means the device is on. Dark OFF means it is off.** Luma, Switch Control and Room power shortcuts now show the reported state right on the control, even in two narrow phone columns. Tap to change power where enabled. The next action is no longer the prominent label. Sending a command does not change the reported state.
+**Gold ON means the device is on. Dark OFF means it is off.** Luma, Switch Control and Room power shortcuts now show the reported state right on the control, even in two narrow phone columns. The backgrounds stay **translucent glass** — a warm gold tint for ON, a cool dark tint for OFF — so the glass effect is preserved. The **ON / OFF / ?** label is the primary cue. Tap to change power where enabled. The next action is no longer the prominent label, and sending a command does not change the reported state.
 
 A dashed **?** means the card cannot confirm the state, not that the device is off. A missing switch may show a lookup message instead. Power chips use matching glass colors and a dashed edge for uncertain states, respecting `show_name` and `show_state`. These styles apply to lights, switches and input booleans in Room and Chips, not to sensors or alarms. No YAML changes are needed.
 
@@ -47,7 +47,7 @@ Artwork is decorative unless explicitly tied to state. Use the labels, readings 
 
 ## Upgrading from 0.3.0 or 0.2.0
 
-Update **Nacre Glass** in **Settings → Updates** when offered, then fully reload each browser or Companion frontend. Existing `custom:nacre-plus-…` cards adopt Slim automatically. **Keep the same resource and YAML.** No new layout key, theme or dashboard import is needed. Existing design, palette, Satin and Glow settings are accepted; the illustrations have their own colors. If you fixed the height of a grid cell, allow automatic rows for the new composition. To restore the earlier Slim power buttons, restore [0.4.0](https://github.com/Liionboy/nacre-glass/releases/tag/v0.4.0) and reload the frontend. Updating Nacre does not convert Orbit cards.
+Update **Nacre Glass** in **Settings → Updates** when offered, then fully reload each browser or Companion frontend. Existing `custom:nacre-plus-…` cards adopt Slim automatically. **Keep the same resource and YAML.** No new layout key, theme or dashboard import is needed. Existing design, palette, Satin and Glow settings are accepted; the illustrations have their own colors. If you fixed the height of a grid cell, allow automatic rows for the new composition. To restore the earlier Slim power buttons, restore [0.4.1](https://github.com/Liionboy/nacre-glass/releases/tag/v0.4.1) and reload the frontend. Updating Nacre does not convert Orbit cards.
 
 ## Gallery · all 37 Plus cards
 

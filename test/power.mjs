@@ -55,7 +55,9 @@ try {
           check(node?.dataset.lcPower === label, `${state}: ${node?.dataset.lcPower}`);
           check(node.offsetHeight >= 44 && node.offsetWidth >= 44 && node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1, `${state} target ${node.offsetWidth}x${node.offsetHeight} scroll ${node.scrollWidth}x${node.scrollHeight}`);
           const face = getComputedStyle(node, chip ? "::before" : null).backgroundImage;
-          check(face.includes(label === "ON" ? "255, 219, 130" : label === "OFF" ? "23, 29, 48" : "41, 46, 64"), `${state} ${face}`);
+          const expected = label === "ON" ? "255, 245, 205" : label === "OFF" ? "52, 62, 84" : "74, 79, 96";
+          check(face.includes("rgba(") && !face.includes("rgb("), `${state} not translucent: ${face}`);
+          check(face.includes(expected), `${state} ${face}`);
           colors.set(label, face);
           if (!chip) check(getComputedStyle(node, "::after").content === `"${label}"`, "visible state");
           if (chip || room) {

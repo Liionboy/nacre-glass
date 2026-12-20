@@ -1,28 +1,31 @@
-/* Independent of the 266px artwork breakpoint: two Room cards fit on a phone. */
+/* Reported-state indicators. Independent of the 266px artwork breakpoint:
+   two Room cards still fit on a phone. Backgrounds stay translucent (glass);
+   ON reads warm gold, OFF reads cool dark, and the label is the primary cue. */
 :host(:defined) ha-card .shell [data-lc-power] {
-  --lc-face: linear-gradient(155deg, #30394f, #171d30 78%);
-  --lc-ink: #f1f5ff;
-  --lc-edge: #9daac3;
-  --lc-shine: inset 0 1px 2px #fff3;
+  --lc-face: linear-gradient(155deg, rgba(52, 62, 84, 0.55), rgba(24, 31, 51, 0.62));
+  --lc-ink: #eaf1ff;
+  --lc-edge: rgba(157, 170, 195, 0.5);
+  --lc-shine: inset 0 1px 2px rgba(255, 255, 255, 0.13);
 }
 :host(:defined) ha-card .shell [data-lc-power="ON"] {
-  --lc-face: linear-gradient(145deg, #fff5cd, #ffdb82 48%, #ffb456);
-  --lc-ink: #42220b;
-  --lc-edge: #fff3c9;
-  --lc-shine: inset 0 1px 3px #fff, 0 0 12px #ffbd5066;
+  --lc-face: linear-gradient(145deg, rgba(255, 245, 205, 0.6), rgba(255, 208, 120, 0.42));
+  --lc-ink: #2a1a06;
+  --lc-edge: rgba(255, 224, 150, 0.95);
+  --lc-shine: inset 0 1px 3px rgba(255, 255, 255, 0.4), 0 0 12px rgba(255, 189, 80, 0.42);
 }
 :host(:defined) ha-card .shell [data-lc-power="?"] {
-  --lc-face: linear-gradient(145deg, #454959, #292e40);
-  --lc-edge: #b7bed1;
+  --lc-face: linear-gradient(155deg, rgba(74, 79, 96, 0.5), rgba(41, 46, 64, 0.55));
+  --lc-ink: #dfe6f5;
+  --lc-edge: rgba(183, 190, 209, 0.6);
 }
-:host(:defined) ha-card .shell :is(.quick,.power,.toggle)[data-lc-power],
+:host(:defined) ha-card .shell :is(.quick, .power, .toggle)[data-lc-power],
 :host(:defined) ha-card .shell .chip.chip[data-lc-power]::before {
   background: var(--lc-face) !important;
   border-color: var(--lc-edge) !important;
   box-shadow: var(--lc-shine) !important;
   color: var(--lc-ink) !important;
 }
-:host(:defined) ha-card .shell [data-lc-power] :is(ha-icon,.chip-name,.chip-state) {
+:host(:defined) ha-card .shell [data-lc-power] :is(ha-icon, .chip-name, .chip-state) {
   color: var(--lc-ink) !important;
   text-shadow: none !important;
 }
@@ -43,13 +46,13 @@
 :host(:defined) ha-card .shell .quick[data-lc-power] ha-icon {
   --mdc-icon-size: 19px !important;
 }
-:host(:defined) ha-card .shell :is(.power,.toggle)[data-lc-power]:not([data-lc-sending]) > span,
-:host(:defined) ha-card[data-lc-offline] :is(.pill,.state-value,.orbit-tile-state-text) {
+:host(:defined) ha-card .shell :is(.power, .toggle)[data-lc-power]:not([data-lc-sending]) > span,
+:host(:defined) ha-card[data-lc-offline] :is(.pill, .state-value, .orbit-tile-state-text) {
   display: none !important;
 }
-:host(:defined) ha-card .shell :is(.power,.toggle,.quick)[data-lc-power]:not([data-lc-sending])::after {
+:host(:defined) ha-card .shell :is(.power, .toggle, .quick)[data-lc-power]:not([data-lc-sending])::after {
   content: attr(data-lc-power);
-  font: 800 14px/1 system-ui,sans-serif;
+  font: 800 14px/1 system-ui, sans-serif;
   letter-spacing: .045em;
   text-shadow: none;
 }
@@ -57,5 +60,5 @@
   font-size: 11px;
 }
 :host(:defined) ha-card .shell .chip.chip[data-lc-power="ON"]::before {
-  border-bottom: 3px solid #d78016 !important;
+  border-bottom: 3px solid rgba(215, 128, 22, 0.9) !important;
 }
