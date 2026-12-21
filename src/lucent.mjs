@@ -11,6 +11,15 @@ const palettes = {
   jade: ["#112938ee", "#39bda590"],
 };
 const host = ":host(:defined:defined) ha-card";
+// Match the available clear glass behind each header, not its item count.
+// Keep existing panoramas, frameless chips and section headings independent.
+const backdrops = {
+  dial: ["climate-control"],
+  open: ["temperature", "sensor-meter", "fan", "home-connect-washer", "speedtest", "select", "number", "animated-gate"],
+  panel: ["action-button", "switch-control", "sensor-graph", "vacuum-commander", "person", "battery", "alerts", "scenes", "bambu-print", "bambu-ams", "hp-printer", "pihole-control", "alecoair-dehumidifier"],
+  dense: ["temperature-humidity", "nas", "server", "unifi", "unifi-command-center", "media-player"],
+  camera: ["frigate-control", "bambu-camera"],
+};
 function card(slug, color, lead, extra = "", size = 35) {
   const [deep, light] = palettes[color];
   const wide = art[slug].includes("440 260");
@@ -25,6 +34,7 @@ function card(slug, color, lead, extra = "", size = 35) {
       : `@container (min-width:266px){${selector}${layout}}`);
   compositions[slug] = {
     svg: art[slug].replace(/(\d+\.\d{2})\d+/g, "$1"),
+    backdrop: Object.keys(backdrops).find((key) => backdrops[key].includes(slug)),
     css,
   };
 }

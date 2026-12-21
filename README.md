@@ -6,7 +6,19 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.5.0 · Welcome follows daylight and weather
+## What's new in 0.6.0 · Illustrations move behind every card
+
+All Nacre Glass Plus cards now keep their large Lucent artwork as a **background illustration**, the way Light and Room already did. The drawing sits behind the readings and controls, softened toward the text edge, and the card keeps its Slim height.
+
+![Plus cards with large background art: Climate heating, cooling and idle, Luma Light, Switch, Fan, Select, Sensor Meter and Temperature and Humidity](docs/backdrops.png)
+
+- **Climate** carries a large glass dial beside the readings. A flame appears only when Home Assistant reports `heating` through `hvac_action`, a snowflake only for `cooling`. An idle, missing or unavailable action keeps the neutral thermometer, and the `off` mode dims the dial.
+- Small labels over the artwork (range percentage, history period, status pills) keep a dark pill behind them so they stay readable.
+- The wide panorama cards (Welcome, Room, Weather, Gauge, Luma Light) keep their backgrounds; Chips and Title stay frameless and unchanged.
+
+No YAML changes are needed. Existing layouts, palettes, Glow and Satin settings continue to apply.
+
+## Welcome daylight and weather · 0.5.0
 
 The house on `custom:nacre-plus-welcome-card` now reflects the sky outside. Daylight brings blue reflections, clear nights show a crescent and stars, and the windows light up after dark. Near sunrise and sunset, clear skies turn gold. Clouds, fog, wind, rain, downpours, lightning, snow, sleet and hail can appear by day or night. Lightning is a still illustration, not a flashing effect.
 
@@ -198,6 +210,6 @@ node test/export.mjs   # produce artifacts/nacre-demo.html
 node scripts/showcase.mjs # Plus gallery, screenshots and example dashboard
 ```
 
-The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check 370 populated Lucent mounts at five widths across both layouts, 74 height comparisons with 0.3.0, single-chip slots down to 65 px, multi-chip wrapping, scene changes and scale guards, all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
+The tests exercise the distribution in Chromium with fixtures, simulated services and DOM events. They check 370 populated Lucent mounts at five widths across both layouts, 330 background-illustration size checks, 240 thermostat state reports, 74 height comparisons with 0.3.0, single-chip slots down to 65 px, multi-chip wrapping, scene changes and scale guards, all card registrations, editor contracts, controls in both layouts and co-loading in either order. They do not install Home Assistant or certify every device, service or third-party configuration. Marketplace installation, native editor rendering, live streams, Safari and Companion need on-device verification.
 
 MIT · [License](LICENSE) · [Pinned inputs, redistribution and test notes](VENDOR.md)

@@ -63,7 +63,7 @@ function nacreLifecycle(C, type) {
     disconnect = p.disconnectedCallback;
   // Connection changes can leave entity snapshots identical, skipping render.
   const slug = type.slice(11, -5);
-  if (["room", "luma-control", "switch-control", "welcome"].includes(slug)) {
+  if (["room", "luma-control", "switch-control", "welcome", "climate-control"].includes(slug)) {
     const descriptor = Object.getOwnPropertyDescriptor(p, "hass");
     Object.defineProperty(p, "hass", {
       ...descriptor,
@@ -74,6 +74,7 @@ function nacreLifecycle(C, type) {
         const item = lucentLayers.get(this);
         // Welcome's native render signature tracks weather, but not sun.sun.
         if (item && slug === "welcome") syncWelcome(this, item.layer);
+        else if (item && slug === "climate-control") syncThermostat(this, item.layer);
         else if (item && offline !== this._lcOffline)
           syncScene(this, this.shadowRoot, slug, item.layer);
       },

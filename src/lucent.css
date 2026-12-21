@@ -343,30 +343,6 @@
   }
 }
 @container (max-width:265px) {
-  :host(:defined)
-    ha-card
-    .lc-art.lc-art:is([data-scene="select"], [data-scene="number"]) {
-    position: absolute !important;
-    inset: 10px auto auto 7px !important;
-    z-index: 2;
-    width: 32px !important;
-    margin: 0 !important;
-    border-radius: 0;
-  }
-  :host(:defined)
-    ha-card:has(.lc-art:is([data-scene="select"], [data-scene="number"]))
-    .head
-    .info
-    .orbit {
-    opacity: 0;
-  }
-  :host([data-orbit-layout="compact"])
-    ha-card:has(.lc-art:is([data-scene="select"], [data-scene="number"]))
-    .orbit-tile {
-    padding-left: 34px !important;
-  }
-}
-@container (max-width:265px) {
   :host(:defined) ha-card .cc-shell.cc-shell {
     padding: 9px !important;
   }
@@ -457,6 +433,109 @@
   }
 }
 /* A sculpture can shrink, but never grows the card or covers its controls. */
+:host(:defined) ha-card .lc-art.lc-art[data-backdrop] {
+  position: absolute !important;
+  inset: 0 0 auto auto !important;
+  z-index: -1;
+  width: var(--sculpture, clamp(84px, 30cqi, 136px)) !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
+  max-height: 100% !important;
+  opacity: var(--strength, .85);
+  background: radial-gradient(closest-side, var(--lc-light), transparent);
+  mask-image: linear-gradient(165deg, #000 29%, #0009 52%, transparent 93%);
+}
+:host(:defined) ha-card .lc-art[data-backdrop="open"] {
+  --sculpture: clamp(90px, 34cqi, 154px);
+  --strength: 1;
+  mask-image: linear-gradient(165deg, #000 52%, transparent);
+}
+:host(:defined) ha-card .lc-art[data-backdrop="dense"] {
+  --sculpture: clamp(78px, 28cqi, 124px);
+  --strength: .76;
+}
+:host(:defined) ha-card .lc-art[data-backdrop="camera"] {
+  --sculpture: clamp(72px, 24cqi, 116px);
+}
+:host(:defined) ha-card .lc-art.lc-art[data-backdrop="dial"] {
+  --sculpture: clamp(64px, 30cqi, 125px);
+  --strength: 1;
+  mask-image: none;
+  top: clamp(24px, 80px - 14cqi, 48px) !important;
+  right: 2px !important;
+  overflow: visible;
+  background: none;
+}
+:host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperature-label {
+  color: #b6ecff !important;
+}
+:host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperature + .temperature .temperature-label {
+  color: #ffddbc !important;
+}
+:host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperature-hint {
+  text-wrap: balance;
+}
+:host(:defined) ha-card:has(> [data-backdrop]) :is(.header, .head, .orbit-tile, .topline, .identity, .cc-header, .pill, .state-pill, .orbit-tile-badge, .counts, .metric-label, .stat-label, .status, .stage, .info, .stat, .state-label, .metric-head, .series) {
+  text-shadow: 0 1px 3px #070d24, 0 0 7px #070d24b0;
+}
+:host(:defined) ha-card:has(> [data-backdrop]) :is(.pill.pill,.state-pill.state-pill,.badge.badge) {
+  background: #10152aa1 !important;
+}
+/* Range and period labels sit on bright artwork: keep them on a dark pill. */
+:host(:defined) ha-card:has(> [data-scene="sensor-meter"]) .meter-pct,
+:host(:defined:not([data-orbit-layout="compact"])) ha-card:has(> [data-scene="sensor-graph"]) header:has(h2) .period {
+  color: #eaf7ff !important;
+  background: #0c1730d9;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px #0c1730d9;
+  text-shadow: none;
+}
+@container (min-width:230px) {
+  :host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperatures.temperatures {
+    width: calc(100% - min(26cqi, 116px));
+  }
+}
+@container (min-width:230px) and (max-width:349px) {
+  :host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperatures.temperatures .temperature {
+    padding: 3px 1px !important;
+    overflow-wrap: anywhere;
+  }
+  :host(:defined:defined) ha-card:has(> [data-backdrop="dial"]) .temperature-hint {
+    letter-spacing: -.025em;
+  }
+}
+@container (max-width:265px) {
+  :host(:defined) ha-card .lc-art.lc-art[data-backdrop] {
+    opacity: .66;
+    mask-image: linear-gradient(215deg, #000 20%, #0005 56%, transparent 82%);
+  }
+  :host(:defined) ha-card .lc-art.lc-art[data-backdrop="dial"] {
+    opacity: 1;
+    mask-image: none;
+  }
+  :host(:defined) ha-card .lc-art.lc-art[data-scene="weather"] {
+    width: 100% !important;
+    inset: 0 0 auto auto !important;
+    mask-image: linear-gradient(#000 58%,transparent);
+    opacity: .78;
+  }
+  :host(:defined) ha-card .lc-art.lc-art:is([data-scene="gauge"], [data-scene="luma-control"]) {
+    inset: 0 0 auto auto !important;
+    width: min(81%, 164px) !important;
+    mask-image: linear-gradient(210deg,#000 24%,transparent 84%);
+    opacity: .8;
+  }
+}
+@container (max-width:229px) {
+  :host(:defined) ha-card .lc-art.lc-art[data-backdrop="dial"] {
+    top: 0 !important;
+    opacity: .8;
+    mask-image: linear-gradient(155deg, #000 35%, #0006 67%, transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :host(:defined) ha-card .lc-art.lc-art[data-backdrop] {opacity: .32}
+}
 :host(:defined) ha-card .lc-art.lc-art[data-scene="welcome"] {
   inset: 0 0 auto auto !important;
   width: 100% !important;

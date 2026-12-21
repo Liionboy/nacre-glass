@@ -213,20 +213,25 @@ export const art = {
   ),
   "climate-control": small(
     "thermal",
-    disc(100, 100, 86, "metal") +
-      disc(100, 100, 78, "ink") +
-      ticks(60, 73) +
-      n(26, (i) =>
-        g(
-          `rotate(${i * 10 - 125} 100 100)`,
-          s("M100 48v12", i < 13 ? "#98edff" : "#ffb485", 5),
-        ),
-      ) +
-      p(
-        "M102 57C112 80 152 114 106 133Q124 115 99 97Q82 117 94 132C51 106 96 81 102 57Z",
-        "gold",
-        stroke,
-      ),
+    `<style>
+      .thermal{--rim:#d1e2ff;--light:#bed6ff}
+      .heat-mark,.cool-mark{display:none}
+      :host([data-hvac=heating]) .thermal{--rim:#ff9b54;--light:#ffcd7d}
+      :host([data-hvac=cooling]) .thermal{--rim:#49c9ff;--light:#8effff}
+      :host([data-hvac=heating]) .heat-mark,:host([data-hvac=cooling]) .cool-mark{display:inline}
+      :host(:is([data-hvac=heating],[data-hvac=cooling])) .rest-mark{display:none}
+      :host([data-hvac=off]) .thermal{opacity:.59;filter:grayscale(.8)}
+    </style>
+    <defs><radialGradient id="aura"><stop stop-color="var(--light)"/><stop offset=".6" stop-color="var(--rim)" stop-opacity=".65"/><stop offset="1" stop-color="var(--rim)" stop-opacity="0"/></radialGradient></defs>` +
+      e(100, 100, 132, 132, "aura") +
+      disc(100, 100, 86, "metal") + disc(100, 100, 80, "ink") +
+      ring(100, 100, 76, 4, "var(--rim)") + ticks(60, 68) +
+      disc(100, 100, 51, "shade") + e(100, 117, 48, 34, "aura", 'opacity=".5"') +
+      `<g class="heat-mark">${p("M101 59C101 82 71 89 75 113Q78 127 96 134C83 114 101 110 101 94Q124 118 105 135C129 127 138 100 113 81Q116 92 110 96Q114 75 101 59Z", "gold", stroke)}</g>
+       <g class="cool-mark">${n(6,i=>g(`rotate(${i*60} 100 100)`,s("M100 100V66M88 73L100 84 112 73", "#e5ffff", 5)))}</g>
+       <g class="rest-mark">${box(93,67,14,48,7,"case")}${s("M100 91V120", "#e1faff", 6)}${orb(100,120,14,"pearl")}${s("M115 73h9M115 84h6M115 95h9", "#edffff", 3)}</g>` +
+      e(100,100,78,78,"shine",'opacity=".45"') +
+      s("M36 64Q54 31 90 27M147 157Q170 139 173 112", "#fff", 2.3, .82),
   ),
   fan: small(
     "breeze",

@@ -49,6 +49,7 @@ function lucentUpdate(card, root, slug) {
     const layer = document.createElement("div");
     layer.className = "lc-art";
     layer.dataset.scene = slug;
+    if (profile.backdrop) layer.dataset.backdrop = profile.backdrop;
     layer.setAttribute("aria-hidden", "true");
     layer.inert = true;
     const stage = layer.attachShadow({ mode: "open" });
@@ -102,6 +103,17 @@ function syncWelcome(card, layer) {
   if (layer.dataset.effects !== effects) layer.dataset.effects = effects;
   if (layer.hasAttribute("data-horizon") !== horizon) layer.toggleAttribute("data-horizon", horizon);
 }
+// Mode is an instruction, not evidence that the unit is actively running.
+function syncThermostat(card, layer) {
+  const hass = card._hass, entity = hass?.states?.[card._config?.entity];
+  const known = hass?.connection?.connected !== false && hass?.connected !== false &&
+    entity?.state && !["unknown", "unavailable"].includes(entity.state);
+  const action = entity?.attributes?.hvac_action;
+  const face = !known ? "unknown" : entity.state === "off" ? "off" :
+    action === "heating" || action === "cooling" ? action : "rest";
+  if (layer.dataset.hvac !== face) layer.dataset.hvac = face;
+  layer.toggleAttribute("data-neutral", !known);
+}
 function syncScene(card, root, slug, layer) {
   const frame = root.querySelector("ha-card");
   if (!frame) return;
@@ -110,6 +122,7 @@ function syncScene(card, root, slug, layer) {
     hass = card._hass,
     states = hass?.connection?.connected === false ? {} : hass?.states || {};
   if (slug === "welcome") return syncWelcome(card, layer);
+  if (slug === "climate-control") return syncThermostat(card, layer);
   if (slug === "room") applyRoom(layer, roomKind(conf.title));
   const state = states[conf.entity];
   const set = (el, key, val) => {
