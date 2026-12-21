@@ -55,7 +55,13 @@ try {
           check(node?.dataset.lcPower === label, `${state}: ${node?.dataset.lcPower}`);
           check(node.offsetHeight >= 44 && node.offsetWidth >= 44 && node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1, `${state} target ${node.offsetWidth}x${node.offsetHeight} scroll ${node.scrollWidth}x${node.scrollHeight}`);
           if (chip || room) {
-            const face = getComputedStyle(node, chip ? "::before" : null).backgroundImage;
+            const face = getComputedStyle(node, chip || room ? "::before" : null).backgroundImage;
+            if (room) {
+              const before = getComputedStyle(node, "::before");
+              check(node.offsetHeight >= 44, `${state} room touch target`);
+              const painted = node.offsetHeight - parseFloat(before.top) - parseFloat(before.bottom);
+              check(painted > 0 && painted <= 34 && parseFloat(before.borderTopLeftRadius) >= 16, `${state} room capsule ${painted}px is slimmer than ${node.offsetHeight}px touch box`);
+            }
             const expected = label === "ON" ? "255, 245, 205" : label === "OFF" ? "52, 62, 84" : "74, 79, 96";
             check(face.includes("rgba(") && !face.includes("rgb("), `${state} not translucent: ${face}`);
             check(face.includes(expected), `${state} ${face}`);

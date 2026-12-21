@@ -14,6 +14,10 @@ Person cards in two-column phone grids no longer stretch or split their readings
 
 Room cards with a single shortcut no longer collapse their summary column, which had squeezed titles into ~25 px and split words letter by letter ("Camer/e", "Se/rv/er"). The summary now spans the full card width, titles scale down to 13 px on phones and wrap only at word boundaries (max two lines, ellipsis beyond), and Compact Room cards show their title again in normal flow instead of an absolutely positioned clipped label. General card headers also use a slightly smaller title on narrow cards, per feedback that smaller text reads better on a phone.
 
+## Fixed in 0.7.3 · Slimmer Room shortcuts
+
+The ON/OFF shortcut buttons in Room cards no longer render as 44 px squares with stacked icon and label. They are now horizontal glass capsules painted at 32 px high (~50 px wide) with a 14 px icon and 10 px ON/OFF label, while the touch target stays a 44 px-high, at-least-44 px-wide invisible button. ON and OFF keep their translucent warm/cool tints and dashed unknown face. Room compact heights are unchanged.
+
 ## What's new in 0.7.0 · Atelier
 
 Every Nacre Glass Plus card now uses a Nacre-owned layout instead of Orbit's card skeleton, so Orbit and Nacre no longer look alike:
