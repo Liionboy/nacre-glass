@@ -6,6 +6,10 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
+## Fixed in 0.7.1 · Person cards on narrow shelves
+
+Person cards in two-column phone grids no longer stretch or split their readings. The metrics grid now uses the whole card width, values scale with the card (about 11–12 px at 164–203 px, up to 18 px on wide cards), never wrap per word, and truncate cleanly instead of breaking "0.0073 km" or "Stopped" across lines. Compact Person cards dropped from roughly 300 px to about 116 px tall at those widths; Normal cards are about 155 px. No configuration changes.
+
 ## What's new in 0.7.0 · Atelier
 
 Every Nacre Glass Plus card now uses a Nacre-owned layout instead of Orbit's card skeleton, so Orbit and Nacre no longer look alike:
