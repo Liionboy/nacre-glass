@@ -1,4 +1,5 @@
 // Build-time vector studio. Pure artwork: no entity text is interpolated into SVG.
+import { welcomeScene } from "./welcome.mjs";
 import {
   n,
   l,
@@ -7,7 +8,6 @@ import {
   line as s,
   el as e,
   stars,
-  scene,
   room,
   sky,
   lamp,
@@ -81,13 +81,7 @@ const crystal = (x, y, h, w, f) =>
       ) +
       s(`M0 -${h}l${w} 9 ${w} -9`, "white", 1.5, 0.8),
   );
-const hearth = scene(
-  "hearth",
-  defs +
-    l("twilight", "27345c 88639b fdad80 7b4062 1d213e") +
-    l("veil", "161d36/.96 201b38/.8 382040/0", 1, 0),
-  `<rect width="440" height="260" fill="url(#twilight)"/>${stars(80, 125, 0, 320, 99)}${e(303, 96, 72, 72, "spark")}${disc(303, 96, 32, "gold")}${p("M80 143L222 92 286 146 373 95 450 130V260H80Z", "#704b76")}${p("M0 165Q230 122 460 169V260H0Z", "#282541")}${p("M254 155V105L306 73 352 105V155Z", "shade", stroke)}${p("M346 155V105H417V155Z", "metal")}${p("M241 109L306 66 367 109 355 111 306 77 251 114Z", "pearl")}${p("M305 66L370 65 431 108 366 109Z", "shade")}${box(268, 113, 24, 41, 2, "gold")}${box(303, 108, 32, 28, 2, "gold")}${box(375, 113, 26, 23, 2, "gold")}${s("M319 108V136M303 122H335M388 113V137", "#633d53", 2)}${p("M268 154H292Q296 165 351 190L313 190Z", "gold", 'opacity=".4"')}${n(7, (i) => p(`M${205 + i * 6} 154l12 -${40 + i * 3} 12 ${40 + i * 3}Z`, "shade"))}<rect width="320" height="260" fill="url(#veil)"/>`,
-);
+const hearth = welcomeScene(defs, stars(80, 125, 0, 320, 99));
 export const art = {
   room,
   weather: sky,

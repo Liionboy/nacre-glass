@@ -106,7 +106,7 @@ const meta = Object.fromEntries(
   cards.map(({ type, original, docs, version, ...rest }) => [type, rest]),
 );
 const version = JSON.parse(read("package.json")).version;
-const core = read("src/core.js").replace(
+const core = read("src/core.js").replace("__NACRE_VERSION__", version).replace(
   "/* PLUS */",
   () =>
     `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentPowerCSS=${JSON.stringify(read("src/lucent-power.css"))};const lucentProfiles=${JSON.stringify(compositions)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,

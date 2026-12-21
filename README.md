@@ -6,7 +6,17 @@
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.4.5 · The Room scene follows the room name
+## What's new in 0.5.0 · Welcome follows daylight and weather
+
+The house on `custom:nacre-plus-welcome-card` now reflects the sky outside. Daylight brings blue reflections, clear nights show a crescent and stars, and the windows light up after dark. Near sunrise and sunset, clear skies turn gold. Clouds, fog, wind, rain, downpours, lightning, snow, sleet and hail can appear by day or night. Lightning is a still illustration, not a flashing effect.
+
+![Welcome with simulated conditions: sunny day, clear night, partly cloudy sunset, rain, a night storm and snow](docs/welcome-weather.png)
+
+No YAML changes are needed. Both Normal and Compact use the card's existing **Weather entity** (`weather_entity`) for current conditions and Home Assistant's `sun.sun` for day/night. The warm horizon uses the reported solar elevation from −5° to +6°. A change in the Sun entity updates the artwork even if the weather stays the same. No extra API requests, timers or location access.
+
+If the Sun entity is missing, `sunny` and `clear-night` can still identify the phase. Other conditions use neutral lighting until daylight is known. Missing, unsupported or unavailable weather adds no weather effects. Without a connection the artwork returns to a neutral scene.
+
+## Room scenes · 0.4.5
 
 Each Room card now chooses its interior from its own title, so the artwork represents the room instead of repeating one scene everywhere: living room, bedroom, kitchen, bathroom, office, hallway, technical/utility and outside. Matching understands Romanian and English names and ignores diacritics ("Bucătărie", "Dormitor Maya", "Outside"); anything unrecognized falls back to the living room. Only the chosen scene is kept in the page, so the extra artwork costs no per-card DOM.
 

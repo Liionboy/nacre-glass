@@ -76,6 +76,32 @@ function lucentPower(node, id, state) {
   const label = state === "on" ? "ON" : state === "off" ? "OFF" : "?";
   if (node.dataset.lcPower !== label) node.dataset.lcPower = label;
 }
+// Compose daylight and conditions independently. Never put untrusted state
+// strings into the artwork or assume unreported conditions mean clear skies.
+const welcomeWeather = new Map([
+  ["sunny", "clear"], ["clear-night", "clear"],
+  ["partlycloudy", "clear broken"], ["cloudy", "cloud"],
+  ["fog", "cloud mist"], ["windy", "wind"], ["windy-variant", "cloud wind"],
+  ["rainy", "cloud rain"], ["pouring", "cloud rain heavy"],
+  ["lightning", "cloud bolt"], ["lightning-rainy", "cloud bolt rain"],
+  ["snowy", "cloud snow"], ["snowy-rainy", "cloud rain snow"],
+  ["hail", "cloud hail"],
+]);
+function syncWelcome(card, layer) {
+  const hass = card._hass;
+  const states = hass?.connection?.connected === false || hass?.connected === false
+    ? undefined : hass?.states;
+  const condition = states?.[card._config.weather_entity]?.state;
+  const sun = states?.["sun.sun"], elevation = sun?.attributes?.elevation;
+  const daylight = sun?.state === "above_horizon", night = sun?.state === "below_horizon";
+  const phase = daylight ? "day" : night ? "night" :
+    condition === "sunny" ? "day" : condition === "clear-night" ? "night" : "neutral";
+  const horizon = (daylight || night) && Number.isFinite(elevation) && elevation >= -5 && elevation <= 6;
+  const effects = welcomeWeather.get(condition) || "neutral";
+  if (layer.dataset.phase !== phase) layer.dataset.phase = phase;
+  if (layer.dataset.effects !== effects) layer.dataset.effects = effects;
+  if (layer.hasAttribute("data-horizon") !== horizon) layer.toggleAttribute("data-horizon", horizon);
+}
 function syncScene(card, root, slug, layer) {
   const frame = root.querySelector("ha-card");
   if (!frame) return;
@@ -83,6 +109,7 @@ function syncScene(card, root, slug, layer) {
   const conf = card._config || {},
     hass = card._hass,
     states = hass?.connection?.connected === false ? {} : hass?.states || {};
+  if (slug === "welcome") return syncWelcome(card, layer);
   if (slug === "room") applyRoom(layer, roomKind(conf.title));
   const state = states[conf.entity];
   const set = (el, key, val) => {
