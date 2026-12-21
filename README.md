@@ -10,6 +10,10 @@
 
 Person cards in two-column phone grids no longer stretch or split their readings. The metrics grid now uses the whole card width, values scale with the card (about 11–12 px at 164–203 px, up to 18 px on wide cards), never wrap per word, and truncate cleanly instead of breaking "0.0073 km" or "Stopped" across lines. Compact Person cards dropped from roughly 300 px to about 116 px tall at those widths; Normal cards are about 155 px. No configuration changes.
 
+## Fixed in 0.7.2 · Room titles on narrow phones
+
+Room cards with a single shortcut no longer collapse their summary column, which had squeezed titles into ~25 px and split words letter by letter ("Camer/e", "Se/rv/er"). The summary now spans the full card width, titles scale down to 13 px on phones and wrap only at word boundaries (max two lines, ellipsis beyond), and Compact Room cards show their title again in normal flow instead of an absolutely positioned clipped label. General card headers also use a slightly smaller title on narrow cards, per feedback that smaller text reads better on a phone.
+
 ## What's new in 0.7.0 · Atelier
 
 Every Nacre Glass Plus card now uses a Nacre-owned layout instead of Orbit's card skeleton, so Orbit and Nacre no longer look alike:
