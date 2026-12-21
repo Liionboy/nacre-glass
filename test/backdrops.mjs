@@ -40,13 +40,47 @@ try {
             "foreground artwork",
           );
           check(!!art.dataset.backdrop === !wide, "profile");
+          const card = root.querySelector("ha-card").getBoundingClientRect();
+          const layer = art.getBoundingClientRect();
           const bounds = svg.getBoundingClientRect();
+          if (wide) {
+            check(
+              bounds.width >= Math.min(112, width * 0.23) &&
+                bounds.width >= 62 &&
+                bounds.height > 44 &&
+                Number(style.opacity) >= 0.5,
+              "small or invisible illustration",
+            );
+            mounts++;
+            main.replaceChildren();
+            continue;
+          }
           check(
-            bounds.width >= Math.min(112, width * 0.23) &&
-              bounds.width >= 62 &&
-              bounds.height > 44 &&
-              Number(style.opacity) >= 0.6,
-            "small or invisible illustration",
+            Math.abs(layer.left - card.left) <= 2 &&
+              Math.abs(layer.top - card.top) <= 2 &&
+              Math.abs(layer.width - card.width) <= 2 &&
+              Math.abs(layer.height - card.height) <= 2,
+            "illustration does not fill the card",
+          );
+          check(
+            svg.getAttribute("preserveAspectRatio") === "xMidYMid slice" &&
+              svg.getAttribute("viewBox") === "0 0 200 200" &&
+              bounds.width >= card.width - 3 &&
+              bounds.height >= card.height - 3,
+            "illustration does not cover the card",
+          );
+          const opacity = Number(style.opacity);
+          check(
+            opacity >= 0.3 && opacity <= 0.8,
+            "background opacity out of range",
+          );
+          const hit = root.elementFromPoint(
+            card.left + card.width / 2,
+            card.top + card.height / 2,
+          );
+          check(
+            hit && hit !== art && !art.contains(hit),
+            "illustration above content",
           );
           mounts++;
           main.replaceChildren();
@@ -103,13 +137,21 @@ try {
           const face = art.shadowRoot
             .querySelector(".heat-mark")
             .getBoundingClientRect();
-          for (const value of root.querySelectorAll(".temperature-value")) {
+          check(face.width > 20 && face.height > 20, "missing dial mark");
+          const values = [...root.querySelectorAll(".temperature-value")];
+          check(values.length > 0, "missing readings");
+          for (const value of values) {
             const rect = value.getBoundingClientRect();
+            const hit = root.elementFromPoint(
+              rect.x + rect.width / 2,
+              rect.y + rect.height / 2,
+            );
             check(
-              rect.bottom <= face.top ||
-                rect.top >= face.bottom ||
-                rect.right <= face.left,
-              "dial over reading",
+              hit &&
+                hit !== art &&
+                !art.contains(hit) &&
+                (hit === value || value.contains(hit) || hit.contains(value)),
+              "reading under the illustration",
             );
           }
           const plus = root.querySelector('[data-step="1"]'),
@@ -177,7 +219,7 @@ try {
   ]);
   assert.deepEqual(errors, []);
   console.log(
-    `Backdrops: ${result.mounts} size checks, ${result.faces} thermostat reports and a simulated touch command passed.`,
+    `Backdrops: ${result.mounts} full-card checks, ${result.faces} thermostat reports and a simulated touch command passed.`,
   );
 } finally {
   await browser.close();

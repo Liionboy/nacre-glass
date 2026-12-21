@@ -65,6 +65,11 @@ function lucentUpdate(card, root, slug) {
     lucentLayers.set(card, item);
     if (slug === "room") roomStash.set(layer, document.createElement("div"));
   }
+  if (profile.backdrop) {
+    const svg = item.layer.shadowRoot.querySelector("svg");
+    if (svg && svg.getAttribute("preserveAspectRatio") !== "xMidYMid slice")
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  }
   syncScene(card, root, slug, item.layer);
 }
 // Only reported binary power qualifies. Never infer it from an action, CSS
