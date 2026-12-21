@@ -55,27 +55,30 @@ try {
             main.replaceChildren();
             continue;
           }
+          // Atelier: the illustration is a large right-hand subject inside the
+          // card, never a control and never outside the glass frame.
           check(
-            Math.abs(layer.left - card.left) <= 2 &&
-              Math.abs(layer.top - card.top) <= 2 &&
-              Math.abs(layer.width - card.width) <= 2 &&
-              Math.abs(layer.height - card.height) <= 2,
-            "illustration does not fill the card",
+            layer.width >= card.width * 0.38 &&
+              layer.width <= card.width * 0.82 &&
+              layer.top >= card.top - 2 &&
+              layer.bottom <= card.bottom + 2 &&
+              Math.abs(layer.right - card.right) <= 2,
+            "side illustration geometry",
           );
           check(
             svg.getAttribute("preserveAspectRatio") === "xMidYMid slice" &&
               svg.getAttribute("viewBox") === "0 0 200 200" &&
-              bounds.width >= card.width - 3 &&
-              bounds.height >= card.height - 3,
-            "illustration does not cover the card",
+              bounds.width >= 60 &&
+              bounds.height >= 44,
+            "illustration does not cover its frame",
           );
           const opacity = Number(style.opacity);
           check(
-            opacity >= 0.3 && opacity <= 0.8,
-            "background opacity out of range",
+            opacity >= 0.3 && opacity <= 0.95,
+            "illustration opacity out of range",
           );
           const hit = root.elementFromPoint(
-            card.left + card.width / 2,
+            card.left + 12,
             card.top + card.height / 2,
           );
           check(

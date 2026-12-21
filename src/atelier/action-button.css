@@ -1,0 +1,10 @@
+.orbit-tile{display:none!important}
+.shell.shell{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:8px!important;padding:13px 15px 12px!important;min-height:150px!important;box-sizing:border-box}
+@SQ@
+.shell > .header{padding-right:0!important}
+.header:has(.identity) .subtitle{grid-column:1/-1!important;grid-row:3!important;font-size:12px!important;color:var(--nga-soft)!important;opacity:.86;margin:0!important;line-height:1.35!important}
+.header:has(.identity) .status{grid-row:4!important}
+.shell > .action-area{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.action-area .action{height:46px!important;min-height:46px!important;width:100%!important;border-radius:99px!important;border:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:linear-gradient(110deg,var(--ng-accent),color-mix(in srgb,var(--ng-accent) 55%,#ffffff))!important;color:#121932!important;font-weight:650!important;font-size:13.5px!important;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--ng-accent) 70%,transparent)!important;padding:0 16px!important}
+.action-area .feedback{font-size:11px!important;color:var(--nga-soft)!important;opacity:.75;text-align:center!important;background:none!important;border:0!important;padding:0!important;margin:0!important}
+[compact] .shell.shell{min-height:0!important;padding:10px 13px 9px!important;gap:5px!important}

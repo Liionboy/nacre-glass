@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import assert from "node:assert/strict";
 import { catalog } from "../src/catalog.mjs";
 import { compositions } from "../src/lucent.mjs";
+import { atelier } from "../src/atelier.mjs";
 const read = (file) => fs.readFileSync(file, "utf8");
 const write = (file, s) => fs.writeFileSync(file, s);
 const upstream = read("vendor/orbit/dist/orbit-lovelace.js");
@@ -109,7 +110,7 @@ const version = JSON.parse(read("package.json")).version;
 const core = read("src/core.js").replace("__NACRE_VERSION__", version).replace(
   "/* PLUS */",
   () =>
-    `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentPowerCSS=${JSON.stringify(read("src/lucent-power.css"))};const lucentProfiles=${JSON.stringify(compositions)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,
+    `const lucentBase=${JSON.stringify(read("src/lucent.css"))};const lucentPowerCSS=${JSON.stringify(read("src/lucent-power.css"))};const lucentProfiles=${JSON.stringify(compositions)};const atelierBase=${JSON.stringify(atelier.base)};const atelierProfiles=${JSON.stringify(atelier.per)};\n${read("src/lucent-runtime.js")}\n/* PLUS */`,
 );
 const resource = core.replace(
   "/* PLUS */",

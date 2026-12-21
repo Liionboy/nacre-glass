@@ -26,6 +26,18 @@ function prepare(file, dest = file) {
         "192 theme/layout/width mounts,2304",
         "240 theme/layout/width mounts,2880",
       );
+  // Atelier keeps the readable header (title + status) in compact layouts and
+  // hides Orbit's duplicate compact tile instead.
+  if (file === "test/frigate-live.browser.mjs")
+    result = result.replace(
+      "camera.locator('.header').isVisible(),false",
+      "camera.locator('.header').isVisible(),true",
+    );
+  if (file === "test/bambu.browser.mjs")
+    result = result.replace(
+      /(\.identity \.name'\)\.isVisible\(\),)false/g,
+      "$1true",
+    );
   fs.mkdirSync(path.dirname(out + "/" + dest), { recursive: true });
   fs.writeFileSync(out + "/" + dest, result);
 }

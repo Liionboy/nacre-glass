@@ -1,0 +1,21 @@
+.orbit-tile{display:none!important}
+.shell.shell{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:8px!important;padding:13px 15px 12px!important;min-height:150px!important;box-sizing:border-box}
+.lc-art.lc-art{top:0!important;left:auto!important;bottom:0!important;right:0!important;width:50%!important;height:100%!important;aspect-ratio:auto!important;transform:none!important;mask-image:linear-gradient(to right,transparent 0,#000 36%)!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 36%)!important}
+.shell > .person{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 52px 0 0!important;margin:0!important;min-height:0!important;text-align:left!important}
+.person .avatar{width:34px!important;height:34px!important;border-radius:50%!important;background:#ffffff10!important;box-shadow:inset 0 0 0 1px #ffffff30!important;position:relative;flex:none;overflow:visible!important;display:grid!important;place-items:center}
+.person .avatar .dot{position:absolute!important;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--nga-cold);box-shadow:0 0 0 2px #121a33}
+:host([data-presence=home]) ha-card .person .avatar .dot{background:var(--ng-accent);box-shadow:0 0 10px var(--ng-accent),0 0 0 2px #121a33}
+.person .copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;min-width:0!important}
+.person .name{font-size:16px!important;font-weight:600!important;letter-spacing:-.01em!important;line-height:1.25!important;color:#f6faff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.person .status{font-size:12.5px!important;color:var(--nga-soft)!important;font-weight:550;line-height:1.35!important;display:inline-flex!important;align-items:center;gap:6px}
+.person .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--nga-cold);box-shadow:0 0 0 3px #ffffff14;flex:none}
+:host([data-presence=home]) ha-card .person .status::before{background:var(--ng-accent);box-shadow:0 0 12px var(--ng-accent),0 0 0 3px color-mix(in srgb,var(--ng-accent) 24%,transparent)}
+.shell > .metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 14px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;max-width:70%!important}
+.metrics .metric{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;text-align:left!important}
+.metrics .metric::after,.metrics .metric::before{display:none!important}
+.metrics .metric-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+.metrics .label{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--nga-soft)!important;opacity:.66;font-weight:650;line-height:1.3!important}
+.metrics .value{font-size:18px!important;font-weight:550!important;line-height:1.15!important;text-shadow:none!important}
+[compact] .shell.shell{min-height:0!important;padding:10px 13px 9px!important;gap:5px!important}
+[compact] .person .name{font-size:14px!important}
+[compact] .metrics .value{font-size:15px!important}

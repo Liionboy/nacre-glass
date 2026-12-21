@@ -1,6 +1,26 @@
 // A private, non-interactive scene. Keep illustration IDs out of control selectors,
 // and keep entity values out of the trusted, build-time SVG markup.
 const lucentLayers = new WeakMap();
+// Atelier paint helper: reflect a range control's own reported value in its track.
+const atelierWired = new WeakSet();
+function atelierRange(input) {
+  const min = Number(input.min) || 0, max = Number(input.max) || 100;
+  const v = Number(input.value);
+  if (max > min && Number.isFinite(v))
+    input.style.setProperty("--nga-fill", Math.min(100, Math.max(0, ((v - min) / (max - min)) * 100)) + "%");
+}
+function atelierSync(root) {
+  if (!atelierWired.has(root)) {
+    atelierWired.add(root);
+    root.addEventListener("input", (e) => {
+      if (e.target?.matches?.('input[type="range"]')) atelierRange(e.target);
+    }, true);
+    root.addEventListener("change", (e) => {
+      if (e.target?.matches?.('input[type="range"]')) atelierRange(e.target);
+    }, true);
+  }
+  root.querySelectorAll('input[type="range"]').forEach(atelierRange);
+}
 // A Room card has no per-room artwork of its own, so pick one from its title.
 const roomKinds = [
   ["outside", /(outside|exterior|teras|terrace|garden|gradin|curte|yard|balcon)/],
@@ -65,10 +85,17 @@ function lucentUpdate(card, root, slug) {
     lucentLayers.set(card, item);
     if (slug === "room") roomStash.set(layer, document.createElement("div"));
   }
-  if (profile.backdrop) {
+  {
     const svg = item.layer.shadowRoot.querySelector("svg");
-    if (svg && svg.getAttribute("preserveAspectRatio") !== "xMidYMid slice")
-      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    if (profile.backdrop && svg) {
+      if (svg.getAttribute("preserveAspectRatio") !== "xMidYMid slice")
+        svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    } else if (
+      (slug === "luma-control" || slug === "gauge") &&
+      svg &&
+      svg.getAttribute("preserveAspectRatio") === "none"
+    )
+      svg.setAttribute("preserveAspectRatio", "xMaxYMid slice");
   }
   syncScene(card, root, slug, item.layer);
 }
@@ -118,18 +145,33 @@ function syncThermostat(card, layer) {
     action === "heating" || action === "cooling" ? action : "rest";
   if (layer.dataset.hvac !== face) layer.dataset.hvac = face;
   layer.toggleAttribute("data-neutral", !known);
+  card.shadowRoot
+    ?.querySelector("ha-card")
+    ?.toggleAttribute("data-nga-on", known && entity.state !== "off");
 }
 function syncScene(card, root, slug, layer) {
   const frame = root.querySelector("ha-card");
   if (!frame) return;
+  atelierSync(root);
   if (layer.parentElement !== frame) frame.append(layer);
   const conf = card._config || {},
     hass = card._hass,
     states = hass?.connection?.connected === false ? {} : hass?.states || {};
+  frame.toggleAttribute(
+    "data-nga-compact",
+    card.getAttribute?.("data-orbit-layout") === "compact" ||
+      String(conf.layout || "").trim() === "compact",
+  );
   if (slug === "welcome") return syncWelcome(card, layer);
   if (slug === "climate-control") return syncThermostat(card, layer);
   if (slug === "room") applyRoom(layer, roomKind(conf.title));
   const state = states[conf.entity];
+  frame.toggleAttribute("data-nga-on", state?.state === "on");
+  frame.toggleAttribute("data-nga-off", state?.state === "off");
+  if (slug === "fan") {
+    const fanPower = frame.querySelector(".head button.power");
+    if (fanPower) lucentPower(fanPower, conf.entity, state?.state);
+  }
   const set = (el, key, val) => {
     if (el.getAttribute(key) !== val) el.setAttribute(key, val);
   };
@@ -234,5 +276,5 @@ function syncScene(card, root, slug, layer) {
 }
 function lucentCSS(slug) {
   const power = ["room", "luma-control", "switch-control", "chips"].includes(slug);
-  return lucentBase + lucentProfiles[slug].css + (power ? lucentPowerCSS : "");
+  return lucentBase + lucentProfiles[slug].css + (power ? lucentPowerCSS : "") + atelierBase + (atelierProfiles[slug] || "");
 }

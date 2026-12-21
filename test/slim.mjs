@@ -149,12 +149,15 @@ try {
           values.length === 2 && values.every(fit),
           `measurements ${layout}/${width}`,
         );
-        if (width >= 296)
+        if (width >= 296) {
+          // Atelier stacks the temperature hero above the humidity row.
+          // Both values must stay readable and must never intersect.
+          const [a, b] = values.map((v) => v.getBoundingClientRect());
           check(
-            values[0].getBoundingClientRect().right <
-              values[1].getBoundingClientRect().left,
-            "side by side",
+            a.right <= b.left || a.bottom <= b.top || b.right <= a.left || b.bottom <= a.top,
+            `measurements overlap ${layout}/${width}`,
           );
+        }
       }
     }
     check(!calls.length, "render sent a service call");

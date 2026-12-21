@@ -1,22 +1,25 @@
-# Nacre Glass · Slim
+# Nacre Glass · Atelier
 
-**45 dashboard cards for Home Assistant. One JavaScript module.** Slim brings smaller frames, tighter layouts and Lucent artwork to all 37 Nacre Glass Plus cards. The eight original Nacre cards remain available with their existing configuration.
+**45 dashboard cards for Home Assistant. One JavaScript module.** Atelier is a composition language owned by Nacre: an editorial header, one large Liquid reading, a round action control, flat controls on glass and a large Lucent illustration beside the content instead of Orbit's boxed tiles and pills. All 37 Nacre Glass Plus cards use it, while the eight original Nacre cards keep their existing configuration.
 
-![Lucent Room, Weather, Luma Light and Gauge showing a living room at sunset, a mountain lake, a ribbed glass pendant and a liquid sphere](docs/lucent.jpg)
+![Nacre Glass Atelier cards: Room, Weather, Luma Light and Gauge with simulated readings](docs/lucent.jpg)
 
 [Latest release](https://github.com/Liionboy/nacre-glass/releases/latest) · [Download the interactive Plus demo](https://github.com/Liionboy/nacre-glass/releases/latest/download/nacre-plus-demo.html) · [All 37 Plus types](CATALOG.md) · [Installation](#install) · [Original cards](#cards)
 
-## What's new in 0.6.1 · Illustrations cover the whole card
+## What's new in 0.7.0 · Atelier
 
-On every Nacre Glass Plus card that has an illustration, the large Lucent artwork now fills the **whole card as a background**, the way Room and Welcome already did. It sits behind the readings and controls; the card keeps its Slim height and its buttons stay where they were.
+Every Nacre Glass Plus card now uses a Nacre-owned layout instead of Orbit's card skeleton, so Orbit and Nacre no longer look alike:
 
-![Plus cards with full-card background art: Climate heating, cooling and idle, Luma Light, Switch, Fan, Select, Sensor Meter and Temperature and Humidity](docs/backdrops.png)
+- **Header as identity** — a round glass medallion with the card accent, an uppercase tracked eyebrow and a 16 px title. Reported state is a dot and a written label under the title (On, Off, Heating, Closed, Unknown…), with no coloured pill behind it.
+- **One hero reading** — the main measurement is a large Liquid numeral in the lower-left (brightness, current temperature, storage, speed, humidity, gauge value), with its unit beside it. Secondary readings are flat text columns, not boxed metric tiles.
+- **Round action control** — power, toggle and play live in a 44 px circular button at the top-right. ON uses the card accent with a soft glow; OFF and unknown stay glass, and unknown adds a dashed ring. Action labels such as "Turn off" are no longer shown as the state; a state line carries the reported value.
+- **Flat controls** — sliders are thin accent lines with 44 px touch height, selects are compact glass fields, steppers and transport buttons are circular, and detail panes have no nested panels.
+- **Illustration as subject** — the Lucent artwork sits large on the right of the glass card (wide scene art on Luma Light and Gauge), fading into the text side so readings stay legible.
+- **Every type composed** — Room, Welcome, Weather, Chips and Title keep their specialised layouts; Alerts, Battery, Person, Scenes, Media, Frigate, Gate, Vacuum, Network, UniFi, Broadcast/storage/printer cards, Bambu, Select, Number, Temperature, Gauge and Action all follow the same grammar.
 
-- **Climate** carries a large glass dial behind the readings. A flame appears only when Home Assistant reports `heating` through `hvac_action`, a snowflake only for `cooling`. An idle, missing or unavailable action keeps the neutral thermometer, and the `off` mode dims the dial.
-- The artwork is drawn softly behind text, with a strong text shadow and dark glass pills for status labels, so readings, controls and state stay readable.
-- The wide panorama cards (Welcome, Room, Weather, Gauge, Luma Light) keep their existing backgrounds; Chips and Title stay frameless and unchanged.
+![Atelier controls: Luma Light, Switch, Climate, Fan, Select, Number and Action](docs/plus-controls-normal.jpg)
 
-No YAML changes are needed. Existing layouts, palettes, Glow and Satin settings continue to apply.
+No YAML changes are needed. Every existing option still works: Normal / Compact, Classic / Modern, palettes, Glow, Satin, `read_only`, `glow`, and all native controls, editors, service guards and More Info dialogs. The Orbit code remains pinned only for behaviour; this release changes presentation, not commands. Existing installations update the single `nacre-glass.js` module.
 
 ## Welcome daylight and weather · 0.5.0
 
@@ -42,7 +45,7 @@ This now also applies to **narrow cards under 266 px** (for example two phone co
 
 ## Power states · 0.4.2
 
-**Gold ON means the device is on. Dark OFF means it is off.** Luma, Switch Control and Room power shortcuts now show the reported state right on the control, even in two narrow phone columns. The backgrounds stay **translucent glass** — a warm gold tint for ON, a cool dark tint for OFF — so the glass effect is preserved. The **ON / OFF / ?** label is the primary cue. Tap to change power where enabled. The next action is no longer the prominent label, and sending a command does not change the reported state.
+**ON is accent-lit; OFF is glass.** Luma, Switch Control, Room shortcuts and power Chips show the reported state in a written readout and keep the distinction visible without colour. In Atelier the round action control is accent-lit for ON and stays translucent glass for OFF/unknown, while the translucent state readout under the title spells out the reported value. Tap to change power where enabled. Sending a command never changes the reported state.
 
 A dashed **?** means the card cannot confirm the state, not that the device is off. A missing switch may show a lookup message instead. Power chips use matching glass colors and a dashed edge for uncertain states, respecting `show_name` and `show_state`. These styles apply to lights, switches and input booleans in Room and Chips, not to sensors or alarms. No YAML changes are needed.
 

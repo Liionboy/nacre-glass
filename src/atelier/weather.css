@@ -1,0 +1,22 @@
+.orbit-tile{display:none!important}
+.shell.shell{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:6px!important}
+.shell > .eyebrow{display:block!important;font-size:10.5px!important;font-weight:650!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#e9eeff!important;opacity:.74;line-height:1.3!important;margin:0!important}
+.shell > .datetime{display:flex!important;align-items:baseline!important;gap:8px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;flex-wrap:wrap!important}
+.datetime .clock{font-size:20px!important;font-weight:600!important;letter-spacing:-.02em!important}
+.datetime .calendar{font-size:11px!important;color:var(--nga-soft)!important;opacity:.82}
+.shell > .outdoor{display:flex!important;align-items:baseline!important;justify-content:flex-start!important;gap:8px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;width:auto!important;text-align:left!important}
+.outdoor .source-label{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--nga-soft)!important;opacity:.66;font-weight:650}
+.outdoor .outdoor-value{font-size:18px!important;display:inline-block!important;height:1.05em;font-weight:500!important}
+.shell > .current{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;text-align:left!important}
+.current .orbit{display:none!important}
+.current .source-label{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--nga-soft)!important;opacity:.66;font-weight:650}
+.current .temperature{font-size:clamp(32px,12.6cqi,48px)!important;line-height:1.05!important;font-weight:450!important;letter-spacing:-.04em!important}
+.current .condition{font-size:12px!important;color:var(--nga-soft)!important;opacity:.86}
+.shell > .stats{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;font-size:12px!important;color:var(--nga-soft)!important;opacity:.9;min-height:0!important}
+.shell > .forecast{margin:0!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+.forecast .forecast-heading{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--nga-soft)!important;opacity:.66;font-weight:650;margin:0!important}
+.forecast .entries{display:flex!important;flex-direction:column!important;gap:2px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.forecast .entry{display:flex!important;align-items:center!important;gap:8px!important;padding:2px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;font-size:12px!important;color:var(--nga-soft)!important}
+.forecast .entry .range-track{background:#ffffff2b!important;border-radius:99px!important;height:3px!important}
+[compact] .shell > .eyebrow{display:none!important}
+[compact] .current .temperature{font-size:clamp(28px,10.6cqi,38px)!important}

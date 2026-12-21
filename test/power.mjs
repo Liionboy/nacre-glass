@@ -54,12 +54,30 @@ try {
           const label = state === "on" ? "ON" : state === "off" ? "OFF" : "?";
           check(node?.dataset.lcPower === label, `${state}: ${node?.dataset.lcPower}`);
           check(node.offsetHeight >= 44 && node.offsetWidth >= 44 && node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1, `${state} target ${node.offsetWidth}x${node.offsetHeight} scroll ${node.scrollWidth}x${node.scrollHeight}`);
-          const face = getComputedStyle(node, chip ? "::before" : null).backgroundImage;
-          const expected = label === "ON" ? "255, 245, 205" : label === "OFF" ? "52, 62, 84" : "74, 79, 96";
-          check(face.includes("rgba(") && !face.includes("rgb("), `${state} not translucent: ${face}`);
-          check(face.includes(expected), `${state} ${face}`);
-          colors.set(label, face);
-          if (!chip) check(getComputedStyle(node, "::after").content === `"${label}"`, "visible state");
+          if (chip || room) {
+            const face = getComputedStyle(node, chip ? "::before" : null).backgroundImage;
+            const expected = label === "ON" ? "255, 245, 205" : label === "OFF" ? "52, 62, 84" : "74, 79, 96";
+            check(face.includes("rgba(") && !face.includes("rgb("), `${state} not translucent: ${face}`);
+            check(face.includes(expected), `${state} ${face}`);
+            colors.set(label, face);
+          } else {
+            // Atelier: a round accent control for ON, glass for OFF/unknown, and the
+            // reported state is written out in a transparent state line under the title.
+            const cs = getComputedStyle(node);
+            const face = cs.backgroundImage + "|" + cs.backgroundColor + "|" + cs.boxShadow;
+            if (label === "ON")
+              check(cs.backgroundImage.includes("radial-gradient") && cs.color !== "rgb(255, 255, 255)", `ON accent ${state}`);
+            else
+              check(cs.backgroundColor.includes("rgba(") && !cs.backgroundImage.includes("radial-gradient"), `${label} stays glass: ${cs.backgroundColor}`);
+            colors.set(label, face);
+            const readout = root.querySelector(".pill");
+            const text = readout?.textContent.trim() || "";
+            check(text.length > 0 && readout.getBoundingClientRect().height > 0, `visible state text ${state}`);
+            check(getComputedStyle(readout).backgroundColor === "rgba(0, 0, 0, 0)" || getComputedStyle(readout).backgroundColor === "transparent", `state readout stays transparent ${state}`);
+            if (label === "ON") check(/\bon\b/i.test(text), `ON readout ${text}`);
+            if (label === "OFF") check(/\boff\b/i.test(text), `OFF readout ${text}`);
+            if (label === "?" && state !== "offline") check(text.length > 0 && !/^on$/i.test(text), `unknown readout ${text}`);
+          }
           if (chip || room) {
             check(!sensor.hasAttribute("data-lc-power"), "sensor colored as switch");
             if (label !== "?") check(other.dataset.lcPower === (label === "ON" ? "OFF" : "ON"), "mixed states");

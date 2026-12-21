@@ -14,11 +14,13 @@ export const catalog = {
     "Fan",
     "ice",
     "M24 21C9 14 26 -6 33 10Q36 17 26 23C35 8 54 28 37 34Q30 36 25 27C38 38 14 54 12 37Q11 29 21 25C10 38 -5 15 11 13Q18 12 24 21Z",
+    ".row-head .value",
   ],
   "ha-nas-orbit-card": [
     "NAS",
     "ice",
     "M7 6H41V42H7ZM14 13V32M24 13V32M34 13V32M14 37V38M24 37V38M34 37V38",
+    ".storage-value",
   ],
   "ha-person-orbit-card": [
     "Person",
@@ -50,6 +52,7 @@ export const catalog = {
     "Speedtest",
     "ice",
     "M6 35A21 21 0 0 1 42 35M24 30L36 14M9 29H13M15 13L18 17M24 8V13M36 29H40",
+    ".hero-value",
   ],
   "unifi-orbit-card": [
     "UniFi",
@@ -154,6 +157,7 @@ export const catalog = {
     "Number",
     "mint",
     "M5 24H17M29 24H43M36 17V31M6 38H42M6 10H42",
+    ".readout .value",
   ],
   "ha-temperature-orbit-card": [
     "Temperature",

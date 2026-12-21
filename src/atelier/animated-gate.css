@@ -1,0 +1,32 @@
+.orbit-tile{display:none!important}
+.shell.shell{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:6px!important;padding:13px 15px 12px!important;min-height:176px!important;box-sizing:border-box}
+@SQ@
+.shell > .head{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;column-gap:9px!important;row-gap:1px!important;align-items:center!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 52px 0 0!important;margin:0!important;min-height:0!important}
+.head .brand{display:contents!important}
+.head .brand .mark{grid-column:1;grid-row:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff10;color:var(--ng-accent);box-shadow:inset 0 0 0 1px #ffffff30;font-size:15px;line-height:1}
+.head .brand > div:not(.mark){display:contents!important}
+.head .eyebrow{grid-column:2;grid-row:1;font-size:10.5px!important;font-weight:650;letter-spacing:.14em;text-transform:uppercase;opacity:.74;color:#e9eeff!important;line-height:1.3!important}
+.head .title{grid-column:1/-1;grid-row:2;margin:0!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em;line-height:1.25!important}
+.head .pill{grid-column:1/-1;grid-row:3;justify-self:start;display:inline-flex!important;align-items:center!important;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:12.5px!important;color:var(--nga-soft)!important;font-weight:550}
+.head .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--nga-cold)!important;box-shadow:0 0 0 3px #ffffff14!important}
+.head .pill:is(.open,.opening) .dot{background:var(--ng-accent)!important;box-shadow:0 0 12px var(--ng-accent),0 0 0 3px color-mix(in srgb,var(--ng-accent) 24%,transparent)!important}
+.scene{display:none!important}
+.shell > .status{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+.status-copy{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important}
+.status-copy .state-label{font-size:22px!important;font-weight:550!important;letter-spacing:-.02em;line-height:1.2!important;color:#f6faff}
+.status-copy .sub-label{font-size:11.5px!important;color:var(--nga-soft)!important;opacity:.84;line-height:1.35!important}
+.status .position{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:0!important;flex:none!important}
+.position .position-value{font-size:20px!important;font-weight:550!important;line-height:1.1!important;color:#f6faff}
+.position .position-caption{font-size:9px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--nga-soft)!important;opacity:.66;font-weight:650}
+.shell > .track{height:4px!important;border-radius:99px!important;background:#ffffff2b!important;overflow:hidden;margin:0!important;box-shadow:none!important}
+.track .bar{height:100%!important;background:var(--ng-accent)!important;border-radius:99px!important}
+.shell > .controls{display:flex!important;gap:8px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;justify-content:flex-start!important}
+.controls .control-btn{flex:1!important;min-height:44px!important;height:44px!important;border-radius:99px!important;background:#0a10279c!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px var(--nga-ring)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:0 8px!important;font-size:11.5px!important;font-weight:600!important;min-width:0!important}
+.controls .control-btn .icon{font-size:13px!important}
+[compact] .shell.shell{min-height:0!important;padding:10px 13px 9px!important;gap:5px!important}
+[compact] .shell > .head{grid-template-columns:24px minmax(0,1fr)!important;column-gap:7px!important;padding-right:0!important}
+[compact] .head .brand .mark{width:24px!important;height:24px!important}
+[compact] .head .eyebrow{display:none!important}
+[compact] .head .title{grid-column:2!important;grid-row:1!important;font-size:14px!important}
+[compact] .head .pill{grid-column:2!important;grid-row:2!important;font-size:12px!important}
+[compact] .status-copy .state-label{font-size:18px!important}

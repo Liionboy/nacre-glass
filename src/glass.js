@@ -148,7 +148,7 @@ function watchReadings(card, root, profile) {
       node.removeAttribute("data-ng-value");
       node.style.removeProperty("--ng-number");
       const parsed =
-        /^([+-]?\d+(?:[.,]\d+)?)\s*(°C|°F|°|K|%|W|kW|kWh|Wh|V)?$/.exec(text);
+        /^([+-]?\d+(?:[.,]\d+)?)\s*(°C|°F|°|K|%|W|kW|kWh|Wh|V|Mbit\/s|Mbps|Gbps|ms|GB|TB|MB|GHz|MHz|rpm|lx)?$/.exec(text);
       if (
         !parsed ||
         parsed[1].length > 7 ||
